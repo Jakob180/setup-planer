@@ -5,6 +5,7 @@ export type Teil = { produkt: Produkt; menge: number }
 export type Regel =
   | 'sockel' | 'ram-typ' | 'ram-plaetze' | 'mainboard-format' | 'kartenlaenge' | 'kuehlerhoehe'
   | 'kuehlung' | 'netzteil' | 'netzteil-platz' | 'm2' | 'monitoranschluss' | 'bildausgabe'
+  | 'festplatten' | 'taschen-groesse' | 'laptop-monitor' | 'tischbreite' | 'monitorarm'
 
 export type Ergebnis = 'ok' | 'warnung' | 'fehler' | 'nicht-pruefbar'
 

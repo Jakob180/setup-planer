@@ -1,8 +1,7 @@
 import { gzipSync } from 'node:zlib'
 import { describe, expect, test } from 'vitest'
-import type { Kategorie } from '../src/logik/modell'
 import { leseTar } from '../werkzeuge/opendb/tar.ts'
-import { uebersetze, type Rohteil } from '../werkzeuge/opendb/uebersetze.ts'
+import { uebersetze, type OpendbKategorie as Kategorie, type Rohteil } from '../werkzeuge/opendb/uebersetze.ts'
 
 const roh = (name: string, hersteller: string, rest: Record<string, unknown> = {}, id = '12345678-0000-4000-8000-000000000000'): Rohteil =>
   ({ opendb_id: id, metadata: { name, manufacturer: hersteller }, ...rest })
@@ -123,6 +122,11 @@ describe('Mainboard', () => {
     expect(daten('mainboard', board('MSI B360M WIFI'))).toMatchObject({ wlan: true })
     expect(daten('mainboard', board('MSI B360M Wi-Fi'))).toMatchObject({ wlan: true })
   })
+
+  test('SATA-Anschlüsse: 0 heißt dort nicht eingetragen', () => {
+    expect(daten('mainboard', board('MSI B360M', { storage_devices: { sata_6_gb_s: 6 } }))).toMatchObject({ sataPlaetze: 6 })
+    expect(daten('mainboard', board('MSI B360M', { storage_devices: { sata_6_gb_s: 0 } }))).toMatchObject({ sataPlaetze: null })
+  })
 })
 
 describe('Grafikkarte', () => {
@@ -186,7 +190,7 @@ describe('Übrige Teile', () => {
 
   test('Gehäuse: das größte Format zählt, Maße werden abgerundet', () => {
     const g = (rest: Record<string, unknown>) => daten('gehaeuse', roh('A', 'X', { supported_motherboard_form_factors: ['Mini-ITX', 'ATX', 'Micro ATX'], supported_power_supply_form_factors: ['ATX'], max_video_card_length: 368.9, max_cpu_cooler_height: 170, volume: 39.2, ...rest }))
-    expect(g({})).toEqual({ mainboardFormat: 'ATX', grafikkarteMaxMm: 368, kuehlerMaxMm: 170, netzteilFormat: 'ATX', netzteilMaxMm: null, volumenL: null })
+    expect(g({})).toEqual({ mainboardFormat: 'ATX', grafikkarteMaxMm: 368, kuehlerMaxMm: 170, netzteilFormat: 'ATX', netzteilMaxMm: null, volumenL: null, festplattenPlaetze: null })
     expect(g({ supported_power_supply_form_factors: ['SFX', 'SFX-L'], max_video_card_length: 9, max_cpu_cooler_height: 999 })).toMatchObject({ netzteilFormat: 'SFX', grafikkarteMaxMm: null, kuehlerMaxMm: null })
   })
 
@@ -217,6 +221,63 @@ describe('Übrige Teile', () => {
   test('Farbe nur, wenn sie eindeutig ist, RGB nur, wenn es dort steht', () => {
     expect(eins('maus', roh('A', 'X', { color: ['BLACK'], lighting: ['ARGB', 'Display'] }))).toMatchObject({ farbe: 'schwarz', rgb: true })
     expect(eins('maus', roh('A', 'X', { color: ['BLACK', 'WHITE'], lighting: ['None'] }))).toMatchObject({ farbe: null, rgb: null })
+  })
+})
+
+describe('Neben dem PC', () => {
+  test('Festplatte: nur 3,5 Zoll mit SATA, Drehzahl und Reihe stehen im Namen', () => {
+    const hdd = (name: string, rest: Record<string, unknown> = {}) => daten('festplatte', roh(name, 'Western Digital', { storage_type: 'HDD', form_factor: '3.5"', interface: 'SATA 6.0 Gb/s', capacity: 8000, ...rest }))
+    expect(hdd('Western Digital Red Plus 8TB HDD 3.5" 5640RPM SATA')).toEqual({ gb: 8000, upm: 5640, dauerbetrieb: true })
+    expect(hdd('Western Digital Blue 8TB 3.5" HDD')).toEqual({ gb: 8000, upm: null, dauerbetrieb: null })
+    expect(hdd('Klein', { form_factor: '2.5"' })).toBeUndefined()
+    expect(hdd('Server', { interface: 'SAS 12.0 Gb/s' })).toBeUndefined()
+    expect(hdd('SSD', { storage_type: 'SSD' })).toBeUndefined()
+  })
+
+  test('Tisch: Zoll im Namen werden Zentimeter und füllen fehlende Maße', () => {
+    expect(eins('tisch', roh('IKEA TROTTEN Desk sit/stand 63x31 1/2 "', 'IKEA'))).toMatchObject({ modell: 'TROTTEN Desk sit/stand 160 × 80 cm', daten: { breiteCm: 160, tiefeCm: 80, stehhoehe: null, maxLastKg: null } })
+    const tisch = (rest: Record<string, unknown>) => daten('tisch', roh('A', 'X', { overall_dimensions_mm: { width: 1050.92, depth: 498.475 }, height_adjustment_type: 'Fixed', max_supported_weight_kg: 50, ...rest }))
+    expect(tisch({})).toEqual({ breiteCm: 105, tiefeCm: 50, stehhoehe: false, maxLastKg: 50 })
+    expect(tisch({ height_adjustment_type: 'Electric' })).toMatchObject({ stehhoehe: true })
+    // Von Hand verstellbar kann auch heißen: Beine, die man einmal einstellt.
+    expect(tisch({ height_adjustment_type: 'Manual' })).toMatchObject({ stehhoehe: null })
+    expect(tisch({ work_surface_dimensions_mm: { width: 2000, depth: 600 } })).toMatchObject({ breiteCm: null, tiefeCm: null })
+    // Drei Maße sagen nicht, welches die Breite ist.
+    expect(eins('tisch', roh('IKEA FREDDE Gaming desk 55 1/8/72 7/8x29 1/8x57 1/2 "', 'IKEA'))).toMatchObject({ modell: 'FREDDE Gaming desk 55 1/8/72 7/8x29 1/8x57 1/2 "', daten: { breiteCm: null } })
+  })
+
+  test('Stuhl: Traglast ist dort unzuverlässig, abgeschnittene Zollmaße fallen aus dem Namen', () => {
+    expect(eins('stuhl', roh('IKEA MILLBERGET Swivel chair 27 1/2 \\ Murum Black', 'IKEA'))).toMatchObject({ modell: 'MILLBERGET Swivel chair Murum Black', daten: { maxLastKg: null, lordose: null, armlehnen: null } })
+    expect(daten('stuhl', roh('A', 'X', { max_user_weight_kg: 129, armrest_adjustability: 'MultiDirectional', lumbar_support: 'Fixed' }))).toEqual({ maxLastKg: null, lordose: true, armlehnen: 'verstellbar' })
+    expect(daten('stuhl', roh('A', 'X', { armrest_adjustability: 'NoArmrests' }))).toMatchObject({ armlehnen: null })
+    expect(eins('stuhl', roh('IKEA LAGKAPTEN / 2 ALEX, 78 3/4x23 5/8 " Black-brown/black', 'IKEA'))).toBeUndefined()
+  })
+
+  test('Webcam: höchste Auflösung aus Angabe und Name, Mikrofon nur, wenn es dort steht', () => {
+    const cam = (name: string, resolution?: string) => daten('webcam', roh(name, 'Logitech', { resolution }))
+    expect(cam('Logitech MX BRIO 4K 1080p Webcam')).toEqual({ aufloesung: 'uhd', mikrofon: null })
+    expect(cam('Logitech C270 720p Webcam')).toMatchObject({ aufloesung: 'hd' })
+    expect(cam('Logitech Brio 500 Webcam, Dual Noise Reduction Mics', '1080p')).toEqual({ aufloesung: 'fhd', mikrofon: true })
+    expect(cam('Logitech C920e HD 1080p Mic-Disabled Webcam')).toMatchObject({ mikrofon: null })
+    expect(cam('Eine Webcam', '2k')).toEqual({ aufloesung: null, mikrofon: null })
+  })
+
+  test('Mikrofon: wer USB hat, braucht kein Zusatzgerät', () => {
+    const mikro = (...connectivity_type: string[]) => daten('mikrofon', roh('A', 'X', { connectivity_type }))
+    expect([mikro('XLR'), mikro('USB-C', 'XLR'), mikro('USB-A'), mikro('3.5mm Jack'), mikro()]).toEqual([{ anschluss: 'xlr' }, { anschluss: 'usb' }, { anschluss: 'usb' }, { anschluss: null }, { anschluss: null }])
+  })
+
+  test('Laptop: Bildschirmgröße und macOS aus dem Namen, Chromebooks bleiben weg', () => {
+    expect(daten('laptop', roh('HP 15.6-inch Full HD Laptop', 'HP'))).toMatchObject({ zoll: 15.6, system: null, ramGb: null })
+    expect(daten('laptop', roh('HP 15.6 in Laptop 15-fd0113dx', 'HP'))).toMatchObject({ zoll: 15.6 })
+    expect(daten('laptop', roh('Apple MacBook Air 13-inch, Midnight', 'Apple'))).toMatchObject({ zoll: 13, system: 'macos' })
+    expect(daten('laptop', roh('Dell 14 Plus Laptop', 'Dell'))).toMatchObject({ zoll: null })
+    expect(eins('laptop', roh('HP 14-inch Chromebook 14a', 'HP'))).toBeUndefined()
+  })
+
+  test('Lautsprecher und Mauspads kommen nur mit Namen', () => {
+    expect(daten('lautsprecher', roh('Logitech S150 2.0 Channel 2.4 W', 'Logitech'))).toEqual({ anschluesse: null, watt: null })
+    expect(daten('zubehoer', roh('SteelSeries QcK Heavy', 'SteelSeries'))).toEqual({ art: 'mauspad', maxZoll: null })
   })
 })
 

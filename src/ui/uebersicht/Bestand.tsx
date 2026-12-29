@@ -27,7 +27,10 @@ export function Bestand({ zustand }: { zustand: Zustand }) {
       ) : (
         <>
           <Wert bestand={bestand} />
-          <div className="knoepfe"><button type="button" onClick={weiterplanen}>Mit diesen Teilen neu planen</button></div>
+          <div className="knoepfe">
+            <a className="knopf haupt" href="#/upgrade">Upgrade finden</a>
+            <button type="button" onClick={weiterplanen}>Mit diesen Teilen neu planen</button>
+          </div>
         </>
       ))}
       zusatz={(position, produkt) => <Teilwert zustand={zustand} position={position} produkt={produkt} />}

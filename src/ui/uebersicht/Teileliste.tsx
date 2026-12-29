@@ -5,21 +5,17 @@ import { OPENDB, ausDatenbank } from '../../logik/datenbank'
 import { produktVon } from '../../logik/empfehlung'
 import { istGekauft, kostenVon } from '../../logik/kauf'
 import type { Pruefung, Regel } from '../../logik/kompatibilitaet'
-import { KATEGORIE_NAMEN, MEHRFACH, PC_TEILE, euro, festeEinheiten, type Kategorie, type Position, type Produkt } from '../../logik/modell'
+import { KATEGORIE_NAMEN, MEHRFACH, euro, festeEinheiten, type Kategorie, type Position, type Produkt } from '../../logik/modell'
 import { preissuche, preisVeraltet } from '../../logik/preise'
 import { Begriff } from '../Begriff'
 import { BetragFeld } from '../BetragFeld'
 import { datum, heute, platzName, titelVon } from '../format'
+import { gruppen, nummern } from '../gruppen'
 import { waehlen } from '../route'
 import { welt, type Art, type Zustand } from '../zustand'
 import { Kaufdaten, Status, kaufInKurz } from './Kaufdaten'
 import { Hinweis } from './Pruefungen'
 
-export const GRUPPEN: { name: string; kategorien: Kategorie[] }[] = [
-  { name: 'PC', kategorien: PC_TEILE },
-  { name: 'Schreibtisch', kategorien: ['monitor', 'tastatur', 'maus', 'headset'] },
-  { name: 'Software', kategorien: ['betriebssystem'] },
-]
 /** Diese Regeln sprechen über ein Teil, das nicht da ist. Der Satz gehört auf dessen leeren Platz. */
 const AM_LEEREN_PLATZ: Partial<Record<Kategorie, Regel>> = { kuehler: 'kuehlung', grafikkarte: 'bildausgabe' }
 
@@ -30,14 +26,16 @@ export function Teileliste({ zustand, art, pruefungen, zusatz }: Props) {
   const setup = zustand[art]
   const basis = art === 'bestand' ? 'jetzt' : ''
   const unentbehrlich = fehlt(setup)
+  const nr = nummern(setup)
+  const wahl = (k: Kategorie) => `${KATEGORIE_NAMEN[k]} ${art === 'plan' ? 'auswählen' : 'eintragen'}`
 
   return (
     <div className="teile">
-      {GRUPPEN.map(({ name, kategorien }) => (
-        <section key={name}>
+      {gruppen(setup).map(({ name, zeilen, weitere }, gruppe) => (
+        <section key={gruppe}>
           <h2>{name}</h2>
-          <ol>
-            {kategorien.map((k) => {
+          {zeilen.length > 0 && <ol>
+            {zeilen.map((k) => {
               const hier = setup.positionen.filter((p) => p.kategorie === k)
               const regel = hier.length === 0 && pruefungen.find((p) => p.regel === AM_LEEREN_PLATZ[k])
               if (hier.length === 0) {
@@ -47,35 +45,39 @@ export function Teileliste({ zustand, art, pruefungen, zusatz }: Props) {
                     <div>
                       <p className="art"><Begriff name={k} /></p>
                       {regel && (regel.ergebnis === 'ok' ? <p className="leise">{regel.erklaerung}</p> : <Hinweis pruefung={regel} />)}
-                      {unentbehrlich.includes(k) && <p className="leise">Fehlt noch, ohne läuft der PC nicht.</p>}
+                      {unentbehrlich.includes(k) && <p className="leise">{k === 'festplatte' ? 'Fehlt noch, ohne Festplatte kann das NAS nichts speichern.' : 'Fehlt noch, ohne läuft der PC nicht.'}</p>}
                     </div>
-                    <a className="knopf klein" href={waehlen(basis, k)} aria-label={`${KATEGORIE_NAMEN[k]} ${art === 'plan' ? 'auswählen' : 'eintragen'}`}>{art === 'plan' ? 'Auswählen' : 'Eintragen'}</a>
+                    <a className="knopf klein" href={waehlen(basis, k)} aria-label={wahl(k)}>{art === 'plan' ? 'Auswählen' : 'Eintragen'}</a>
                   </li>
                 )
               }
               return hier.map((position, i) => (
                 <Zeile
                   key={`${position.id} ${produktVon(position, welt)?.id}`}
-                  zustand={zustand} art={art} position={position} zusatz={zusatz} letzte={i === hier.length - 1}
+                  zustand={zustand} art={art} position={position} nr={nr.get(position.id)!} zusatz={zusatz} letzte={i === hier.length - 1}
                   hinweise={pruefungen.filter((p) => p.ergebnis !== 'ok' && p.betrifft[0] === k && !Object.entries(AM_LEEREN_PLATZ).some(([kat, r]) => r === p.regel && !setup.positionen.some((x) => x.kategorie === kat)))}
                 />
               ))
             })}
-          </ol>
+          </ol>}
+          {weitere.length > 0 && (
+            <div className="weitere">
+              {weitere.map((k) => <a key={k} className="knopf klein" data-platz={`leer-${k}`} href={waehlen(basis, k)} aria-label={wahl(k)}><span aria-hidden="true">+</span>{KATEGORIE_NAMEN[k]}</a>)}
+            </div>
+          )}
         </section>
       ))}
     </div>
   )
 }
 
-function Zeile({ zustand, art, position, hinweise, letzte, zusatz }: {
-  zustand: Zustand; art: Art; position: Position; hinweise: Pruefung[]; letzte: boolean; zusatz: Props['zusatz']
+function Zeile({ zustand, art, position, nr, hinweise, letzte, zusatz }: {
+  zustand: Zustand; art: Art; position: Position; nr: number; hinweise: Pruefung[]; letzte: boolean; zusatz: Props['zusatz']
 }) {
   const setup = zustand[art]
   const basis = art === 'bestand' ? 'jetzt' : ''
   const produkt = produktVon(position, welt)
   const name = platzName(position, setup)
-  const nr = setup.positionen.indexOf(position) + 1
   const text = position.begruendung ?? (produkt && kurzdaten(produkt))
   const mehrfach = MEHRFACH.includes(position.kategorie)
   const neu = zustand.meldung?.geaendert?.includes(position.id)

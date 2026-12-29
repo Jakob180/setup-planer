@@ -5,26 +5,28 @@ import { katalog } from '../src/katalog'
 import { filtere, kandidaten, leererFilter } from '../src/logik/auswahl'
 import { leeresSetup, marktplaetze, setze } from '../src/logik/bauen'
 import { OPENDB, ausDatenbank, entpacke, ohneKatalog, suchname, type Datenbankdatei } from '../src/logik/datenbank'
-import { KATEGORIEN, leeresProdukt, produktSchema, setupSchema, type Kategorie, type Produkt } from '../src/logik/modell'
+import { leeresProdukt, produktSchema, setupSchema, type Kategorie, type Produkt } from '../src/logik/modell'
 import { preissuche } from '../src/logik/preise'
+import { ORDNER, type OpendbKategorie } from '../werkzeuge/opendb/uebersetze.ts'
 
 const ordner = new URL('../daten/opendb/', import.meta.url)
 const datei = (k: Kategorie) => JSON.parse(readFileSync(new URL(`${k}.json`, ordner), 'utf8')) as Datenbankdatei
-const teile = Object.fromEntries(KATEGORIEN.map((k) => [k, entpacke(k, datei(k))])) as Record<Kategorie, Produkt[]>
+const VORHANDEN = Object.keys(ORDNER) as OpendbKategorie[]
+const teile = Object.fromEntries(VORHANDEN.map((k) => [k, entpacke(k, datei(k))])) as Record<OpendbKategorie, Produkt[]>
 const welt = { katalog, fps: fpsTabellen }
-const suche = (k: Kategorie, text: string) => filtere(kandidaten(leeresSetup('plan', 'Plan'), welt, k, undefined, teile[k]), { ...leererFilter, suche: text }).map((x) => `${x.produkt.hersteller} ${x.produkt.modell}`)
+const suche = (k: OpendbKategorie, text: string) => filtere(kandidaten(leeresSetup('plan', 'Plan'), welt, k, undefined, teile[k]), { ...leererFilter, suche: text }).map((x) => `${x.produkt.hersteller} ${x.produkt.modell}`)
 
 describe('Dateien', () => {
-  test('zu jeder Kategorie gibt es eine, und die Lizenz liegt daneben', () => {
-    expect(readdirSync(ordner).toSorted()).toEqual(['LIZENZ.md', ...KATEGORIEN.map((k) => `${k}.json`)].toSorted())
-    for (const k of KATEGORIEN) expect(datei(k), k).toMatchObject({ quelle: OPENDB.url, version: OPENDB.version, abgerufen: OPENDB.abgerufen })
+  test('zu jeder Kategorie, die dort vorkommt, gibt es eine, und die Lizenz liegt daneben', () => {
+    expect(readdirSync(ordner).toSorted()).toEqual(['LIZENZ.md', ...VORHANDEN.map((k) => `${k}.json`)].toSorted())
+    for (const k of VORHANDEN) expect(datei(k), k).toMatchObject({ quelle: OPENDB.url, version: OPENDB.version, abgerufen: OPENDB.abgerufen })
   })
 
   test('die Anzahl, mit der wir werben, stimmt auf Tausend genau', () => {
-    expect(Math.round(KATEGORIEN.reduce((n, k) => n + teile[k].length, 0) / 1000) * 1000).toBe(OPENDB.rundTeile)
+    expect(Math.round(VORHANDEN.reduce((n, k) => n + teile[k].length, 0) / 1000) * 1000).toBe(OPENDB.rundTeile)
   })
 
-  test.each(KATEGORIEN)('%s: jedes Teil entspricht dem Schema und nennt seine Quelle', (k) => {
+  test.each(VORHANDEN)('%s: jedes Teil entspricht dem Schema und nennt seine Quelle', (k) => {
     const falsch = teile[k].filter((p) => !produktSchema.safeParse(p).success || p.kategorie !== k || !ausDatenbank(p) || p.preis)
     expect(falsch.slice(0, 3)).toEqual([])
     expect(new Set(teile[k].map((p) => p.id)).size).toBe(teile[k].length)
@@ -48,6 +50,9 @@ describe('Dateien', () => {
     ['gehaeuse', 'be-quiet-pure-base-501-airflow', 'be quiet! Pure Base 501 Airflow ATX Mid Tower Black'],
     ['monitor', 'gigabyte-m27up-ice', 'Gigabyte M27UP ICE — White'],
     ['maus', 'logitech-g203-lightsync', 'Logitech G203 Lightsync Wired Optical Mouse'],
+    ['tisch', 'ikea-lagkapten-adils-120', 'IKEA LAGKAPTEN / ADILS Desk 120 × 60 cm'], ['tisch', 'ikea-torald', 'IKEA TORALD Desk 65 × 40 cm'],
+    ['festplatte', 'wd-red-plus-8tb', 'Western Digital Red Plus 8TB HDD 3.5" 5640RPM SATA'], ['festplatte', 'wd-red-plus-12tb', 'Western Digital Red Plus 12TB HDD 7200RPM 3.5" SATA'],
+    ['webcam', 'logitech-c270', 'Logitech C270 720p Webcam'],
   ] as const)('%s: %s stimmt mit unseren belegten Daten überein', (k, id, name) => {
     const unser = katalog.find((p) => p.id === id)!.daten as Record<string, unknown>
     const dort = teile[k].find((p) => `${p.hersteller} ${p.modell}` === name)!.daten as Record<string, unknown>
@@ -64,6 +69,8 @@ describe('Suchen', () => {
     ['cpu', 'i5-12400F', 'Intel Core i5 12400F'], ['cpu', 'ryzen 5 5600x', 'AMD Ryzen 5 5600X'], ['cpu', '8700k', 'Intel Core i7 8700K'],
     ['grafikkarte', 'rtx3060 asus', 'RTX 3060'], ['grafikkarte', 'rx 580 sapphire', 'RX 580'], ['ram', 'corsair 16gb ddr4 3200', 'Corsair'],
     ['gehaeuse', 'nzxt h510', 'H510'], ['monitor', 'vg27aq', 'VG27AQ'], ['tastatur', 'g915', 'G915'], ['maus', 'g502 hero', 'G502'],
+    ['tisch', 'lagkapten 140', 'LAGKAPTEN'], ['stuhl', 'titan evo', 'TITAN Evo'], ['mikrofon', 'blue yeti', 'Yeti'], ['festplatte', 'ironwolf 8tb', 'IronWolf'],
+    ['webcam', 'c920', 'C920'], ['laptop', 'zephyrus g16', 'Zephyrus G16'], ['lautsprecher', 'pebble', 'Pebble'], ['zubehoer', 'qck', 'QcK'],
   ] as const)('%s: „%s“ findet %s ganz vorn', (k, text, erwartet) => {
     expect(suche(k, text)[0]).toContain(erwartet)
   })
@@ -113,7 +120,7 @@ describe('Links nach draußen', () => {
   })
 
   test('es bleibt immer etwas zum Suchen übrig', () => {
-    for (const k of KATEGORIEN) for (const p of teile[k]) expect(suchname(p).length, `${p.hersteller} ${p.modell}`).toBeGreaterThan(2)
+    for (const k of VORHANDEN) for (const p of teile[k]) expect(suchname(p).length, `${p.hersteller} ${p.modell}`).toBeGreaterThan(2)
   })
 
   test('eigene Namen bleiben, wie sie sind, und der Preisvergleich bekommt nur den Namen', () => {

@@ -27,6 +27,19 @@ function verteile(monitore: BildTyp[][], frei: BildTyp[]): boolean {
 const einzeln = (liste: BildAnschluesse) => liste.flatMap((a) => Array<BildTyp>(a.anzahl).fill(a.typ))
 const namen = (typen: BildTyp[]) => [...new Set(typen)].map((t) => BILD_NAMEN[t]).join(', ')
 
+/** Lassen sich diese Monitore an diese Ausgänge anschließen, jeder an einen eigenen? */
+export function bildzuordnung(ausgaenge: BildAnschluesse, monitore: BildAnschluesse[]) {
+  const frei = einzeln(ausgaenge)
+  const eingaenge = monitore.map((m) => [...new Set(einzeln(m))])
+  return {
+    ausgaenge: frei.length,
+    zuWenig: monitore.length > frei.length,
+    passt: verteile(eingaenge, frei),
+    namenAusgaenge: namen(frei),
+    namenEingaenge: namen(eingaenge.flat()),
+  }
+}
+
 export function monitoranschluss({ eins, alle }: Auswahl): Urteil {
   const monitore = alle('monitor')
   const karte = eins('grafikkarte')
@@ -35,13 +48,10 @@ export function monitoranschluss({ eins, alle }: Auswahl): Urteil {
   const wo = karte ? 'die Grafikkarte' : 'das Mainboard'
   const ausgaenge = karte ? karte.anschluesse : board!.bildAusgaenge
   if (!ausgaenge) return unbekannt(`welche Bildanschlüsse ${wo} hat,`)
-  const frei = einzeln(ausgaenge)
-  if (monitore.length > frei.length) {
-    return ['fehler', `Es sind ${monitore.length} Monitore geplant, ${wo} hat aber nur ${frei.length} Bildanschlüsse.`]
-  }
+  const z = bildzuordnung(ausgaenge, monitore.map((m) => m.anschluesse ?? []))
+  if (z.zuWenig) return ['fehler', `Es sind ${monitore.length} Monitore geplant, ${wo} hat aber nur ${z.ausgaenge} Bildanschlüsse.`]
   if (monitore.some((m) => !m.anschluesse)) return unbekannt('welche Anschlüsse der Monitor hat,')
-  const eingaenge = monitore.map((m) => [...new Set(einzeln(m.anschluesse!))])
-  return verteile(eingaenge, frei)
-    ? ['ok', `${monitore.length === 1 ? 'Der Monitor lässt' : monitore.length === 2 ? 'Beide Monitore lassen' : `Alle ${monitore.length} Monitore lassen`} sich direkt anschließen (${namen(frei)}).`]
-    : ['warnung', `Nur mit Adapter: ${namen(frei)} am PC und ${namen(eingaenge.flat())} am Monitor passen nicht direkt zusammen.`]
+  return z.passt
+    ? ['ok', `${monitore.length === 1 ? 'Der Monitor lässt' : monitore.length === 2 ? 'Beide Monitore lassen' : `Alle ${monitore.length} Monitore lassen`} sich direkt anschließen (${z.namenAusgaenge}).`]
+    : ['warnung', `Nur mit Adapter: ${z.namenAusgaenge} am PC und ${z.namenEingaenge} am Monitor passen nicht direkt zusammen.`]
 }

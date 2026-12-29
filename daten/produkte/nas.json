@@ -1,0 +1,132 @@
+[
+  {
+    "id": "qnap-ts-233",
+    "kategorie": "nas",
+    "hersteller": "QNAP",
+    "modell": "TS-233",
+    "preis": {
+      "cent": 26000,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/QNAP/TS-233-NAS/html/product/1820646",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/QNAP/TS-233-NAS/html/product/1820646",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "schaechte",
+          "ramGb"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "schaechte": 2,
+      "ramGb": 2,
+      "kerne": null
+    }
+  },
+  {
+    "id": "ugreen-dxp2800s",
+    "kategorie": "nas",
+    "hersteller": "UGREEN",
+    "modell": "NASync DXP2800S",
+    "preis": {
+      "cent": 45300,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/UGREEN/DXP2800S-NAS/html/product/100229787",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/UGREEN/DXP2800S-NAS/html/product/100229787",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "schaechte",
+          "ramGb",
+          "kerne"
+        ]
+      }
+    ],
+    "farbe": "grau",
+    "rgb": null,
+    "daten": {
+      "schaechte": 2,
+      "ramGb": 8,
+      "kerne": 4
+    }
+  },
+  {
+    "id": "qnap-ts-433-4g",
+    "kategorie": "nas",
+    "hersteller": "QNAP",
+    "modell": "TS-433-4G",
+    "preis": {
+      "cent": 50200,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/QNAP/TS-433-4G-NAS/html/product/1909008",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/QNAP/TS-433-4G-NAS/html/product/1909008",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "schaechte",
+          "ramGb",
+          "kerne"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "schaechte": 4,
+      "ramGb": 4,
+      "kerne": 4
+    }
+  },
+  {
+    "id": "ugreen-dxp6800-ultra",
+    "kategorie": "nas",
+    "hersteller": "UGREEN",
+    "modell": "NASync DXP6800 Ultra",
+    "preis": {
+      "cent": 147100,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/UGREEN/NASync-DXP6800-Ultra/html/product/100229863",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/UGREEN/NASync-DXP6800-Ultra/html/product/100229863",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "schaechte",
+          "ramGb",
+          "kerne"
+        ]
+      }
+    ],
+    "farbe": "grau",
+    "rgb": null,
+    "daten": {
+      "schaechte": 6,
+      "ramGb": 8,
+      "kerne": 10
+    }
+  }
+]

@@ -1,11 +1,11 @@
 # Setup-Planer
 
-Plant ein Schreibtisch-Setup passend zu Budget und Zweck: PC, Monitor, Tastatur, Maus, Headset und Windows, mit
-Preisen in Euro für Österreich.
+Plant ein ganzes Setup passend zu Budget und Zweck: PC oder Laptop, Monitor, Peripherie, Audio, Tisch, Stuhl, Licht,
+Netzwerk, NAS, Tasche, Kabel und Zubehör, mit Preisen in Euro für Österreich.
 
 **Ausprobieren:** https://jakob180.github.io/setup-planer/
 
-Stand: Phase 3 von 4.
+Stand: Alle vier geplanten Phasen sind fertig.
 
 - **Plan:** jedes Teil selbst wählen oder tauschen. Preis, Kompatibilität und FPS rechnen sofort mit
 - **Kauf verfolgen:** je Teil „Will ich“, „Bestellt“, „Gekauft“ oder „Habe ich“, dazu bezahlter Betrag, Händler, Kaufdatum,
@@ -13,12 +13,15 @@ Stand: Phase 3 von 4.
 - **Setups:** beliebig viele anlegen, kopieren und umbenennen, alles als Datei sichern und wieder laden
 - **Teilen:** ein Link, in dem das ganze Setup steckt, ohne Budget, Kaufdaten und Notizen
 - **Jetziges Setup:** eintragen, was du hast, und sehen, ob es passt, was es kann und was es wert ist
-- **Teilesuche:** rund 39.000 PC-Teile, Monitore und Eingabegeräte mit technischen Daten, durchsuchbar nach Name
-- **Assistent:** ein paar Fragen beantworten, dann füllt er den Plan passend zum Budget (Gaming und Office)
+- **Upgrade finden:** welches neue Teil dem jetzigen Setup am meisten fürs Geld bringt, samt allem, was dafür mit muss
+- **Vergleichen:** bis zu vier Setups nebeneinander, mit Preis, FPS und allen Unterschieden
+- **Teilesuche:** rund 42.000 Teile mit technischen Daten, durchsuchbar nach Name
+- **Assistent:** ein paar Fragen beantworten, dann füllt er den Plan passend zum Budget. Er kennt Gaming, Office, Schule
+  und Uni, Programmieren, Video und Foto, Streaming sowie Server und NAS
 
-30 Produkte haben wir selbst geprüft, mit Preis und Quelle. Nur aus ihnen wählt der Assistent. Alle anderen stammen aus
+146 Produkte haben wir selbst geprüft, mit Preis und Quelle. Nur aus ihnen wählt der Assistent. Alle anderen stammen aus
 der freien Datenbank [BuildCores OpenDB](https://github.com/buildcores/buildcores-open-db) und haben keinen Preis, den
-trägt man selbst ein. Vergleich nebeneinander, Upgrade-Planer und weitere Zwecke folgen.
+trägt man selbst ein.
 
 ## Auf dem eigenen Rechner
 Braucht [Node.js](https://nodejs.org) ab 22.12. Die Befehle gehen unter Windows, macOS und Linux gleich.

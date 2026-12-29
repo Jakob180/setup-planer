@@ -62,5 +62,69 @@
       "gb": 1000,
       "leseMbs": 6000
     }
+  },
+  {
+    "id": "kingston-nv3-2tb",
+    "kategorie": "ssd",
+    "hersteller": "Kingston",
+    "modell": "NV3 2 TB",
+    "preis": {
+      "cent": 30300,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Kingston/NV3-2-TB-SSD/html/product/100070711",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Kingston/NV3-2-TB-SSD/html/product/100070711",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "anschluss",
+          "gb",
+          "leseMbs"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "anschluss": "m2-pcie",
+      "gb": 2000,
+      "leseMbs": 6000
+    }
+  },
+  {
+    "id": "teamgroup-mp44-4tb",
+    "kategorie": "ssd",
+    "hersteller": "Team Group",
+    "modell": "MP44 4 TB",
+    "preis": {
+      "cent": 53000,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Team-Group/MP44-4-TB-SSD/html/product/1919310",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Team-Group/MP44-4-TB-SSD/html/product/1919310",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "anschluss",
+          "gb",
+          "leseMbs"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "anschluss": "m2-pcie",
+      "gb": 4000,
+      "leseMbs": 7400
+    }
   }
 ]

@@ -1,12 +1,12 @@
-import { monitorBedarf, type Platz } from '../bedarf'
+import { artenFuer, monitorBedarf, type Platz } from '../bedarf'
 import { begruende } from '../begruendung'
 import { schaetzeFps } from '../fps'
 import { kostenVon } from '../kauf/kosten'
-import { pruefe, type Teil } from '../kompatibilitaet'
-import { KATEGORIEN, type Antworten, type Gaming, type Position, type Produkt, type ProduktVon, type Setup } from '../modell'
+import { pruefe, regelnZu, type Teil } from '../kompatibilitaet'
+import { KATEGORIEN, zahl, type Antworten, type Gaming, type Position, type Produkt, type ProduktVon, type Setup } from '../modell'
 import { festeAus, produktVon } from './feste'
 import { SICHTBAR } from './punkte'
-import { leistung, machePlan, passt, teileDer, wunschPunkte, type Plan } from './suche'
+import { artVon, leistung, machePlan, passt, tascheMoeglich, teileDer, wunschPunkte, type Plan } from './suche'
 import type { Belegung, Bewertung, SpielErgebnis, Welt, Wunsch } from './typen'
 
 /**
@@ -16,9 +16,18 @@ import type { Belegung, Bewertung, SpielErgebnis, Welt, Wunsch } from './typen'
 export function planVon(setup: Setup, antworten: Antworten, welt: Welt): { plan: Plan; belegung: Belegung } {
   const feste = festeAus(setup)
   const frei = setup.positionen.filter((p) => !feste.includes(p))
-  const plaetze = frei.map(({ id, kategorie, menge }): Platz => ({
-    id, kategorie, menge, ...(kategorie === 'monitor' && { monitor: monitorBedarf(antworten, id) }),
-  }))
+  const plaetze = frei.map((position): Platz => {
+    const { id, kategorie, menge } = position
+    const arten = artenFuer(antworten, kategorie)
+    const produkt = produktVon(position, welt)
+    const art = produkt && artVon(produkt)
+    return {
+      id, kategorie, menge,
+      ...(kategorie === 'monitor' && { monitor: monitorBedarf(antworten, id) }),
+      // Ein Switch wird nur gegen einen anderen Switch getauscht, auch wenn der Assistent Router plant.
+      ...(art ? { arten: arten?.includes(art) ? arten : [art] } : arten && { arten }),
+    }
+  })
   const hat = (k: Position['kategorie']) => setup.positionen.some((p) => p.kategorie === k)
   if (hat('cpu') && !hat('kuehler')) plaetze.push({ id: 'kuehler', kategorie: 'kuehler', menge: 1 })
   const plan = machePlan(antworten, welt, feste, plaetze)
@@ -96,8 +105,11 @@ function gehaeuseGroesse(gewaehlt: ProduktVon<'gehaeuse'>, belegung: Belegung, p
     .toSorted((x, y) => x.daten.volumenL! - y.daten.volumenL!)[0]
   if (!kleinstes) return { erfuellt: true, text: `Das Gehäuse ist mit ${liter} Litern das kleinste in unserem Katalog.` }
   const name = `${kleinstes.hersteller} ${kleinstes.modell} (${kleinstes.daten.volumenL} Liter)`
-  const grund = !passt(plan, { ...belegung, gehaeuse: kleinstes })
-    ? 'dort passen die Teile nicht hinein'
+  const mitKleinem = { ...belegung, gehaeuse: kleinstes }
+  const grund = !passt(plan, mitKleinem)
+    ? pruefe(teileDer(plan, mitKleinem), regelnZu(['gehaeuse'])).some((p) => p.ergebnis === 'fehler')
+      ? 'dort passen die Teile nicht hinein'
+      : 'ob alles hineinpasst, lässt sich nicht prüfen, weil der Hersteller nicht alle Maße nennt'
     : kleinstes.rgb && plan.bedarf.wuensche.rgb === 'nein'
       ? 'es hat aber RGB-Beleuchtung, die du nicht willst'
       : 'es passt aber schlechter zu deinen anderen Wünschen oder zum Budget'
@@ -105,10 +117,17 @@ function gehaeuseGroesse(gewaehlt: ProduktVon<'gehaeuse'>, belegung: Belegung, p
 }
 
 /** `neue` sind die Teile, die noch gekauft werden. Was schon da ist, hat niemand nach diesen Wünschen ausgesucht. */
-function wuensche(neue: Produkt[], belegung: Belegung, plan: Plan): Wunsch[] {
+function wuensche(neue: Produkt[], belegung: Belegung, plan: Plan, umfang: Antworten['umfang']): Wunsch[] {
+  const teile = teileDer(plan, belegung).map((t) => t.produkt)
+  const laptopZoll = teile.find((p) => p.kategorie === 'laptop')?.daten.zoll
+  const hatTasche = teile.some((p) => p.kategorie === 'tasche')
   const w = plan.bedarf.wuensche
   const liste: Wunsch[] = []
   if (neue.length === 0) return liste
+
+  if (umfang.includes('tasche') && laptopZoll && !hatTasche && !tascheMoeglich(plan.welt, laptopZoll)) {
+    liste.push({ erfuellt: false, text: `Für einen Laptop mit ${zahl(laptopZoll)} Zoll haben wir keine passende Tasche im Katalog.` })
+  }
 
   if (w.farbe !== 'egal') {
     const sichtbar = neue.filter((p) => SICHTBAR.includes(p.kategorie))
@@ -157,7 +176,7 @@ export function bewerte(setup: Setup, welt: Welt): Bewertung {
   const { plan, belegung } = planVon(setup, setup.antworten, welt)
   return {
     ...basis,
-    wuensche: wuensche(zuZahlen.map((x) => x.produkt), belegung, plan),
+    wuensche: wuensche(zuZahlen.map((x) => x.produkt), belegung, plan, setup.antworten.umfang),
     nutzen: leistung(plan, belegung) + wunschPunkte(plan, belegung),
   }
 }

@@ -2,11 +2,12 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { setzeGaming } from '../../logik/bauen'
 import { bewerte, produktVon, type Bewertung } from '../../logik/empfehlung'
 import type { Position, Produkt, Setup } from '../../logik/modell'
+import { nummern } from '../gruppen'
 import { geheZu, waehlen } from '../route'
 import { TeilenFenster } from '../setups/TeilenFenster'
 import { Zeichnung, type Position as Zeichenposition } from '../Zeichnung'
 import { welt, type Art, type Zustand } from '../zustand'
-import { Fps } from './Fps'
+import { Fps, LaptopFps } from './Fps'
 import { Pruefungen, Stoerung } from './Pruefungen'
 import { Teileliste } from './Teileliste'
 
@@ -43,6 +44,7 @@ export function Uebersicht({ zustand, art, titel, kopf, hinweis, zusatz, rand }:
         <aside>
           <Pruefungen pruefungen={bewertung.pruefungen} art={art} planeRest={art === 'plan' && setup.antworten ? zustand.planeRest : null} />
           {hatPc(setup) && <Fps ergebnisse={bewertung.fps} gaming={setup.gaming} onChange={(g) => zustand.aendere(art, setzeGaming(setup, g))} />}
+          {!hatPc(setup) && setup.gaming && setup.positionen.some((p) => p.kategorie === 'laptop') && <LaptopFps />}
           {rand?.(bewertung)}
         </aside>
       </div>
@@ -51,9 +53,12 @@ export function Uebersicht({ zustand, art, titel, kopf, hinweis, zusatz, rand }:
   )
 }
 
-export const zeichenpositionen = (setup: Setup): Zeichenposition[] => setup.positionen.flatMap((p, i) => {
-  const produkt = produktVon(p, welt)
-  return produkt ? [{ id: p.id, nr: i + 1, menge: p.menge, produkt }] : []
-})
+export function zeichenpositionen(setup: Setup): Zeichenposition[] {
+  const nr = nummern(setup)
+  return setup.positionen.flatMap((p) => {
+    const produkt = produktVon(p, welt)
+    return produkt ? [{ id: p.id, nr: nr.get(p.id)!, menge: p.menge, produkt }] : []
+  })
+}
 
 export const hatPc = (setup: Setup) => setup.positionen.some((p) => p.kategorie === 'cpu' || p.kategorie === 'grafikkarte')

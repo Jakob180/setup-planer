@@ -40,6 +40,10 @@ export const FELD_NAMEN: Record<string, string> = {
   watt: 'Leistung', effizienz: 'Effizienz', mainboardFormat: 'Mainboard-Format', grafikkarteMaxMm: 'Platz Grafikkarte', kuehlerMaxMm: 'Platz Kühler',
   netzteilFormat: 'Netzteil-Format', netzteilMaxMm: 'Platz Netzteil', volumenL: 'Volumen', zoll: 'Zoll', aufloesung: 'Auflösung', hz: 'Hertz',
   panel: 'Panel', hoehenverstellbar: 'Höhenverstellbar', verbindung: 'Verbindung', layout: 'Layout', dpi: 'dpi', mikrofon: 'Mikrofon', sprache: 'Sprache',
+  sataPlaetze: 'SATA-Anschlüsse', festplattenPlaetze: 'Festplattenplätze', pixel: 'Bildpunkte', prozessor: 'Prozessor', ramGb: 'Arbeitsspeicher', ssdGb: 'SSD',
+  gewichtG: 'Gewicht', akkuWh: 'Akku', system: 'Betriebssystem', schaechte: 'Festplattenplätze', upm: 'Drehzahl', dauerbetrieb: 'Eignung für Dauerbetrieb',
+  breiteCm: 'Breite', tiefeCm: 'Tiefe', stehhoehe: 'Stehhöhe', maxLastKg: 'Traglast', lordose: 'Rückenstütze', armlehnen: 'Armlehnen', art: 'Art',
+  lumen: 'Helligkeit', dimmbar: 'Dimmbar', wlanStandard: 'WLAN-Version', lanPlaetze: 'Netzwerkbuchsen', modem: 'Modem', maxZoll: 'größte Zollzahl', laengeCm: 'Länge',
 }
 
 /** "Monitor", und wenn es mehrere gibt "Monitor 2" */

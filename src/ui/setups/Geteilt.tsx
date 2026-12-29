@@ -7,10 +7,11 @@ import { legeAn, offenes } from '../../logik/setups'
 import { alsEigenes, ausText } from '../../logik/teilen'
 import { entpacke } from '../../teilen'
 import { platzName, titelVon } from '../format'
+import { gruppen, nummern } from '../gruppen'
 import { geheZu } from '../route'
-import { Fps } from '../uebersicht/Fps'
+import { Fps, LaptopFps } from '../uebersicht/Fps'
 import { Pruefungen, Stoerung } from '../uebersicht/Pruefungen'
-import { Betrag, GRUPPEN, Shop } from '../uebersicht/Teileliste'
+import { Betrag, Shop } from '../uebersicht/Teileliste'
 import { hatPc, zeichenpositionen } from '../uebersicht/Uebersicht'
 import { Zeichnung } from '../Zeichnung'
 import { welt, type Zustand } from '../zustand'
@@ -40,6 +41,7 @@ export function Geteilt({ zustand, code }: { zustand: Zustand; code: string }) {
 function Ansicht({ zustand, setup }: { zustand: Zustand; setup: Setup }) {
   const bewertung = useMemo(() => bewerte(setup, welt), [setup])
   const allesDa = setup.positionen.every((p) => p.status === 'habe')
+  const nr = nummern(setup)
 
   function speichere() {
     const neu = legeAn(zustand.sammlung, alsEigenes(setup))
@@ -66,12 +68,12 @@ function Ansicht({ zustand, setup }: { zustand: Zustand; setup: Setup }) {
       </div>
       <div className="spalten">
         <div className="teile">
-          {GRUPPEN.map(({ name, kategorien }) => {
-            const hier = setup.positionen.filter((p) => kategorien.includes(p.kategorie))
+          {gruppen(setup).map(({ name, zeilen }) => {
+            const hier = zeilen.flatMap((k) => setup.positionen.filter((p) => p.kategorie === k))
             return hier.length > 0 && (
               <section key={name}>
                 <h2>{name}</h2>
-                <ol>{hier.map((p) => <Teil key={p.id} setup={setup} position={p} ohneBetrag={allesDa} />)}</ol>
+                <ol>{hier.map((p) => <Teil key={p.id} setup={setup} position={p} nr={nr.get(p.id)!} ohneBetrag={allesDa} />)}</ol>
               </section>
             )
           })}
@@ -79,17 +81,18 @@ function Ansicht({ zustand, setup }: { zustand: Zustand; setup: Setup }) {
         <aside>
           <Pruefungen pruefungen={bewertung.pruefungen} art={allesDa ? 'bestand' : 'plan'} planeRest={null} />
           {hatPc(setup) && setup.gaming && <Fps ergebnisse={bewertung.fps} gaming={setup.gaming} />}
+          {!hatPc(setup) && setup.gaming && setup.positionen.some((p) => p.kategorie === 'laptop') && <LaptopFps />}
         </aside>
       </div>
     </div>
   )
 }
 
-function Teil({ setup, position, ohneBetrag }: { setup: Setup; position: Position; ohneBetrag: boolean }) {
+function Teil({ setup, position, nr, ohneBetrag }: { setup: Setup; position: Position; nr: number; ohneBetrag: boolean }) {
   const produkt = produktVon(position, welt)
   return (
     <li>
-      <span className="nr" aria-hidden="true">{setup.positionen.indexOf(position) + 1}</span>
+      <span className="nr" aria-hidden="true">{nr}</span>
       <div>
         <p className="art">{platzName(position, setup)}</p>
         <h3>{position.menge > 1 && `${position.menge} × `}{produkt ? titelVon(produkt) : 'Dieses Teil ist nicht mehr im Katalog'}</h3>

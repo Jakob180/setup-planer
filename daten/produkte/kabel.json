@@ -1,0 +1,126 @@
+[
+  {
+    "id": "digitus-cat6-5m",
+    "kategorie": "kabel",
+    "hersteller": "Digitus",
+    "modell": "Patchkabel CAT 6, 5 m",
+    "preis": {
+      "cent": 379,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Digitus/Patchkabel-CAT-6-S-FTP-5m/html/product/100196764",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Digitus/Patchkabel-CAT-6-S-FTP-5m/html/product/100196764",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "laengeCm"
+        ]
+      }
+    ],
+    "farbe": "grau",
+    "rgb": null,
+    "daten": {
+      "art": "lan",
+      "laengeCm": 500
+    }
+  },
+  {
+    "id": "digitus-displayport-2m",
+    "kategorie": "kabel",
+    "hersteller": "Digitus",
+    "modell": "DisplayPort-Kabel 8K, 2 m",
+    "preis": {
+      "cent": 619,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Digitus/DisplayPort-Anschlusskabel-UHD-8K/html/product/100046819",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Digitus/DisplayPort-Anschlusskabel-UHD-8K/html/product/100046819",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "laengeCm"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "displayport",
+      "laengeCm": 200
+    }
+  },
+  {
+    "id": "digitus-hdmi-2m",
+    "kategorie": "kabel",
+    "hersteller": "Digitus",
+    "modell": "HDMI Ultra High Speed, 2 m",
+    "preis": {
+      "cent": 939,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Digitus/HDMI-Ultra-High-Speed-Anschlusskabel-mit-Ethernet-UHD-8K/html/product/100060740",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Digitus/HDMI-Ultra-High-Speed-Anschlusskabel-mit-Ethernet-UHD-8K/html/product/100060740",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "laengeCm"
+        ]
+      }
+    ],
+    "farbe": "schwarz/grau",
+    "rgb": null,
+    "daten": {
+      "art": "hdmi",
+      "laengeCm": 200
+    }
+  },
+  {
+    "id": "ugreen-usb-c-100w-2m",
+    "kategorie": "kabel",
+    "hersteller": "UGREEN",
+    "modell": "Uno USB-C 100 W, 2 m",
+    "preis": {
+      "cent": 1329,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/UGREEN/Uno-USB-C-auf-USB-C-Kabel-100W-/html/product/100202155",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/UGREEN/Uno-USB-C-auf-USB-C-Kabel-100W-/html/product/100202155",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "laengeCm"
+        ]
+      }
+    ],
+    "farbe": "schwarz/grau",
+    "rgb": null,
+    "daten": {
+      "art": "usb-c",
+      "laengeCm": 200
+    }
+  }
+]

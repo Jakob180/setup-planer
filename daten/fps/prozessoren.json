@@ -26,6 +26,76 @@
       "abgeleitet": null
     },
     {
+      "chip": "ryzen-9-7950x3d",
+      "name": "Ryzen 9 7950X3D",
+      "index": 86.3,
+      "grenzen": {
+        "cs2": 577,
+        "cyberpunk": 185
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "core-i9-14900k",
+      "name": "Core i9-14900K",
+      "index": 79.0,
+      "grenzen": {
+        "cs2": 517,
+        "cyberpunk": 165
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-9-9950x",
+      "name": "Ryzen 9 9950X",
+      "index": 77.6,
+      "grenzen": {
+        "cs2": 523,
+        "cyberpunk": 160
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-7-9700x",
+      "name": "Ryzen 7 9700X",
+      "index": 77.1,
+      "grenzen": {
+        "cs2": 526,
+        "cyberpunk": 162
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-7-7700x",
+      "name": "Ryzen 7 7700X",
+      "index": 76.1,
+      "grenzen": {
+        "cs2": 514,
+        "cyberpunk": 166
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "core-ultra-9-285k",
+      "name": "Core Ultra 9 285K",
+      "index": 75.1,
+      "grenzen": {
+        "cs2": 514,
+        "cyberpunk": 151
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-9-7950x",
+      "name": "Ryzen 9 7950X",
+      "index": 75.1,
+      "grenzen": {
+        "cs2": 498,
+        "cyberpunk": 161
+      },
+      "abgeleitet": null
+    },
+    {
       "chip": "ryzen-5-9600x",
       "name": "Ryzen 5 9600X",
       "index": 73.7,
@@ -39,7 +109,30 @@
       "chip": "ryzen-5-7600x",
       "name": "Ryzen 5 7600X",
       "index": 72.7,
-      "grenzen": {},
+      "grenzen": {
+        "cs2": 498,
+        "cyberpunk": 154
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-7-5800x3d",
+      "name": "Ryzen 7 5800X3D",
+      "index": 72.2,
+      "grenzen": {
+        "cs2": 495,
+        "cyberpunk": 164
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "core-i9-12900k",
+      "name": "Core i9-12900K",
+      "index": 70.7,
+      "grenzen": {
+        "cs2": 428,
+        "cyberpunk": 153
+      },
       "abgeleitet": null
     },
     {

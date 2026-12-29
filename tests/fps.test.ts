@@ -94,13 +94,21 @@ describe('mit den echten Tabellen', () => {
     }
   })
 
+  // „Stärker“ heißt: in jedem Messwert mindestens gleich gut. Nur nach dem Schnitt zu ordnen wäre falsch,
+  // weil sich Karten je nach Auflösung und Prozessoren je nach Spiel überholen.
   test.each(faelle)('$spiel $aufloesung $grafik: stärkere Teile sind nie langsamer', (fall) => {
-    const folge = (liste: Schaetzung[]) => {
-      for (let i = 1; i < liste.length; i++) expect(liste[i]!.richtwert).toBeGreaterThanOrEqual(liste[i - 1]!.richtwert)
+    const verkaufte = fpsTabellen.karten.filter((k) => katalog.some((p) => p.kategorie === 'grafikkarte' && p.daten.chip === k.chip))
+    const pruefe = <T extends { chip: string }>(teile: T[], staerker: (a: T, b: T) => boolean, schaetze: (t: T) => ReturnType<typeof echt>) => {
+      const zuLangsam = teile.flatMap((a) => teile.flatMap((b) => {
+        if (a === b || !staerker(a, b)) return []
+        const [x, y] = [schaetze(a), schaetze(b)]
+        return bekannt(x) && bekannt(y) && x.richtwert < y.richtwert ? [`${a.chip} ${x.richtwert} < ${b.chip} ${y.richtwert}`] : []
+      }))
+      expect(zuLangsam).toEqual([])
     }
-    const verkaufte = karten.filter((k) => katalog.some((p) => p.kategorie === 'grafikkarte' && p.daten.chip === k))
-    folge(verkaufte.map((k) => echt(fall, k, 'ryzen-7-7800x3d')).filter(bekannt))
-    folge(prozessoren.map((p) => echt(fall, 'rtx-5070', p)).filter(bekannt))
+    pruefe(verkaufte, (a, b) => AUFLOESUNGEN.every((r) => a[r] >= b[r]), (k) => echt(fall, k.chip, 'ryzen-7-7800x3d'))
+    pruefe(fpsTabellen.prozessoren, (a, b) => a.index >= b.index && SPIELE.every((s) => (a.grenzen[s] ?? Infinity) >= (b.grenzen[s] ?? 0)),
+      (p) => echt(fall, 'rtx-5070', p.chip))
   })
 
   test('jede Grafikkarte im Katalog hat einen Leistungsindex', () => {

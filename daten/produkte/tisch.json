@@ -1,0 +1,247 @@
+[
+  {
+    "id": "ikea-torald",
+    "kategorie": "tisch",
+    "hersteller": "IKEA",
+    "modell": "TORALD 65 × 40 cm",
+    "preis": {
+      "cent": 1999,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/torald-schreibtisch-weiss-90493955/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/torald-schreibtisch-weiss-90493955/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "breiteCm",
+          "tiefeCm",
+          "stehhoehe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "breiteCm": 65,
+      "tiefeCm": 40,
+      "stehhoehe": false,
+      "maxLastKg": 50
+    }
+  },
+  {
+    "id": "ikea-lagkapten-adils-120",
+    "kategorie": "tisch",
+    "hersteller": "IKEA",
+    "modell": "LAGKAPTEN / ADILS 120 × 60 cm",
+    "preis": {
+      "cent": 4999,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/lagkapten-adils-schreibtisch-eicheneff-wlas-schwarz-s69416884/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "breiteCm",
+          "tiefeCm",
+          "stehhoehe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "eicheneffekt/schwarz",
+    "rgb": null,
+    "daten": {
+      "breiteCm": 120,
+      "tiefeCm": 60,
+      "stehhoehe": false,
+      "maxLastKg": 50
+    }
+  },
+  {
+    "id": "ikea-micke-105",
+    "kategorie": "tisch",
+    "hersteller": "IKEA",
+    "modell": "MICKE 105 × 50 cm",
+    "preis": {
+      "cent": 8999,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/micke-schreibtisch-weiss-80213074/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/micke-schreibtisch-weiss-80213074/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "breiteCm",
+          "tiefeCm",
+          "stehhoehe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "breiteCm": 105,
+      "tiefeCm": 50,
+      "stehhoehe": false,
+      "maxLastKg": 50
+    }
+  },
+  {
+    "id": "ikea-malm-140",
+    "kategorie": "tisch",
+    "hersteller": "IKEA",
+    "modell": "MALM 140 × 65 cm",
+    "preis": {
+      "cent": 16900,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/malm-schreibtisch-weiss-60214159/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/malm-schreibtisch-weiss-60214159/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "breiteCm",
+          "tiefeCm",
+          "stehhoehe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "breiteCm": 140,
+      "tiefeCm": 65,
+      "stehhoehe": false,
+      "maxLastKg": 50
+    }
+  },
+  {
+    "id": "ikea-trotten-elektrisch-160",
+    "kategorie": "tisch",
+    "hersteller": "IKEA",
+    "modell": "TROTTEN elektrisch 160 × 80 cm",
+    "preis": {
+      "cent": 25900,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/trotten-schreibtisch-sitz-steh-elektrisch-eschenachbildung-weiss-s89621906/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/trotten-schreibtisch-sitz-steh-elektrisch-eschenachbildung-weiss-s89621906/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "breiteCm",
+          "tiefeCm",
+          "stehhoehe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "eschenachbildung/weiß",
+    "rgb": null,
+    "daten": {
+      "breiteCm": 160,
+      "tiefeCm": 80,
+      "stehhoehe": true,
+      "maxLastKg": 50
+    }
+  },
+  {
+    "id": "endorfy-atlas-s-electric",
+    "kategorie": "tisch",
+    "hersteller": "ENDORFY",
+    "modell": "Atlas S Electric 114 × 60 cm",
+    "preis": {
+      "cent": 17090,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ENDORFY/Atlas-S-Electric-Gaming-Tisch/html/product/100182982",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ENDORFY/Atlas-S-Electric-Gaming-Tisch/html/product/100182982",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "breiteCm",
+          "tiefeCm",
+          "stehhoehe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "nussbaum/schwarz",
+    "rgb": null,
+    "daten": {
+      "breiteCm": 114,
+      "tiefeCm": 60,
+      "stehhoehe": true,
+      "maxLastKg": 80
+    }
+  },
+  {
+    "id": "endorfy-atlas-l",
+    "kategorie": "tisch",
+    "hersteller": "ENDORFY",
+    "modell": "Atlas L 150 × 78 cm",
+    "preis": {
+      "cent": 27800,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ENDORFY/Atlas-L-Gaming-Tisch/html/product/1878263",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ENDORFY/Atlas-L-Gaming-Tisch/html/product/1878263",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "breiteCm",
+          "tiefeCm",
+          "stehhoehe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "breiteCm": 150,
+      "tiefeCm": 78,
+      "stehhoehe": false,
+      "maxLastKg": 80
+    }
+  }
+]

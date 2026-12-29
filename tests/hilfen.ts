@@ -13,7 +13,12 @@ export const gamingAntworten: Antworten = {
   zwecke: ['gaming'],
   gaming: { spiele: ['cs2'], aufloesung: 'fhd', zielFps: 144, grafik: 'mittel' },
   office: null,
-  vorlieben: { leise: false, klein: false, rgb: 'egal', farbe: 'egal', wlan: false },
+  schule: null,
+  programmieren: null,
+  video: null,
+  streaming: null,
+  server: null,
+  vorlieben: { leise: false, klein: false, rgb: 'egal', farbe: 'egal', wlan: false, geraet: 'pc' },
 }
 
 export const officeAntworten: Antworten = {

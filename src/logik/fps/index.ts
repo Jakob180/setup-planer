@@ -84,7 +84,11 @@ export function schaetzeFps(a: FpsAnfrage, t: FpsTabellen): Schaetzung | KeineSc
     art = genau.chip === karte.chip ? 'gemessen' : 'umgerechnet'
     const weitWeg = genau.faktor < 0.5 || genau.faktor > 2
     const streuung = art === 'gemessen' ? STREUUNG.gemessen : weitWeg ? STREUUNG.weitWeg : STREUUNG.umgerechnet
-    richtwert = genau.fps * genau.faktor
+    // Umgerechnete Werte dürfen nie über der Messung einer stärkeren Karte liegen: Dort bremst dann schon der Prozessor.
+    const staerkere = messungen
+      .filter((m) => m.art === 'messwert' && m.aufloesung === a.aufloesung && m.grafik === a.grafik && m.faktor < 1)
+      .map((m) => m.fps)
+    richtwert = Math.min(genau.fps * genau.faktor, ...staerkere)
     von = richtwert * (1 - streuung)
     bis = richtwert * (1 + streuung)
     quellen.add(genau.quelle)

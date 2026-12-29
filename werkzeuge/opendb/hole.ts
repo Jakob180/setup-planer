@@ -7,9 +7,8 @@
  * Neuer Stand: VERSION und ABGERUFEN ändern, dann den Befehl ausführen. Mehr dazu in docs/daten-pflegen.md.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import type { Kategorie } from '../../src/logik/modell'
 import { leseTar } from './tar.ts'
-import { ORDNER, uebersetze, type Rohteil } from './uebersetze.ts'
+import { ORDNER, uebersetze, type OpendbKategorie, type Rohteil } from './uebersetze.ts'
 
 const REPO = 'https://github.com/buildcores/buildcores-open-db'
 const VERSION = '3c6953f529d0b9e36514b2b38618415819670283'
@@ -34,7 +33,7 @@ for (const { name, inhalt } of leseTar(await lade())) {
 }
 
 mkdirSync(ZIEL, { recursive: true })
-for (const [kategorie, ordner] of Object.entries(ORDNER) as [Kategorie, string][]) {
+for (const [kategorie, ordner] of Object.entries(ORDNER) as [OpendbKategorie, string][]) {
   const eintraege = roh.get(ordner)
   if (!eintraege) throw new Error(`Im Archiv fehlt der Ordner ${ordner}. Hat sich der Aufbau der Datenbank geändert?`)
   const teile = uebersetze(kategorie, eintraege)

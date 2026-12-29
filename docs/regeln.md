@@ -5,17 +5,56 @@ Feste Regeln, keine KI. Gleiche Antworten ergeben immer dasselbe Setup.
 ## 1. Was das Setup können muss
 Quelle im Code: `src/logik/bedarf`
 
-| Teil | Mindestens | Gut wäre |
-|---|---|---|
-| Prozessor | 4 Kerne, mit Gaming 6 | 4 Kerne, mit Gaming oder vielen Programmen 6 |
-| Arbeitsspeicher | 16 GB | 16 GB, mit Gaming, großen Tabellen oder vielen Programmen 32 GB |
-| Grafikspeicher (nur Gaming) | Full HD 6 GB, WQHD 8 GB, 4K 12 GB | |
-| SSD | 500 GB | mit Gaming 1 TB |
-| Monitor zum Spielen | genau die gewählte Auflösung | so viel Hertz wie das FPS-Ziel |
-| Monitor fürs Büro | jede Auflösung, 60 Hz | ab 4 Stunden höhenverstellbar, ab 6 Stunden WQHD |
+Jede Zelle heißt „mindestens, gut wäre“. Bei mehreren Zwecken gilt überall der höhere Wert.
 
-Ohne Gaming wird keine Grafikkarte eingeplant, der Prozessor braucht dann eine eigene Grafikeinheit. Ist WLAN
-gewünscht, kommen nur Mainboards mit WLAN infrage. Diese Grenzen sind unsere Einschätzung, keine Messung.
+| Aufgabe | Kerne | Arbeitsspeicher | SSD | Grafikspeicher |
+|---|---|---|---|---|
+| Einfaches: Texte, Browser, Videoanrufe | 4, 4 | 16, 16 GB | 500, 500 GB | |
+| Große Tabellen, vieles gleichzeitig, Websites | 4, 6 | 16, 32 GB | 500, 500 GB | |
+| Gaming | 6, 6 | 16, 32 GB | 500, 1000 GB | Full HD 6 GB, WQHD 8 GB, 4K 12 GB |
+| Schule: Programmieren | 4, 6 | 16, 16 GB | 500, 500 GB | |
+| Schule: Bilder und Videos | 4, 6 | 16, 32 GB | 500, 1000 GB | |
+| Schule: CAD und 3D | 4, 6 | 16, 32 GB | 500, 1000 GB | 4, 8 GB |
+| Apps und große Projekte, Docker | 6, 8 (doppelt) | 16, 32 GB | 500, 1000 GB | |
+| Spiele entwickeln | 6, 8 (doppelt) | 16, 32 GB | 1000, 2000 GB | 8, 12 GB |
+| KI-Modelle am eigenen Rechner | 6, 8 (doppelt) | 16, 32 GB | 1000, 2000 GB | 8, 16 GB, nur NVIDIA |
+| Fotos | 4, 6 | 16, 32 GB | 500, 1000 GB | |
+| Videos in Full HD | 6, 8 (doppelt) | 16, 32 GB | 1000, 2000 GB | 4, 8 GB |
+| Videos in 4K | 8, 12 (doppelt) | 32, 64 GB | 1000, 2000 GB | 8, 12 GB |
+| Streaming | 6, 8 (doppelt) | 16, 32 GB | 500, 1000 GB | |
+
+„Doppelt“ heißt: Hier wartet man oft auf den Prozessor, deshalb zählen Kerne in der Bewertung doppelt.
+
+- **Monitor zum Spielen:** genau die gewählte Auflösung, so viel Hertz wie das FPS-Ziel
+- **Monitor zum Arbeiten:** jede Auflösung, 60 Hz. Ab 4 Stunden am Tag höhenverstellbar, ab 6 Stunden und bei Fotos und
+  Videos WQHD, bei 4K-Videos 4K
+- **Grafikkarte:** nur, wenn eine Aufgabe Grafikspeicher braucht. Sonst muss der Prozessor eine eigene Grafikeinheit haben
+- **WLAN:** ist es gewünscht, kommen nur Mainboards mit WLAN infrage
+- **Laptop:** muss dasselbe können. Für einfache Aufgaben genügen 8 GB Arbeitsspeicher und 256 GB. Für Gaming und CAD
+  kommen nur Windows-Geräte infrage, dafür und für die meisten Programmier-Aufgaben keine mit ARM-Prozessor
+- **Tisch:** 120 cm für einen Monitor, 140 für zwei, 180 für drei
+- **Server:** entweder ein eigenes NAS oder der PC. Mit Ausfallschutz zwei gleiche Festplatten, jede fasst alles. Ein NAS
+  nur für Dateien braucht 1 GB Arbeitsspeicher, gut wären 2. Laufen darauf eigene Dienste, 4 und 8 GB
+
+### Woher die Werte kommen
+Die Hersteller geben Folgendes an. Wo sie nichts sagen oder weit auseinanderliegen, haben wir selbst entschieden.
+
+- [Adobe Premiere Pro](https://helpx.adobe.com/premiere-pro/system-requirements/2024.html): 16 GB Arbeitsspeicher für HD,
+  32 GB für 4K. Grafikspeicher 4 GB für HD, 6 GB und mehr für 4K
+- [Lightroom Classic](https://helpx.adobe.com/lightroom-classic/desktop/introduction-to-lightroom-classic/system-requirements.html):
+  mindestens 8 GB, empfohlen 16 GB und mehr
+- [Android Studio](https://developer.android.com/studio/install): 16 GB mit Emulator, empfohlen 32 GB
+- [Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine):
+  Vierkern-Prozessor, 32 GB, Grafikspeicher 8 GB und mehr
+- [Autodesk Inventor 2026](https://autodesk.com/support/technical/article/System-requirements-for-Autodesk-Inventor-2026):
+  empfohlen 64 GB und eine Grafikkarte mit 8 GB. Für Schulprojekte halten wir 32 GB für genug
+- [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/): 8 GB
+- [Ollama](https://docs.ollama.com/gpu) läuft auf NVIDIA und AMD. Dass wir für KI nur NVIDIA vorschlagen, ist eine
+  Vereinfachung: Viele andere Programme setzen CUDA voraus. Offizielle Angaben zum Grafikspeicher gibt es dort nicht
+- [OBS](https://obsproject.com/kb/system-requirements) nennt keine Werte für Prozessor und Arbeitsspeicher, die beim
+  Streaming sind unsere Einschätzung
+
+Die Werte fürs Spielen, die Kerne und die SSD-Größen sind ebenfalls unsere Einschätzung, keine Messung.
 
 ## 2. Was zusammenpassen muss
 Quelle im Code: `src/logik/kompatibilitaet`
@@ -31,9 +70,15 @@ Quelle im Code: `src/logik/kompatibilitaet`
 | Mainboard-Format, Kartenlänge, Kühlerhöhe, Netzteil | passt nicht ins Gehäuse | |
 | M.2 | mehr SSDs als Plätze | |
 | Monitoranschluss | mehr Monitore als Anschlüsse | nur mit Adapter |
+| Festplatten | mehr als ins NAS oder in den PC passen | |
+| Laptop und Monitor | | mehr Monitore als Anschlüsse, oder nur mit Adapter |
+| Tasche | | Laptop größer, als die Tasche angibt |
+| Tischbreite | | Monitore nebeneinander breiter als der Tisch |
+| Monitorarm | | Monitor größer, als der Arm trägt |
 
 Fehlt eine Angabe, lautet das Ergebnis **nicht prüfbar**, nie „passt“. Neue Teile empfiehlt der Planer nur, wenn
-alles geprüft und in Ordnung ist. Bei Teilen, die du schon hast, sind Warnungen und „nicht prüfbar“ erlaubt und
+alles geprüft und in Ordnung ist. Ausgenommen sind Laptop und Monitor, Tischbreite und Monitorarm, das ist unpraktisch,
+aber lösbar. Bei Teilen, die du schon hast, sind Warnungen und „nicht prüfbar“ erlaubt und
 werden angezeigt.
 
 Annahmen beim Strom: Ohne Herstellerangabe zieht ein Prozessor höchstens das 1,35-Fache seiner TDP. Mainboard,
@@ -45,10 +90,19 @@ Quelle im Code: `src/logik/empfehlung/punkte.ts`
 | Wofür | Höchstens |
 |---|---|
 | FPS im Verhältnis zum Ziel (Schnitt über alle Spiele) | 100 |
-| Arbeitsspeicher, Hertz | je 15 |
+| Hertz des Monitors, gemessen am FPS-Ziel | 30 |
+| Arbeitsspeicher, Grafikspeicher (außer beim Spielen) | je 15 |
 | SSD, Auflösung | je 12 |
-| Prozessorkerne | 10 |
-| Höhenverstellbarer Monitor (ab 4 Stunden am Tag) | 8 |
+| Prozessorkerne | 10, bei Rechenlast 20 |
+| Gewicht des Laptops, wenn er täglich mitkommt | 10, voll bis 1,4 kg |
+| Breite des Tischs | 10 |
+| Höhenverstellbarer Monitor (ab 4 Stunden am Tag), Stehtisch (ab 6 Stunden), Größe je Festplatte | je 8 |
+| Akku des Laptops, wenn er täglich mitkommt | 6, voll ab 60 Wh |
+| Webcam (Full HD genügt), WLAN-Version des Routers (6 genügt), Arbeitsspeicher des NAS | je 6 |
+| Stuhl: Rückenstütze, verstellbare Armlehnen | je 4, unter 4 Stunden am Tag ein Viertel |
+| Lautsprecher (8 W genügen) | 4 |
+| Maus (3.200 dpi genügen, nur Gaming) | 3 |
+| Dimmbares Licht | 2 |
 | Wunsch „leise“ (Zusatzkühler), Wunsch „klein“ (Gehäusevolumen) | je 6 |
 | RGB wie gewünscht (sonst Abzug) | 3 je Teil |
 | Wunschfarbe | 2 je sichtbarem Teil |
@@ -64,6 +118,7 @@ weniger, bleibt das Geld übrig. Das Budget wird nie überschritten.
 - **Günstiger:** der Tausch, der je gespartem Euro am wenigsten Punkte kostet
 - **Stärker:** der Tausch, der je Euro Aufpreis am meisten bringt. Leistung über dem Ziel zählt hier auch, mit
   abnehmender Wirkung. Das Budget darf überschritten werden, die Seite zeigt es dann rot an
+- Keiner der beiden bringt eine Warnung, die vorher nicht da war, auch nicht bei Teilen, die du festgelegt hast
 - Beide sehen nur Plätze an, die im Plan besetzt sind. Was du entfernst, kommt nicht von selbst zurück
 - CPU, Mainboard und RAM können gemeinsam wechseln. Passt danach Kühler, Gehäuse oder Netzteil nicht mehr, kommt
   das billigste passende dazu
@@ -92,14 +147,40 @@ Damit rechnen Gesamtpreis, Restbudget, „Günstiger“, „Stärker“ und der 
 Die Seite zeigt das günstigste Setup, das alle Anforderungen erfüllt, den Fehlbetrag und für jede mögliche
 Streichung, wie viel sie spart und ob das allein reicht.
 
-## 6. Wert des jetzigen Setups
+## 6. Upgrade finden
+Quelle im Code: `src/logik/upgrade`
+
+Gerechnet wird mit denselben Punkten wie oben: Wie viele hat das jetzige Setup, wie viele hätte es danach? Jeder Vorschlag
+ändert eine Sache und gilt für sich allein.
+
+- **Was mit muss, zählt zum Preis.** Passt das Neue nicht zu Netzteil, Gehäuse, Kühler, Mainboard oder Speicher, kommt das
+  billigste passende dazu. Als Grund steht dabei, was mit dem alten Teil nicht ginge
+- **Ergänzen vor Wegwerfen.** Arbeitsspeicher, SSDs und Festplatten kommen dazu, solange Platz ist und es sich mehr lohnt
+- **Reihenfolge:** Zuerst alles, was unter dem Mindestwert aus Abschnitt 1 liegt. Danach nach Punkten je 100 €. Für einfache
+  Aufgaben genügen hier 8 GB Arbeitsspeicher, und beim Spielen entscheiden die FPS statt Kernen und Grafikspeicher
+- **Kleinkram fehlt:** Ein Vorschlag muss mindestens 3 Punkte bringen und mindestens 2 je 100 €
+- **Monitor und Grafikkarte:** Mehr Hertz zählen nur so weit, wie der PC die Bilder schafft. Ist der Monitor zu langsam für
+  die neue Grafikkarte, steht das dabei
+- **Laptops** werden als Ganzes getauscht. Ob sich darin etwas einzeln tauschen lässt, steht nicht in unseren Daten
+- **Fehlt eine Angabe,** gibt es statt einer geratenen Zahl den Satz, was fehlt. Ohne Messwerte zu Prozessor oder
+  Grafikkarte schlagen wir beim Spielen keines von beiden vor
+- **Nicht prüfbar:** Beim Sockel und beim Speichertyp verlassen wir uns nie auf Unbekanntes, dann wird das Mainboard
+  mitgetauscht. Alles andere steht unter „Vor dem Kauf“
+
+## 7. Setups vergleichen
+Quelle im Code: `src/logik/vergleich`
+
+Die FPS werden für alle Setups mit denselben Spielen und Einstellungen geschätzt, sonst wären sie nicht vergleichbar. Als
+„am schnellsten“ gilt ein Setup nur, wenn sein Bereich ganz über dem der anderen liegt.
+
+## 8. Wert des jetzigen Setups
 Quelle im Code: `src/logik/bauen/bestand.ts`
 
 Die Seite schätzt keine Gebrauchtpreise, dafür fehlt eine belegbare Quelle. Die Summe besteht aus den Beträgen, die du
 selbst einträgst. Zum Nachschauen führt je ein Link zur Suche bei willhaben und zu verkauften Artikeln bei eBay. Steht
 das Teil im Katalog, siehst du daneben den heutigen Neupreis.
 
-## 7. Was in einem geteilten Link steht
+## 9. Was in einem geteilten Link steht
 Quelle im Code: `src/logik/teilen`
 
 Name, Teile mit Menge und Preis, die gewählten Spiele und ob ein Teil schon vorhanden ist. Bei selbst eingetragenen

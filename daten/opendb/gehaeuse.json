@@ -1,4 +1,4 @@
-{"quelle":"https://github.com/buildcores/buildcores-open-db","version":"3c6953f529d0b9e36514b2b38618415819670283","abgerufen":"2026-12-29","felder":["mainboardFormat","grafikkarteMaxMm","kuehlerMaxMm","netzteilFormat","netzteilMaxMm","volumenL"],"teile":[
+{"quelle":"https://github.com/buildcores/buildcores-open-db","version":"3c6953f529d0b9e36514b2b38618415819670283","abgerufen":"2026-12-29","felder":["mainboardFormat","grafikkarteMaxMm","kuehlerMaxMm","netzteilFormat","netzteilMaxMm","volumenL","festplattenPlaetze"],"teile":[
 ["97dac29b","","Ghost S1 (Ash) Mini-ITX Computer Case",null,null,"ITX"],
 ["1a9976a1","1STPLAYER","T3 Micro ATX Mid Tower Black with Tempered Glass Side Panel","schwarz",null,"µATX",320],
 ["61c7a1ed","1STPLAYER","T3-G Micro ATX Mid Tower Black Tempered Glass Side Panel","schwarz",null,"µATX",320],

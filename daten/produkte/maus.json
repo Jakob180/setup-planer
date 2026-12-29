@@ -30,5 +30,130 @@
       "verbindung": "kabel",
       "dpi": 8000
     }
+  },
+  {
+    "id": "logitech-m185",
+    "kategorie": "maus",
+    "hersteller": "Logitech",
+    "modell": "M185",
+    "preis": {
+      "cent": 879,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/Wireless-Mouse-M185-Maus/html/product/891006",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/Wireless-Mouse-M185-Maus/html/product/891006",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "verbindung"
+        ]
+      }
+    ],
+    "farbe": "grau",
+    "rgb": null,
+    "daten": {
+      "verbindung": "funk",
+      "dpi": null
+    }
+  },
+  {
+    "id": "sharkoon-skiller-sgm30w",
+    "kategorie": "maus",
+    "hersteller": "Sharkoon",
+    "modell": "SKILLER SGM30W",
+    "preis": {
+      "cent": 3569,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Sharkoon/SKILLER-SGM30W-Gaming-Maus/html/product/100105020",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Sharkoon/SKILLER-SGM30W-Gaming-Maus/html/product/100105020",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "rgb",
+          "verbindung",
+          "dpi"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": true,
+    "daten": {
+      "verbindung": "funk",
+      "dpi": 6000
+    }
+  },
+  {
+    "id": "logitech-mx-master-3s-business",
+    "kategorie": "maus",
+    "hersteller": "Logitech",
+    "modell": "MX Master 3S for Business",
+    "preis": {
+      "cent": 7790,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/MX-Master-3S-for-Business-Maus/html/product/1902948",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/MX-Master-3S-for-Business-Maus/html/product/1902948",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "verbindung",
+          "dpi"
+        ]
+      }
+    ],
+    "farbe": "graphit",
+    "rgb": null,
+    "daten": {
+      "verbindung": "funk",
+      "dpi": 8000
+    }
+  },
+  {
+    "id": "asus-rog-keris-wireless-aimpoint",
+    "kategorie": "maus",
+    "hersteller": "ASUS",
+    "modell": "ROG Keris Wireless Aimpoint",
+    "preis": {
+      "cent": 8800,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/ROG-Keris-Wireless-Aimpoint-Gaming-Maus/html/product/1902958",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/ROG-Keris-Wireless-Aimpoint-Gaming-Maus/html/product/1902958",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "rgb",
+          "verbindung",
+          "dpi"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": true,
+    "daten": {
+      "verbindung": "funk",
+      "dpi": 36000
+    }
   }
 ]

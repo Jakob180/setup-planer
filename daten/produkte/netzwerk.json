@@ -1,0 +1,235 @@
+[
+  {
+    "id": "asus-zenwifi-ax-xp4",
+    "kategorie": "netzwerk",
+    "hersteller": "ASUS",
+    "modell": "ZenWiFi AX (XP4)",
+    "preis": {
+      "cent": 7190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/ZenWifi-AX-XP4-AX1800-Router/html/product/1763391",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/ZenWifi-AX-XP4-AX1800-Router/html/product/1763391",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "wlanStandard",
+          "lanPlaetze"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "art": "router",
+      "wlanStandard": 6,
+      "lanPlaetze": 2,
+      "modem": null
+    }
+  },
+  {
+    "id": "d-link-m60",
+    "kategorie": "netzwerk",
+    "hersteller": "D-Link",
+    "modell": "M60 AQUILA PRO",
+    "preis": {
+      "cent": 11790,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/D-Link/M60-Aquila-Pro-AX6000-Wi-Fi-6-Router/html/product/100111388",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/D-Link/M60-Aquila-Pro-AX6000-Wi-Fi-6-Router/html/product/100111388",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "art",
+          "wlanStandard",
+          "lanPlaetze"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "art": "router",
+      "wlanStandard": 6,
+      "lanPlaetze": 4,
+      "modem": null
+    }
+  },
+  {
+    "id": "devolo-wifi-7-be6500",
+    "kategorie": "netzwerk",
+    "hersteller": "devolo",
+    "modell": "WiFi 7 Router BE6500",
+    "preis": {
+      "cent": 12890,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/devolo/WiFi-7-BE6500-Router/html/product/100189015",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/devolo/WiFi-7-BE6500-Router/html/product/100189015",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "wlanStandard",
+          "lanPlaetze"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "art": "router",
+      "wlanStandard": 7,
+      "lanPlaetze": 4,
+      "modem": null
+    }
+  },
+  {
+    "id": "fritzbox-7530-ax",
+    "kategorie": "netzwerk",
+    "hersteller": "FRITZ!",
+    "modell": "Box 7530 AX",
+    "preis": {
+      "cent": 20190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/FRITZ/Box-7530-WLAN-AX-Router/html/product/1699369",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/FRITZ/Box-7530-WLAN-AX-Router/html/product/1699369",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "art",
+          "wlanStandard",
+          "lanPlaetze",
+          "modem"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "art": "router",
+      "wlanStandard": 6,
+      "lanPlaetze": 4,
+      "modem": true
+    }
+  },
+  {
+    "id": "digitus-switch-5-port",
+    "kategorie": "netzwerk",
+    "hersteller": "Digitus",
+    "modell": "Gigabit-Switch 5 Port (DN-80202-1)",
+    "preis": {
+      "cent": 2299,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Digitus/5-Port-Gigabit-DN-80202-1-Switch/html/product/100068112",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Digitus/5-Port-Gigabit-DN-80202-1-Switch/html/product/100068112",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "art",
+          "lanPlaetze"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "art": "switch",
+      "wlanStandard": null,
+      "lanPlaetze": 5,
+      "modem": null
+    }
+  },
+  {
+    "id": "devolo-wifi-6-stick",
+    "kategorie": "netzwerk",
+    "hersteller": "devolo",
+    "modell": "WiFi 6 Stick nano",
+    "preis": {
+      "cent": 4689,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/devolo/WiFi-6-Stick-nano-7270-WLAN-Adapter/html/product/100144870",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/devolo/WiFi-6-Stick-nano-7270-WLAN-Adapter/html/product/100144870",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "wlanStandard"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "wlan-adapter",
+      "wlanStandard": 6,
+      "lanPlaetze": null,
+      "modem": null
+    }
+  },
+  {
+    "id": "asus-usb-ac58",
+    "kategorie": "netzwerk",
+    "hersteller": "ASUS",
+    "modell": "USB-AC58",
+    "preis": {
+      "cent": 2690,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/USB-AC58-WLAN-Adapter/html/product/1763394",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/USB-AC58-WLAN-Adapter/html/product/1763394",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "wlanStandard"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "wlan-adapter",
+      "wlanStandard": 5,
+      "lanPlaetze": null,
+      "modem": null
+    }
+  }
+]

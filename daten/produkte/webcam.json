@@ -1,0 +1,157 @@
+[
+  {
+    "id": "logitech-c270",
+    "kategorie": "webcam",
+    "hersteller": "Logitech",
+    "modell": "C270",
+    "preis": {
+      "cent": 1749,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/C270-Webcam/html/product/1260542",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/C270-Webcam/html/product/1260542",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "aufloesung",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "aufloesung": "hd",
+      "mikrofon": true
+    }
+  },
+  {
+    "id": "logitech-brio-100",
+    "kategorie": "webcam",
+    "hersteller": "Logitech",
+    "modell": "Brio 100",
+    "preis": {
+      "cent": 3479,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/BRIO-100-Webcam/html/product/100010638",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/BRIO-100-Webcam/html/product/100010638",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "aufloesung",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "hellrosa",
+    "rgb": null,
+    "daten": {
+      "aufloesung": "fhd",
+      "mikrofon": true
+    }
+  },
+  {
+    "id": "logitech-c920e",
+    "kategorie": "webcam",
+    "hersteller": "Logitech",
+    "modell": "C920e",
+    "preis": {
+      "cent": 5790,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/C920e-Webcam/html/product/1914428",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/C920e-Webcam/html/product/1914428",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "aufloesung",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "aufloesung": "fhd",
+      "mikrofon": true
+    }
+  },
+  {
+    "id": "logitech-brio-500",
+    "kategorie": "webcam",
+    "hersteller": "Logitech",
+    "modell": "Brio 500",
+    "preis": {
+      "cent": 10490,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/Brio-500-Webcam/html/product/1864125",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/Brio-500-Webcam/html/product/1864125",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "aufloesung",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "aufloesung": "fhd",
+      "mikrofon": true
+    }
+  },
+  {
+    "id": "logitech-brio-4k",
+    "kategorie": "webcam",
+    "hersteller": "Logitech",
+    "modell": "BRIO 4K",
+    "preis": {
+      "cent": 16090,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/BRIO-Webcam/html/product/1379577",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/BRIO-Webcam/html/product/1379577",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "aufloesung",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "aufloesung": "uhd",
+      "mikrofon": true
+    }
+  }
+]

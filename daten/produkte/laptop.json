@@ -1,0 +1,580 @@
+[
+  {
+    "id": "asus-vivobook-s16-s5608qa",
+    "kategorie": "laptop",
+    "hersteller": "ASUS",
+    "modell": "Vivobook S16 (S5608QA)",
+    "preis": {
+      "cent": 54900,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/Vivobook-S16-S5608QA-MB255W-Notebook/html/product/100228131",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/Vivobook-S16-S5608QA-MB255W-Notebook/html/product/100228131",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "hellblau",
+    "rgb": null,
+    "daten": {
+      "zoll": 16,
+      "pixel": "1920 × 1200",
+      "prozessor": "Qualcomm Snapdragon X X1-26-101",
+      "kerne": 8,
+      "ramGb": 8,
+      "ssdGb": 256,
+      "grafik": "Qualcomm Adreno",
+      "vramGb": 0,
+      "gewichtG": 1600,
+      "akkuWh": 50,
+      "system": "windows",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "asus-expertbook-b3-b3406cca",
+    "kategorie": "laptop",
+    "hersteller": "ASUS",
+    "modell": "ExpertBook B3 G1 (B3406CCA)",
+    "preis": {
+      "cent": 70600,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/ExpertBook-B3-G1-B3406CCA-LY0593-Notebook/html/product/100226145",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/ExpertBook-B3-G1-B3406CCA-LY0593-Notebook/html/product/100226145",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "grau",
+    "rgb": null,
+    "daten": {
+      "zoll": 14,
+      "pixel": "1920 × 1200",
+      "prozessor": "Intel Core Ultra 7 255H",
+      "kerne": 16,
+      "ramGb": 8,
+      "ssdGb": 256,
+      "grafik": "Intel Graphics",
+      "vramGb": 0,
+      "gewichtG": 1600,
+      "akkuWh": 70,
+      "system": "ohne",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "usb-c",
+          "anzahl": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "lenovo-thinkbook-14x-g1",
+    "kategorie": "laptop",
+    "hersteller": "Lenovo",
+    "modell": "ThinkBook 14x G1",
+    "preis": {
+      "cent": 91300,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Lenovo/ThinkBook-14x-G1-22BG004HGE-Notebook/html/product/100210078",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Lenovo/ThinkBook-14x-G1-22BG004HGE-Notebook/html/product/100210078",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "grau",
+    "rgb": null,
+    "daten": {
+      "zoll": 14,
+      "pixel": "1920 × 1200",
+      "prozessor": "Intel Core Ultra 5 226V",
+      "kerne": 8,
+      "ramGb": 16,
+      "ssdGb": 512,
+      "grafik": "Intel Arc 130V",
+      "vramGb": 0,
+      "gewichtG": 990,
+      "akkuWh": null,
+      "system": "windows",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "usb-c",
+          "anzahl": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "hp-probook-4-g2ir-14",
+    "kategorie": "laptop",
+    "hersteller": "HP",
+    "modell": "ProBook 4 G2iR 14",
+    "preis": {
+      "cent": 91700,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/HP/ProBook-4-G2iR-14-E9YL9ES-Notebook/html/product/100230999",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/HP/ProBook-4-G2iR-14-E9YL9ES-Notebook/html/product/100230999",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "silber",
+    "rgb": null,
+    "daten": {
+      "zoll": 14,
+      "pixel": "1920 × 1200",
+      "prozessor": "Intel Core Ultra 7 256V",
+      "kerne": 8,
+      "ramGb": 16,
+      "ssdGb": 512,
+      "grafik": "Intel Arc 140V",
+      "vramGb": 0,
+      "gewichtG": 1400,
+      "akkuWh": 56,
+      "system": "ohne",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "asus-vivobook-s14-oled-s5406sa",
+    "kategorie": "laptop",
+    "hersteller": "ASUS",
+    "modell": "Vivobook S 14 OLED (S5406SA)",
+    "preis": {
+      "cent": 101700,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/Vivobook-S-14-OLED-S5406SA-QD004W-Notebook/html/product/100227399",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/Vivobook-S-14-OLED-S5406SA-QD004W-Notebook/html/product/100227399",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "hellblau",
+    "rgb": null,
+    "daten": {
+      "zoll": 14,
+      "pixel": "1920 × 1200",
+      "prozessor": "Intel Core Ultra 5 226V",
+      "kerne": 8,
+      "ramGb": 16,
+      "ssdGb": 512,
+      "grafik": "Intel Arc 130V",
+      "vramGb": 0,
+      "gewichtG": 1300,
+      "akkuWh": 75,
+      "system": "windows",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "usb-c",
+          "anzahl": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "apple-macbook-air-13-m5",
+    "kategorie": "laptop",
+    "hersteller": "Apple",
+    "modell": "MacBook Air 13,6\" M5 (2026)",
+    "preis": {
+      "cent": 130700,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Apple/MacBook-Air-34-5-cm-13-Zoll-2026-Notebook/html/product/100192453",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Apple/MacBook-Air-34-5-cm-13-Zoll-2026-Notebook/html/product/100192453",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 13.6,
+      "pixel": "2560 × 1664",
+      "prozessor": "Apple M5",
+      "kerne": 10,
+      "ramGb": 16,
+      "ssdGb": 512,
+      "grafik": "Apple M5",
+      "vramGb": 0,
+      "gewichtG": 1200,
+      "akkuWh": 52.6,
+      "system": "macos",
+      "bildAusgaenge": [
+        {
+          "typ": "usb-c",
+          "anzahl": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "msi-cyborg-15-b13wfkg",
+    "kategorie": "laptop",
+    "hersteller": "MSI",
+    "modell": "Cyborg 15 B13WFKG",
+    "preis": {
+      "cent": 132000,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/MSI/Cyborg-15-B13WFKG-1095NN-Gaming-Notebook/html/product/100189600",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/MSI/Cyborg-15-B13WFKG-1095NN-Gaming-Notebook/html/product/100189600",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "schwarz/transparent",
+    "rgb": null,
+    "daten": {
+      "zoll": 15.6,
+      "pixel": "1920 × 1080",
+      "prozessor": "Intel Core i5-13420H",
+      "kerne": 8,
+      "ramGb": 16,
+      "ssdGb": 512,
+      "grafik": "GeForce RTX 5060 Notebook",
+      "vramGb": 8,
+      "gewichtG": 2100,
+      "akkuWh": 55.2,
+      "system": "windows",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "gigabyte-gaming-a16-rtx-5070",
+    "kategorie": "laptop",
+    "hersteller": "GIGABYTE",
+    "modell": "GAMING A16 (3WHK3)",
+    "preis": {
+      "cent": 151900,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/GIGABYTE/GAMING-A16-3WHK3DE894SH-Gaming-Notebook/html/product/100151241",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/GIGABYTE/GAMING-A16-3WHK3DE894SH-Gaming-Notebook/html/product/100151241",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 16,
+      "pixel": "1920 × 1200",
+      "prozessor": "AMD Ryzen 7 260",
+      "kerne": 8,
+      "ramGb": 16,
+      "ssdGb": 1000,
+      "grafik": "GeForce RTX 5070 Notebook",
+      "vramGb": 8,
+      "gewichtG": null,
+      "akkuWh": 76,
+      "system": "windows",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "gigabyte-gaming-a18-rtx-5060",
+    "kategorie": "laptop",
+    "hersteller": "GIGABYTE",
+    "modell": "GAMING A18 (3VHK3)",
+    "preis": {
+      "cent": 181900,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/GIGABYTE/GAMING-A18-3VHK3DEC64SH-Gaming-Notebook/html/product/100176869",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/GIGABYTE/GAMING-A18-3VHK3DEC64SH-Gaming-Notebook/html/product/100176869",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 18,
+      "pixel": "2560 × 1600",
+      "prozessor": "AMD Ryzen 7 260",
+      "kerne": 8,
+      "ramGb": 32,
+      "ssdGb": 1000,
+      "grafik": "GeForce RTX 5060 Notebook",
+      "vramGb": 8,
+      "gewichtG": 2800,
+      "akkuWh": 76,
+      "system": "windows",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "usb-c",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "asus-zenbook-s16-um5606ga",
+    "kategorie": "laptop",
+    "hersteller": "ASUS",
+    "modell": "Zenbook S16 (UM5606GA)",
+    "preis": {
+      "cent": 232800,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/Zenbook-S16-UM5606GA-SR681W-Notebook/html/product/100227665",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/Zenbook-S16-UM5606GA-SR681W-Notebook/html/product/100227665",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "pixel",
+          "prozessor",
+          "kerne",
+          "ramGb",
+          "ssdGb",
+          "grafik",
+          "vramGb",
+          "gewichtG",
+          "akkuWh",
+          "system",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "zoll": 16,
+      "pixel": "2880 × 1800",
+      "prozessor": "AMD Ryzen AI 9 465",
+      "kerne": 10,
+      "ramGb": 32,
+      "ssdGb": 1000,
+      "grafik": "AMD Radeon 880M",
+      "vramGb": 0,
+      "gewichtG": 1400,
+      "akkuWh": 54,
+      "system": "windows",
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "usb-c",
+          "anzahl": 2
+        }
+      ]
+    }
+  }
+]

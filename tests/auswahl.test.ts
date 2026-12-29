@@ -109,6 +109,24 @@ describe('Suchen, filtern, sortieren', () => {
   })
 })
 
+describe('Filter im echten Katalog', () => {
+  const echt = (k: Kategorie) => merkmale(kandidaten(leer, { katalog, fps: fpsTabellen }, k))
+  const texte = (k: Kategorie, feld: string) => echt(k).find((m) => m.feld === feld)?.werte.map((w) => w.text)
+
+  test('auch neben dem PC lässt sich nach dem Wichtigsten filtern', () => {
+    expect(texte('webcam', 'aufloesung')).toEqual(['HD', 'Full HD', '4K'])
+    expect(texte('laptop', 'vramGb')![0]).toBe('Keine eigene Grafikkarte')
+    expect(texte('tisch', 'stehhoehe')).toEqual(expect.arrayContaining(['Ja', 'Nein']))
+    expect(texte('festplatte', 'gb')).toContain('4 TB')
+    expect(texte('licht', 'art')).toContain('Videoleuchte')
+    for (const k of ['nas', 'netzwerk', 'tasche', 'kabel', 'zubehoer'] as const) expect(echt(k).length, k).toBeGreaterThan(1)
+  })
+
+  test('jeder Wert hat einen lesbaren Namen', () => {
+    for (const k of KATEGORIEN) for (const m of echt(k)) for (const w of m.werte) expect(w.text, `${k} ${m.feld} ${w.wert}`).toMatch(/^(?!.*(undefined|null|true|false)).+/)
+  })
+})
+
 describe('Kurzdaten', () => {
   test('nennen das Wichtigste und lassen Unbekanntes weg', () => {
     expect(kurzdaten(amd)).toBe('6 Kerne, Sockel AM5')

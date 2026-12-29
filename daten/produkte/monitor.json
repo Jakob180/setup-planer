@@ -194,5 +194,205 @@
       ],
       "hoehenverstellbar": true
     }
+  },
+  {
+    "id": "iiyama-prolite-xb2791qs",
+    "kategorie": "monitor",
+    "hersteller": "iiyama",
+    "modell": "ProLite XB2791QS-B1",
+    "preis": {
+      "cent": 16090,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/iiyama/ProLite-XB2791QS-B1-LED-Monitor/html/product/100188915",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/iiyama/ProLite-XB2791QS-B1-LED-Monitor/html/product/100188915",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "aufloesung",
+          "hz",
+          "panel",
+          "anschluesse",
+          "hoehenverstellbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 27,
+      "aufloesung": "wqhd",
+      "hz": 75,
+      "panel": "IPS",
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ],
+      "hoehenverstellbar": true
+    }
+  },
+  {
+    "id": "asus-va27ucps",
+    "kategorie": "monitor",
+    "hersteller": "ASUS",
+    "modell": "VA27UCPS",
+    "preis": {
+      "cent": 28990,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/VA27UCPS-LED-Monitor/html/product/100082021",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/VA27UCPS-LED-Monitor/html/product/100082021",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "aufloesung",
+          "hz",
+          "panel",
+          "anschluesse",
+          "hoehenverstellbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 27,
+      "aufloesung": "uhd",
+      "hz": 60,
+      "panel": "IPS",
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        },
+        {
+          "typ": "usb-c",
+          "anzahl": 1
+        }
+      ],
+      "hoehenverstellbar": true
+    }
+  },
+  {
+    "id": "aoc-agon-q27g41zdf",
+    "kategorie": "monitor",
+    "hersteller": "AOC",
+    "modell": "AGON Q27G41ZDF",
+    "preis": {
+      "cent": 39000,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AOC/AGON-Q27G41ZDF-QD-OLED-Gaming-Monitor/html/product/100176044",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AOC/AGON-Q27G41ZDF-QD-OLED-Gaming-Monitor/html/product/100176044",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "aufloesung",
+          "hz",
+          "panel",
+          "anschluesse",
+          "hoehenverstellbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 26.5,
+      "aufloesung": "wqhd",
+      "hz": 240,
+      "panel": "QD-OLED",
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ],
+      "hoehenverstellbar": false
+    }
+  },
+  {
+    "id": "lg-ultrafine-32u720a",
+    "kategorie": "monitor",
+    "hersteller": "LG",
+    "modell": "UltraFine 32U720A-B",
+    "preis": {
+      "cent": 28400,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/LG/UltraFine-32U720A-B-LED-Monitor/html/product/100139740",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/LG/UltraFine-32U720A-B-LED-Monitor/html/product/100139740",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "aufloesung",
+          "hz",
+          "panel",
+          "anschluesse",
+          "hoehenverstellbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 31.5,
+      "aufloesung": "uhd",
+      "hz": 60,
+      "panel": "VA",
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 2
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        },
+        {
+          "typ": "usb-c",
+          "anzahl": 1
+        }
+      ],
+      "hoehenverstellbar": true
+    }
   }
 ]

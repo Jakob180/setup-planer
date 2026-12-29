@@ -1,0 +1,154 @@
+[
+  {
+    "id": "sharkoon-sgp30-xxl",
+    "kategorie": "zubehoer",
+    "hersteller": "Sharkoon",
+    "modell": "SKILLER SGP30 XXL Arrow",
+    "preis": {
+      "cent": 1819,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Sharkoon/SKILLER-SGP30-XXL-Arrow-Gaming-Mauspad/html/product/1703352",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Sharkoon/SKILLER-SGP30-XXL-Arrow-Gaming-Mauspad/html/product/1703352",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art"
+        ]
+      }
+    ],
+    "farbe": "dunkelblau/rot",
+    "rgb": null,
+    "daten": {
+      "art": "mauspad",
+      "maxZoll": null
+    }
+  },
+  {
+    "id": "one-for-all-dm-2120",
+    "kategorie": "zubehoer",
+    "hersteller": "ONE FOR ALL",
+    "modell": "Monitorarm DM 2120",
+    "preis": {
+      "cent": 3569,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ONE-FOR-ALL/Universal-Monitorarm-DM-2120-Monitorhalterung/html/product/100094530",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ONE-FOR-ALL/Universal-Monitorarm-DM-2120-Monitorhalterung/html/product/100094530",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "maxZoll"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "art": "monitorarm",
+      "maxZoll": 32
+    }
+  },
+  {
+    "id": "one-for-all-dm-7120",
+    "kategorie": "zubehoer",
+    "hersteller": "ONE FOR ALL",
+    "modell": "Monitorarm DM 7120",
+    "preis": {
+      "cent": 9190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ONE-FOR-ALL/Universal-Monitorarm-DM-7120-Monitorhalterung/html/product/100094547",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ONE-FOR-ALL/Universal-Monitorarm-DM-7120-Monitorhalterung/html/product/100094547",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "maxZoll"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "art": "monitorarm",
+      "maxZoll": 35
+    }
+  },
+  {
+    "id": "verbatim-usb-c-hub-5",
+    "kategorie": "zubehoer",
+    "hersteller": "Verbatim",
+    "modell": "USB-C-Hub 5 Port (CMH-05)",
+    "preis": {
+      "cent": 3629,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Verbatim/USB-C-Pro-Multiport-Hub-CMH-05-5-Port-Dockingstation/html/product/100032369",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Verbatim/USB-C-Pro-Multiport-Hub-CMH-05-5-Port-Dockingstation/html/product/100032369",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art"
+        ]
+      }
+    ],
+    "farbe": "grau",
+    "rgb": null,
+    "daten": {
+      "art": "usb-hub",
+      "maxZoll": null
+    }
+  },
+  {
+    "id": "hp-usb-c-g6-dock",
+    "kategorie": "zubehoer",
+    "hersteller": "HP",
+    "modell": "USB-C G6 Dock 100 W",
+    "preis": {
+      "cent": 13990,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/HP/USB-C-G6-Dock-100W-Dockingstation/html/product/100137654",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/HP/USB-C-G6-Dock-100W-Dockingstation/html/product/100137654",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "dockingstation",
+      "maxZoll": null
+    }
+  }
+]

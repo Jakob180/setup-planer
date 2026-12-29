@@ -1,14 +1,54 @@
 {
   "quelle": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
   "abgerufen": "2026-12-29",
-  "erklaerung": "Leistung in Spielen in Prozent der schnellsten Karte, getrennt nach Auflösung.",
+  "erklaerung": "Leistung in Spielen in Prozent der schnellsten Karte, getrennt nach Auflösung. Die RX 7600 XT fehlt mit Absicht: Ihr Wert für Full HD passt nicht zu ihren übrigen und ist dort vermutlich ein Tippfehler.",
   "karten": [
     {
-      "chip": "rx-9070-xt",
-      "name": "Radeon RX 9070 XT",
-      "fhd": 76.9,
-      "wqhd": 69.7,
-      "uhd": 59.4,
+      "chip": "rtx-5090",
+      "name": "GeForce RTX 5090",
+      "fhd": 100.0,
+      "wqhd": 100.0,
+      "uhd": 100.0,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4090",
+      "name": "GeForce RTX 4090",
+      "fhd": 90.1,
+      "wqhd": 85.7,
+      "uhd": 80.4,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-5080",
+      "name": "GeForce RTX 5080",
+      "fhd": 81.9,
+      "wqhd": 76.7,
+      "uhd": 69.8,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-7900-xtx",
+      "name": "Radeon RX 7900 XTX",
+      "fhd": 79.3,
+      "wqhd": 73.1,
+      "uhd": 63.7,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4080-super",
+      "name": "GeForce RTX 4080 Super",
+      "fhd": 78.0,
+      "wqhd": 70.9,
+      "uhd": 62.6,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4080",
+      "name": "GeForce RTX 4080",
+      "fhd": 77.2,
+      "wqhd": 70.3,
+      "uhd": 60.9,
       "abgeleitet": null
     },
     {
@@ -20,11 +60,219 @@
       "abgeleitet": null
     },
     {
+      "chip": "rx-9070-xt",
+      "name": "Radeon RX 9070 XT",
+      "fhd": 76.9,
+      "wqhd": 69.7,
+      "uhd": 59.4,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-7900-xt",
+      "name": "Radeon RX 7900 XT",
+      "fhd": 71.3,
+      "wqhd": 64.6,
+      "uhd": 54.0,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4070-ti-super",
+      "name": "GeForce RTX 4070 Ti Super",
+      "fhd": 69.3,
+      "wqhd": 62.1,
+      "uhd": 52.8,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-9070",
+      "name": "Radeon RX 9070",
+      "fhd": 69.1,
+      "wqhd": 62.1,
+      "uhd": 52.1,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3090-ti",
+      "name": "GeForce RTX 3090 Ti",
+      "fhd": 64.7,
+      "wqhd": 59.7,
+      "uhd": 53.5,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4070-ti",
+      "name": "GeForce RTX 4070 Ti",
+      "fhd": 66.3,
+      "wqhd": 58.6,
+      "uhd": 48.6,
+      "abgeleitet": null
+    },
+    {
       "chip": "rtx-5070",
       "name": "GeForce RTX 5070",
       "fhd": 65.1,
       "wqhd": 57.6,
       "uhd": 49.0,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3090",
+      "name": "GeForce RTX 3090",
+      "fhd": 60.3,
+      "wqhd": 54.7,
+      "uhd": 47.9,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4070-super",
+      "name": "GeForce RTX 4070 Super",
+      "fhd": 62.2,
+      "wqhd": 54.5,
+      "uhd": 44.4,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-6950-xt",
+      "name": "Radeon RX 6950 XT",
+      "fhd": 60.5,
+      "wqhd": 53.5,
+      "uhd": 43.6,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3080-ti",
+      "name": "GeForce RTX 3080 Ti",
+      "fhd": 58.7,
+      "wqhd": 53.3,
+      "uhd": 46.0,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-9070-gre",
+      "name": "Radeon RX 9070 GRE",
+      "fhd": 59.2,
+      "wqhd": 51.8,
+      "uhd": 41.8,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-7800-xt",
+      "name": "Radeon RX 7800 XT",
+      "fhd": 58.1,
+      "wqhd": 50.7,
+      "uhd": 40.7,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-6900-xt",
+      "name": "Radeon RX 6900 XT",
+      "fhd": 57.4,
+      "wqhd": 50.2,
+      "uhd": 40.5,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3080",
+      "name": "GeForce RTX 3080",
+      "fhd": 54.8,
+      "wqhd": 49.0,
+      "uhd": 39.6,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-6800-xt",
+      "name": "Radeon RX 6800 XT",
+      "fhd": 54.9,
+      "wqhd": 47.6,
+      "uhd": 38.1,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4070",
+      "name": "GeForce RTX 4070",
+      "fhd": 54.7,
+      "wqhd": 46.5,
+      "uhd": 37.2,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-5060-ti-16gb",
+      "name": "GeForce RTX 5060 Ti 16 GB",
+      "fhd": 51.6,
+      "wqhd": 43.9,
+      "uhd": 36.3,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-7700-xt",
+      "name": "Radeon RX 7700 XT",
+      "fhd": 50.5,
+      "wqhd": 43.4,
+      "uhd": 34.3,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-9060-xt-16gb",
+      "name": "Radeon RX 9060 XT 16 GB",
+      "fhd": 48.2,
+      "wqhd": 40.2,
+      "uhd": 31.7,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-5060-ti-8gb",
+      "name": "GeForce RTX 5060 Ti 8 GB",
+      "fhd": 49.3,
+      "wqhd": 41.0,
+      "uhd": 25.4,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3070-ti",
+      "name": "GeForce RTX 3070 Ti",
+      "fhd": 46.4,
+      "wqhd": 40.0,
+      "uhd": 23.5,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-9060-xt-8gb",
+      "name": "Radeon RX 9060 XT 8 GB",
+      "fhd": 45.7,
+      "wqhd": 37.3,
+      "uhd": 26.8,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4060-ti-16gb",
+      "name": "GeForce RTX 4060 Ti 16 GB",
+      "fhd": 43.8,
+      "wqhd": 36.2,
+      "uhd": 28.2,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3070",
+      "name": "GeForce RTX 3070",
+      "fhd": 42.8,
+      "wqhd": 34.8,
+      "uhd": 23.6,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4060-ti-8gb",
+      "name": "GeForce RTX 4060 Ti 8 GB",
+      "fhd": 43.2,
+      "wqhd": 35.2,
+      "uhd": 21.5,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-6750-xt",
+      "name": "Radeon RX 6750 XT",
+      "fhd": 40.8,
+      "wqhd": 34.4,
+      "uhd": 26.7,
       "abgeleitet": null
     },
     {
@@ -36,6 +284,46 @@
       "abgeleitet": null
     },
     {
+      "chip": "rx-6700-xt",
+      "name": "Radeon RX 6700 XT",
+      "fhd": 38.9,
+      "wqhd": 32.5,
+      "uhd": 25.3,
+      "abgeleitet": null
+    },
+    {
+      "chip": "arc-b580",
+      "name": "Intel Arc B580",
+      "fhd": 35.1,
+      "wqhd": 30.3,
+      "uhd": 24.9,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3060-ti",
+      "name": "GeForce RTX 3060 Ti",
+      "fhd": 36.4,
+      "wqhd": 30.5,
+      "uhd": 17.5,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-4060",
+      "name": "GeForce RTX 4060",
+      "fhd": 35.1,
+      "wqhd": 28.4,
+      "uhd": 15.7,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-7600",
+      "name": "Radeon RX 7600",
+      "fhd": 34.3,
+      "wqhd": 27.2,
+      "uhd": 16.6,
+      "abgeleitet": null
+    },
+    {
       "chip": "rtx-5050",
       "name": "GeForce RTX 5050",
       "fhd": 34.0,
@@ -44,11 +332,43 @@
       "abgeleitet": null
     },
     {
+      "chip": "arc-b570",
+      "name": "Intel Arc B570",
+      "fhd": 31.1,
+      "wqhd": 26.5,
+      "uhd": 17.7,
+      "abgeleitet": null
+    },
+    {
       "chip": "rtx-3060",
       "name": "GeForce RTX 3060 12 GB",
       "fhd": 30.2,
       "wqhd": 25.0,
       "uhd": 20.0,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-6650-xt",
+      "name": "Radeon RX 6650 XT",
+      "fhd": 31.5,
+      "wqhd": 22.7,
+      "uhd": 17.1,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-6600-xt",
+      "name": "Radeon RX 6600 XT",
+      "fhd": 30.8,
+      "wqhd": 24.3,
+      "uhd": 15.6,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rx-6600",
+      "name": "Radeon RX 6600",
+      "fhd": 25.5,
+      "wqhd": 14.9,
+      "uhd": 13.1,
       "abgeleitet": null
     },
     {

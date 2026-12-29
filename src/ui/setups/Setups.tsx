@@ -17,7 +17,10 @@ export function Setups({ zustand }: { zustand: Zustand }) {
       <ul className="setupliste">
         {sammlung.plaene.map((p) => <Zeile key={p.id} zustand={zustand} setup={p} onTeilen={() => setzeTeilt(p)} />)}
       </ul>
-      <p><button type="button" onClick={() => { zustand.aendereAlle(legeAn(sammlung)); geheZu('') }}>Neues Setup</button></p>
+      <div className="knoepfe">
+        <button type="button" onClick={() => { zustand.aendereAlle(legeAn(sammlung)); geheZu('') }}>Neues Setup</button>
+        {[...sammlung.plaene, sammlung.bestand].filter((s) => s.positionen.length > 0).length > 1 && <a className="knopf" href="#/vergleich">Vergleichen</a>}
+      </div>
       <Sicherung zustand={zustand} />
       {teilt && <TeilenFenster setup={teilt} onZu={() => setzeTeilt(null)} />}
     </div>

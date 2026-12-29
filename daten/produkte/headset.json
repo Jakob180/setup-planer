@@ -29,5 +29,129 @@
       "anschluss": "usb",
       "mikrofon": true
     }
+  },
+  {
+    "id": "endorfy-viro-infra",
+    "kategorie": "headset",
+    "hersteller": "ENDORFY",
+    "modell": "VIRO Infra",
+    "preis": {
+      "cent": 3629,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ENDORFY/VIRO-Infra-Gaming-Headset/html/product/1878295",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ENDORFY/VIRO-Infra-Gaming-Headset/html/product/1878295",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluss",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluss": "klinke",
+      "mikrofon": true
+    }
+  },
+  {
+    "id": "endorfy-viro-infra-wireless",
+    "kategorie": "headset",
+    "hersteller": "ENDORFY",
+    "modell": "VIRO Infra Wireless",
+    "preis": {
+      "cent": 6190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ENDORFY/VIRO-Infra-Wireless-Gaming-Headset/html/product/100219228",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ENDORFY/VIRO-Infra-Wireless-Gaming-Headset/html/product/100219228",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluss",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluss": "funk",
+      "mikrofon": true
+    }
+  },
+  {
+    "id": "corsair-hs55-stereo",
+    "kategorie": "headset",
+    "hersteller": "Corsair",
+    "modell": "HS55 STEREO",
+    "preis": {
+      "cent": 6490,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Corsair/HS55-STEREO-Gaming-Headset/html/product/1842920",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Corsair/HS55-STEREO-Gaming-Headset/html/product/1842920",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluss",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "weiß/grau",
+    "rgb": null,
+    "daten": {
+      "anschluss": "klinke",
+      "mikrofon": true
+    }
+  },
+  {
+    "id": "jabra-evolve-30-ii",
+    "kategorie": "headset",
+    "hersteller": "Jabra",
+    "modell": "Evolve 30 II",
+    "preis": {
+      "cent": 5290,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Jabra/Evolve-30-II-Headset/html/product/100125724",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Jabra/Evolve-30-II-Headset/html/product/100125724",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluss",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluss": "usb",
+      "mikrofon": true
+    }
   }
 ]

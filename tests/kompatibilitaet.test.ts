@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { pruefe, schaetzeLast, type Regel, type Teil } from '../src/logik/kompatibilitaet'
+import { pruefe, regelnZu, schaetzeLast, type Regel, type Teil } from '../src/logik/kompatibilitaet'
 import { teil } from './hilfen'
 
 const ergebnis = (regel: Regel, ...teile: Teil[]) => pruefe(teile).find((p) => p.regel === regel)?.ergebnis
@@ -96,6 +96,48 @@ const faelle: Record<Regel, Fall[]> = {
     ['unbekannt', 'nicht-pruefbar', [teil('cpu')]],
     ['mit Grafikkarte kein Thema', undefined, [teil('cpu', { grafik: false }), teil('grafikkarte')]],
   ],
+  festplatten: [
+    ['2 Platten im NAS mit 2 Schächten', 'ok', [teil('nas', { schaechte: 2 }), teil('festplatte', {}, 2)]],
+    ['3 Platten im NAS mit 2 Schächten', 'fehler', [teil('nas', { schaechte: 2 }), teil('festplatte', {}, 3)]],
+    ['Schächte unbekannt', 'nicht-pruefbar', [teil('nas'), teil('festplatte')]],
+    ['im PC: Gehäuse und Mainboard haben Platz', 'ok', [teil('gehaeuse', { festplattenPlaetze: 2 }), teil('mainboard', { sataPlaetze: 4 }), teil('festplatte', {}, 2)]],
+    ['im PC: Gehäuse zu klein', 'fehler', [teil('gehaeuse', { festplattenPlaetze: 1 }), teil('mainboard', { sataPlaetze: 4 }), teil('festplatte', {}, 2)]],
+    ['im PC: Eine SATA-SSD belegt den letzten Anschluss', 'fehler', [
+      teil('gehaeuse', { festplattenPlaetze: 2 }), teil('mainboard', { sataPlaetze: 2 }), teil('festplatte', {}, 2), teil('ssd', { anschluss: 'sata' }),
+    ]],
+    ['was nicht ins NAS passt, kann in den PC', 'ok', [
+      teil('nas', { schaechte: 2 }), teil('gehaeuse', { festplattenPlaetze: 2 }), teil('mainboard', { sataPlaetze: 4 }), teil('festplatte', {}, 4),
+    ]],
+    ['Platz im Gehäuse unbekannt', 'nicht-pruefbar', [teil('gehaeuse'), teil('mainboard', { sataPlaetze: 4 }), teil('festplatte')]],
+    ['weder NAS noch PC', undefined, [teil('festplatte')]],
+  ],
+  'taschen-groesse': [
+    ['14 Zoll in einer Tasche für 15,6', 'ok', [teil('laptop', { zoll: 14 }), teil('tasche', { maxZoll: 15.6 })]],
+    ['16 Zoll in einer Tasche für 15,6', 'warnung', [teil('laptop', { zoll: 16 }), teil('tasche', { maxZoll: 15.6 })]],
+    ['Größe der Tasche unbekannt', 'nicht-pruefbar', [teil('laptop', { zoll: 14 }), teil('tasche')]],
+    ['kein Laptop dabei', undefined, [teil('tasche', { maxZoll: 14 })]],
+  ],
+  'laptop-monitor': [
+    ['HDMI auf beiden Seiten', 'ok', [teil('laptop', { bildAusgaenge: [{ typ: 'hdmi', anzahl: 1 }] }), teil('monitor', { anschluesse: [{ typ: 'hdmi', anzahl: 1 }] })]],
+    ['nur USB-C am Laptop', 'warnung', [teil('laptop', { bildAusgaenge: [{ typ: 'usb-c', anzahl: 2 }] }), teil('monitor', { anschluesse: [{ typ: 'hdmi', anzahl: 1 }] })]],
+    ['mehr Monitore als Ausgänge', 'warnung', [teil('laptop', { bildAusgaenge: [{ typ: 'hdmi', anzahl: 1 }] }), teil('monitor', { anschluesse: [{ typ: 'hdmi', anzahl: 1 }] }, 2)]],
+    ['mit Dockingstation', 'ok', [
+      teil('laptop', { bildAusgaenge: [{ typ: 'usb-c', anzahl: 1 }] }), teil('monitor', { anschluesse: [{ typ: 'hdmi', anzahl: 1 }] }, 2), teil('zubehoer', { art: 'dockingstation' }),
+    ]],
+    ['steht auch ein PC da, hängen die Monitore an ihm', undefined, [teil('laptop'), teil('monitor'), teil('mainboard')]],
+    ['Ausgänge unbekannt', 'nicht-pruefbar', [teil('laptop'), teil('monitor')]],
+  ],
+  tischbreite: [
+    ['ein Monitor auf 120 cm', 'ok', [teil('tisch', { breiteCm: 120 }), teil('monitor', { zoll: 27 })]],
+    ['drei Monitore auf 120 cm', 'warnung', [teil('tisch', { breiteCm: 120 }), teil('monitor', { zoll: 27 }, 3)]],
+    ['Monitorgröße unbekannt', 'nicht-pruefbar', [teil('tisch', { breiteCm: 120 }), teil('monitor')]],
+  ],
+  monitorarm: [
+    ['trägt den Monitor', 'ok', [teil('zubehoer', { art: 'monitorarm', maxZoll: 32 }), teil('monitor', { zoll: 27 })]],
+    ['Monitor zu groß', 'warnung', [teil('zubehoer', { art: 'monitorarm', maxZoll: 32 }), teil('monitor', { zoll: 34 })]],
+    ['ein passender Monitor genügt', 'ok', [teil('zubehoer', { art: 'monitorarm', maxZoll: 32 }), teil('monitor', { zoll: 34 }), teil('monitor', { zoll: 24 })]],
+    ['ein Mauspad ist kein Arm', undefined, [teil('zubehoer', { art: 'mauspad' }), teil('monitor', { zoll: 27 })]],
+  ],
 }
 
 for (const [regel, liste] of Object.entries(faelle) as [Regel, Fall[]][]) {
@@ -126,6 +168,17 @@ test('die Erklärung nennt die Zahlen, um die es geht', () => {
   expect(satz).toContain('317 mm')
 })
 
+test('Einzahl und Mehrzahl stimmen', () => {
+  const platten = (n: number, g: number, sata: number) =>
+    erklaerung('festplatten', teil('gehaeuse', { festplattenPlaetze: g }), teil('mainboard', { sataPlaetze: sata }), teil('festplatte', {}, n))
+  expect(platten(1, 1, 1)).toBe('Für 1 Festplatte ist Platz: Das Gehäuse hat 1 Einbauplatz, am Mainboard ist 1 SATA-Anschluss frei.')
+  expect(platten(2, 1, 4)).toBe('Geplant sind 2 Festplatten, das Gehäuse hat aber nur 1 Einbauplatz.')
+  expect(platten(2, 0, 4)).toBe('Geplant sind 2 Festplatten, das Gehäuse hat aber keinen Einbauplatz.')
+  expect(platten(2, 2, 1)).toBe('Geplant sind 2 Festplatten, am Mainboard ist aber nur 1 SATA-Anschluss frei.')
+  expect(platten(1, 2, 0)).toBe('Geplant ist 1 Festplatte, am Mainboard ist aber kein SATA-Anschluss frei.')
+  expect(erklaerung('festplatten', teil('nas', { schaechte: 1 }), teil('festplatte', {}, 2))).toBe('Geplant sind 2 Festplatten, das NAS hat aber nur 1 Einschub.')
+})
+
 test('die Last rechnet mit dem Höchstwert der CPU, sonst mit TDP mal 1,35', () => {
   expect(schaetzeLast([teil('cpu', { tdpW: 60, maxW: 110 })])).toEqual({ watt: 110 + 75, vollstaendig: true })
   expect(schaetzeLast([teil('cpu', { tdpW: 120 }), teil('grafikkarte', { verbrauchW: 304 })])).toEqual({ watt: 162 + 304 + 75, vollstaendig: true })
@@ -134,7 +187,7 @@ test('die Last rechnet mit dem Höchstwert der CPU, sonst mit TDP mal 1,35', () 
 
 test('auf Wunsch nur die Regeln, die eine Kategorie betreffen', () => {
   const teile = [teil('cpu', { sockel: 'AM5', grafik: true }), teil('mainboard', { sockel: 'AM4', format: 'ATX' }), teil('gehaeuse', { mainboardFormat: 'ITX' })]
-  expect(pruefe(teile, 'gehaeuse').map((p) => p.regel)).toEqual(['mainboard-format'])
-  expect(pruefe(teile, 'gehaeuse')).toEqual(pruefe(teile).filter((p) => p.betrifft.includes('gehaeuse')))
-  expect(pruefe(teile, 'maus')).toEqual([])
+  expect(pruefe(teile, regelnZu(['gehaeuse'])).map((p) => p.regel)).toEqual(['mainboard-format'])
+  expect(pruefe(teile, regelnZu(['gehaeuse']))).toEqual(pruefe(teile).filter((p) => p.betrifft.includes('gehaeuse')))
+  expect(regelnZu(['maus'])).toEqual([])
 })

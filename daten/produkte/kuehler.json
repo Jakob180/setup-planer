@@ -36,5 +36,91 @@
       "hoeheMm": 159,
       "maxTdpW": 205
     }
+  },
+  {
+    "id": "deepcool-ak400-digital-se-weiss",
+    "kategorie": "kuehler",
+    "hersteller": "DeepCool",
+    "modell": "AK400 DIGITAL SE",
+    "preis": {
+      "cent": 2959,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/DeepCool/AK400-DIGITAL-SE-WH-CPU-K%C3%BChler/html/product/100143292",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/DeepCool/AK400-DIGITAL-SE-WH-CPU-K%C3%BChler/html/product/100143292",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "rgb",
+          "sockel",
+          "hoeheMm"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": true,
+    "daten": {
+      "sockel": [
+        "LGA1150",
+        "LGA1151 (6. und 7. Generation)",
+        "LGA1151 (8. und 9. Generation)",
+        "LGA1155",
+        "LGA1200",
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ],
+      "hoeheMm": 159,
+      "maxTdpW": null
+    }
+  },
+  {
+    "id": "be-quiet-dark-rock-pro-6",
+    "kategorie": "kuehler",
+    "hersteller": "be quiet!",
+    "modell": "Dark Rock Pro 6",
+    "preis": {
+      "cent": 8290,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/be-quiet/Dark-Rock-Pro-6-CPU-K%C3%BChler/html/product/100201148",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/be-quiet/Dark-Rock-Pro-6-CPU-K%C3%BChler/html/product/100201148",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "sockel",
+          "hoeheMm",
+          "maxTdpW"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "sockel": [
+        "LGA1150",
+        "LGA1151 (6. und 7. Generation)",
+        "LGA1151 (8. und 9. Generation)",
+        "LGA1155",
+        "LGA1200",
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ],
+      "hoeheMm": 168,
+      "maxTdpW": 300
+    }
   }
 ]

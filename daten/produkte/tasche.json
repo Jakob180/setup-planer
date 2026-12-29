@@ -1,0 +1,188 @@
+[
+  {
+    "id": "wenger-bq-sleeve-14",
+    "kategorie": "tasche",
+    "hersteller": "Wenger",
+    "modell": "BQ Sleeve 14",
+    "preis": {
+      "cent": 1509,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Wenger/BQ-Sleeve-14-Notebooktasche/html/product/100157369",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Wenger/BQ-Sleeve-14-Notebooktasche/html/product/100157369",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "maxZoll"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "huelle",
+      "maxZoll": 14
+    }
+  },
+  {
+    "id": "wenger-urbanone",
+    "kategorie": "tasche",
+    "hersteller": "Wenger",
+    "modell": "UrbanOne",
+    "preis": {
+      "cent": 3359,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Wenger/UrbanOne-Rucksack/html/product/100195760",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Wenger/UrbanOne-Rucksack/html/product/100195760",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "maxZoll"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "rucksack",
+      "maxZoll": 15.6
+    }
+  },
+  {
+    "id": "wenger-fuse",
+    "kategorie": "tasche",
+    "hersteller": "Wenger",
+    "modell": "Fuse",
+    "preis": {
+      "cent": 3999,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Wenger/Fuse-Rucksack/html/product/1311851",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Wenger/Fuse-Rucksack/html/product/1311851",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "maxZoll"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "rucksack",
+      "maxZoll": 15.6
+    }
+  },
+  {
+    "id": "wenger-prospectus-14",
+    "kategorie": "tasche",
+    "hersteller": "Wenger",
+    "modell": "Prospectus 14",
+    "preis": {
+      "cent": 4569,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Wenger/Prospectus-14-Notebooktasche/html/product/100157364",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Wenger/Prospectus-14-Notebooktasche/html/product/100157364",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "maxZoll"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "tasche",
+      "maxZoll": 14
+    }
+  },
+  {
+    "id": "wenger-cosmic-brief-16",
+    "kategorie": "tasche",
+    "hersteller": "Wenger",
+    "modell": "Cosmic Brief",
+    "preis": {
+      "cent": 5890,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Wenger/Cosmic-Brief-14-16-Notebooktasche/html/product/100123825",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Wenger/Cosmic-Brief-14-16-Notebooktasche/html/product/100123825",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "maxZoll"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "tasche",
+      "maxZoll": 16
+    }
+  },
+  {
+    "id": "wenger-carbon-pro",
+    "kategorie": "tasche",
+    "hersteller": "Wenger",
+    "modell": "Carbon Pro",
+    "preis": {
+      "cent": 11190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Wenger/Carbon-Pro-Business-Rucksack/html/product/100073451",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Wenger/Carbon-Pro-Business-Rucksack/html/product/100073451",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "maxZoll"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "rucksack",
+      "maxZoll": 15.6
+    }
+  }
+]

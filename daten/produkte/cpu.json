@@ -172,5 +172,307 @@
       "grafik": true,
       "kuehlerDabei": true
     }
+  },
+  {
+    "id": "amd-ryzen-7-9800x3d",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 7 9800X3D (Boxed)",
+    "preis": {
+      "cent": 45200,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-7-9800X3D-Prozessor/html/product/100093605",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-7-9800X3D-Prozessor/html/product/100093605",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "grafik",
+          "tdpW",
+          "kerne",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-7-9800x3d",
+      "sockel": "AM5",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "maxW": null,
+      "grafik": true,
+      "tdpW": 120,
+      "kerne": 8,
+      "kuehlerDabei": false
+    }
+  },
+  {
+    "id": "amd-ryzen-7-9700x",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 7 9700X (Boxed)",
+    "preis": {
+      "cent": 36100,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-7-9700X-Prozessor/html/product/100065791",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-7-9700X-Prozessor/html/product/100065791",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "grafik",
+          "tdpW",
+          "kerne",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-7-9700x",
+      "sockel": "AM5",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "maxW": null,
+      "grafik": true,
+      "tdpW": 65,
+      "kerne": 8,
+      "kuehlerDabei": false
+    }
+  },
+  {
+    "id": "amd-ryzen-9-9900x",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 9 9900X (Boxed)",
+    "preis": {
+      "cent": 44700,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-9-9900X-Prozessor/html/product/100065815",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-9-9900X-Prozessor/html/product/100065815",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "grafik",
+          "tdpW",
+          "kerne",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-9-9900x",
+      "sockel": "AM5",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "maxW": null,
+      "grafik": true,
+      "tdpW": 120,
+      "kerne": 12,
+      "kuehlerDabei": false
+    }
+  },
+  {
+    "id": "amd-ryzen-9-9950x",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 9 9950X (Boxed)",
+    "preis": {
+      "cent": 61300,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-9-9950X-Prozessor/html/product/100065780",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-9-9950X-Prozessor/html/product/100065780",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "grafik",
+          "tdpW",
+          "kerne",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-9-9950x",
+      "sockel": "AM5",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "maxW": null,
+      "grafik": true,
+      "tdpW": 170,
+      "kerne": 16,
+      "kuehlerDabei": false
+    }
+  },
+  {
+    "id": "amd-ryzen-5-7400",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 5 7400 (Boxed)",
+    "preis": {
+      "cent": 13890,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-5-7400-Prozessor/html/product/100153249",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-5-7400-Prozessor/html/product/100153249",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "grafik",
+          "tdpW",
+          "kerne",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-5-7400",
+      "sockel": "AM5",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "maxW": null,
+      "grafik": true,
+      "tdpW": 65,
+      "kerne": 6,
+      "kuehlerDabei": true
+    }
+  },
+  {
+    "id": "amd-ryzen-5-8500g",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 5 8500G (Boxed)",
+    "preis": {
+      "cent": 16900,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-5-8500G-Prozessor/html/product/100032607",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-5-8500G-Prozessor/html/product/100032607",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "grafik",
+          "tdpW",
+          "kerne",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-5-8500g",
+      "sockel": "AM5",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "maxW": null,
+      "grafik": true,
+      "tdpW": 65,
+      "kerne": 6,
+      "kuehlerDabei": true
+    }
+  },
+  {
+    "id": "intel-core-ultra-5-245k",
+    "kategorie": "cpu",
+    "hersteller": "Intel",
+    "modell": "Core Ultra 5 245K (Tray)",
+    "preis": {
+      "cent": 19490,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Intel/Core-Ultra-5-245K-Prozessor/html/product/100077072",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Intel/Core-Ultra-5-245K-Prozessor/html/product/100077072",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "tdpW",
+          "maxW",
+          "kerne",
+          "grafik",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "core-ultra-5-245k",
+      "sockel": "LGA1851",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "tdpW": 125,
+      "maxW": 159,
+      "kerne": 14,
+      "grafik": true,
+      "kuehlerDabei": false
+    }
   }
 ]

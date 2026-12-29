@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { katalog } from '../src/katalog'
-import { KATEGORIEN, produktSchema, type Produkt } from '../src/logik/modell'
+import { KATEGORIEN, SPEICHER_TB, leeresProdukt, produktSchema, type Produkt } from '../src/logik/modell'
 
 const ordner = new URL('../daten/produkte/', import.meta.url)
 const dateien = readdirSync(ordner).filter((d) => d.endsWith('.json'))
@@ -19,9 +19,29 @@ test.each(roh)('$produkt.id entspricht dem Schema und liegt in der richtigen Dat
   expect(`${ergebnis.data?.kategorie}.json`).toBe(datei)
 })
 
-test('Phase 1 startet mit genau 30 Produkten, und der Katalog lädt sie alle', () => {
-  expect(roh).toHaveLength(30)
+test.each(roh)('$produkt.id nennt jedes Feld ausdrücklich, auch wenn es unbekannt ist', ({ produkt }) => {
+  // Das Schema füllt Fehlendes mit null auf, damit alte Stände lesbar bleiben. Im Katalog wäre das ein übersehenes Feld.
+  const { kategorie, daten } = produkt as Produkt
+  expect(Object.keys(daten).toSorted()).toEqual(Object.keys(leeresProdukt(kategorie, 'x').daten).toSorted())
+})
+
+test('mindestens 100 Produkte, aus jeder Kategorie eines, und der Katalog lädt sie alle', () => {
+  expect(roh.length).toBeGreaterThanOrEqual(100)
   expect(katalog.map((p) => p.id).toSorted()).toEqual(roh.map((r) => (r.produkt as Produkt).id).toSorted())
+})
+
+/** Kategorien mit nur einem Produkt haben keine Preisklassen, ein Windows ist ein Windows. */
+test('jede Kategorie deckt mehrere Preisklassen ab', () => {
+  for (const kategorie of KATEGORIEN.filter((k) => k !== 'betriebssystem')) {
+    const preise = katalog.filter((p) => p.kategorie === kategorie).map((p) => p.preis!.cent)
+    expect(preise.length, kategorie).toBeGreaterThanOrEqual(3)
+    expect(Math.max(...preise) / Math.min(...preise), kategorie).toBeGreaterThan(1.5)
+  }
+})
+
+test('zu jeder Speichergröße, die der Assistent anbietet, gibt es genau passende Festplatten', () => {
+  const groessen = katalog.flatMap((p) => (p.kategorie === 'festplatte' && p.daten.dauerbetrieb && p.preis?.lieferbar ? [p.daten.gb] : []))
+  for (const tb of SPEICHER_TB) expect(groessen).toContain(tb * 1000)
 })
 
 test('keine ID kommt doppelt vor', () => {

@@ -41,6 +41,15 @@ export function Fps({ ergebnisse, gaming, onChange }: { ergebnisse: SpielErgebni
   )
 }
 
+export function LaptopFps() {
+  return (
+    <section>
+      <h2>Geschätzte <Begriff name="fps" /></h2>
+      <p>Für Laptops schätzen wir keine FPS. Dieselbe Grafikkarte ist dort je nach Kühlung und Strom unterschiedlich schnell. Such am besten einen Test zu genau diesem Modell.</p>
+    </section>
+  )
+}
+
 const STUFEN: Record<Grafikstufe, string> = { niedrig: 'Niedrig', mittel: 'Mittel', hoch: 'Hoch' }
 const ZIELE = [60, 100, 144, 240]
 

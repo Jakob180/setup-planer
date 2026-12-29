@@ -20,6 +20,19 @@ export const GLOSSAR = {
   headset: ['Headset', 'Kopfhörer mit Mikrofon.'],
   garantie: ['Garantie', 'Garantie gibt der Hersteller freiwillig, oft länger als zwei Jahre. Davon unabhängig haftet der Händler zwei Jahre ab der Übergabe für Mängel, das heißt Gewährleistung.'],
   betriebssystem: ['Betriebssystem', 'Zum Beispiel Windows. Bei selbst gebauten PCs ist es nicht dabei.'],
+  laptop: ['Laptop', 'Rechner, Bildschirm, Tastatur und Akku in einem. Später tauschen lassen sich höchstens SSD und Arbeitsspeicher, oft nicht einmal die.'],
+  nas: ['NAS', 'Ein kleiner Speicher-Server für zu Hause. Alle Geräte im Netzwerk können Dateien darauf ablegen. Die Festplatten kaufst du dazu.'],
+  festplatte: ['Festplatte', 'Viel Speicher für wenig Geld, aber deutlich langsamer als eine SSD. Gut für Backups, Fotos und Filme.'],
+  lautsprecher: ['Lautsprecher', 'Viele Monitore haben keine oder nur schwache Lautsprecher eingebaut.'],
+  mikrofon: ['Mikrofon', 'USB-Mikrofone steckst du direkt an. Modelle mit XLR brauchen zusätzlich ein Audio-Interface.'],
+  webcam: ['Webcam', 'Kamera für Videoanrufe und Streams. Bei Laptops ist fast immer eine eingebaut.'],
+  tisch: ['Tisch', 'Wichtig sind Breite und Tiefe. Zwei Monitore nebeneinander brauchen rund 120 bis 140 cm Breite.'],
+  stuhl: ['Stuhl', 'Achte darauf, dass er den unteren Rücken stützt und sich die Armlehnen auf Tischhöhe stellen lassen.'],
+  licht: ['Licht', 'Eine Monitorleuchte klemmt am Bildschirm und strahlt auf den Tisch. Videoleuchten hellen dich für die Kamera auf.'],
+  netzwerk: ['Netzwerk', 'Ein Router verbindet dich mit dem Internet und macht das WLAN. Ein Switch macht aus einer Netzwerkbuchse mehrere.'],
+  tasche: ['Tasche', 'Die Zollzahl meint den Bildschirm des Laptops, der hineinpasst.'],
+  kabel: ['Kabel', 'Beim Monitor liegt oft schon ein Bildkabel dabei. Schau nach, bevor du eines kaufst.'],
+  zubehoer: ['Zubehör', 'Zum Beispiel Mauspad, Monitorarm, USB-Hub oder Dockingstation.'],
 } as const satisfies Record<string, readonly [string, string]>
 
 export type Begriffsname = keyof typeof GLOSSAR

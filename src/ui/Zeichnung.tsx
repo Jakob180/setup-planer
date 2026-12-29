@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import type { Kategorie, Produkt, ProduktVon } from '../logik/modell'
+import { PC_TEILE, type Kategorie, type Produkt, type ProduktVon } from '../logik/modell'
 
 /**
- * Aufbauzeichnung in Millimetern. Monitore, Grafikkarte, Netzteil und Mainboard haben ihre echten
- * Maße, der Rest ist schematisch. Jede Nummer steht auch in der Teileliste. Was noch fehlt, ist blass
- * vorgezeichnet und trägt ein Plus.
+ * Aufbauzeichnung in Millimetern. Monitore, Laptop, Tischbreite, Grafikkarte, Netzteil und Mainboard haben ihre
+ * echten Maße, der Rest ist schematisch. Jede Nummer steht auch in der Teileliste. Was zu den meisten Setups gehört
+ * und noch fehlt, ist blass vorgezeichnet und trägt ein Plus.
  *
  * Für Tastatur und Vorleseprogramme gibt es dieselben Wege in der Liste, deshalb ist das hier nur ein Bild.
  */
@@ -32,13 +32,20 @@ function Nummer({ p, k, bei: [x, y], r = 30, onWahl }: { p: Position | undefined
   )
 }
 
+/** Stuhl, Tasche, Kabel und Kleinkram stehen nur in der Liste. */
+const GEZEICHNET: Kategorie[] = [...PC_TEILE, 'tastatur', 'maus', 'headset', 'betriebssystem', 'laptop', 'webcam', 'mikrofon', 'lautsprecher', 'tisch', 'licht', 'netzwerk', 'nas']
+
 /** Ohne `onWahl` nur zum Ansehen, dann fehlen auch die Plus auf leeren Plätzen. */
 export function Zeichnung({ positionen, onWahl }: { positionen: Position[]; onWahl?: BeiWahl }) {
-  const namen = positionen.map((p) => `${p.nr} ${p.produkt.modell}`).join(', ')
+  const namen = positionen
+    .filter((p) => p.produkt.kategorie === 'monitor' || (GEZEICHNET.includes(p.produkt.kategorie) && suche(positionen, p.produkt.kategorie) === p))
+    .toSorted((a, b) => a.nr - b.nr).map((p) => `${p.nr} ${p.produkt.modell}`).join(', ')
+  // Wer nur einen Laptop oder ein NAS hat, braucht kein leeres Gehäuse daneben.
+  const ohnePc = (suche(positionen, 'laptop') ?? suche(positionen, 'nas')) !== undefined && !PC_TEILE.some((k) => suche(positionen, k))
   return (
     <div className={onWahl ? 'zeichnung' : 'zeichnung fest'} role="img" aria-label={namen ? `Aufbauzeichnung mit Positionsnummern: ${namen}` : 'Leere Aufbauzeichnung mit Schreibtisch und PC'}>
-      <Tisch positionen={positionen} onWahl={onWahl} />
-      <Gehaeuse positionen={positionen} onWahl={onWahl} />
+      <Tisch positionen={positionen} ohnePc={ohnePc} onWahl={onWahl} />
+      {!ohnePc && <Gehaeuse positionen={positionen} onWahl={onWahl} />}
     </div>
   )
 }
@@ -49,23 +56,60 @@ const ZOLL_MM = 25.4
 const FUSS = 120
 const TIEFE = 190
 
-function Tisch({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl | undefined }) {
+/** Laptops haben Bildschirme im Verhältnis 16:10, Monitore 16:9. Daraus folgen Breite und Höhe. */
+const masse = (zoll: number, [b, h]: Punkt): Punkt => [(zoll * ZOLL_MM * b) / Math.hypot(b, h), (zoll * ZOLL_MM * h) / Math.hypot(b, h)]
+
+function Tisch({ positionen, ohnePc, onWahl }: { positionen: Position[]; ohnePc: boolean; onWahl: BeiWahl | undefined }) {
   const da = positionen.filter((p) => p.produkt.kategorie === 'monitor')
   const monitore: (Position | undefined)[] = da.length ? da : [undefined]
   const [tastatur, maus, headset, system] = [suche(positionen, 'tastatur'), suche(positionen, 'maus'), suche(positionen, 'headset'), suche(positionen, 'betriebssystem')]
+  const [laptop, tisch, webcam, mikrofon, boxen] = [suche(positionen, 'laptop'), suche(positionen, 'tisch'), suche(positionen, 'webcam'), suche(positionen, 'mikrofon'), suche(positionen, 'lautsprecher')]
+  const [licht, netzwerk, nas] = [suche(positionen, 'licht'), suche(positionen, 'netzwerk'), suche(positionen, 'nas')]
 
+  // Von links nach rechts: Headset, Laptop, Box, Monitore, Box und alles Übrige.
   let x = 220
   let hoechster = 260
-  const schirme: ReactNode[] = []
+  /** Oberkante des Bildschirms, auf dem Webcam und Monitorleuchte sitzen: Mitte, Höhe, linker Rand */
+  let kante: { mitte: number; y: number; links: number } | null = null
+  const teile: ReactNode[] = []
+
+  if (laptop) {
+    const [breite, hoehe] = masse(laptop.produkt.daten.zoll ?? 15.6, [16, 10])
+    hoechster = Math.max(hoechster, hoehe)
+    teile.push(
+      <g key="laptop">
+        <Teil p={laptop}>
+          <rect pathLength={1} x={x} y={40 - hoehe} width={breite} height={hoehe} rx={8} className="flaeche" />
+          <path pathLength={1} d={`M${x} 40h${breite}l26 88h${-breite - 52}z`} className="flaeche" />
+          <path pathLength={1} d={`M${x + 12} 62h${breite - 24}M${x + 6} 84h${breite - 12}`} className="duenn" />
+        </Teil>
+        <Nummer p={laptop} k="laptop" bei={[x + breite / 2, 40 - hoehe / 2]} r={38} onWahl={onWahl} />
+      </g>,
+    )
+    if (da.length === 0) kante = { mitte: x + breite / 2, y: 40 - hoehe, links: x }
+    x += breite + 130
+  }
+
+  const box = (links: number) => (
+    <Teil p={boxen}>
+      <rect pathLength={1} x={links} y={-150} width={90} height={180} rx={8} className="flaeche" />
+      <circle pathLength={1} cx={links + 45} cy={-32} r={30} />
+      <circle pathLength={1} cx={links + 45} cy={-108} r={14} className="duenn" />
+    </Teil>
+  )
+  if (boxen) {
+    teile.push(<g key="box-links">{box(x)}</g>)
+    x += 126
+  }
+
+  const ersterMonitor = x
   for (const p of monitore) {
-    // Bildschirme sind im Verhältnis 16:9 gebaut, daraus folgen Breite und Höhe.
-    const diagonale = ((p?.produkt as ProduktVon<'monitor'> | undefined)?.daten.zoll ?? 24) * ZOLL_MM
-    const breite = diagonale * 0.8716
-    const hoehe = diagonale * 0.4903
+    const [breite, hoehe] = masse((p?.produkt as ProduktVon<'monitor'> | undefined)?.daten.zoll ?? 24, [16, 9])
     hoechster = Math.max(hoechster, hoehe + FUSS)
+    kante ??= { mitte: x + breite / 2, y: -FUSS - hoehe, links: x }
     for (let i = 0; i < (p?.menge ?? 1); i++) {
       const links = x
-      schirme.push(
+      teile.push(
         <g key={`${p?.id}-${i}`}>
           <Teil p={p}>
             <rect pathLength={1} x={links} y={-FUSS - hoehe} width={breite} height={hoehe} rx={8} className="flaeche" />
@@ -78,15 +122,91 @@ function Tisch({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl
       x += breite + 36
     }
   }
-  const breite = Math.max(x - 36, 640)
-  const mitte = 220 + (breite - 220) / 2
+  const mitte = (ersterMonitor + x - 36) / 2
   const tasten = mitte - 250
+
+  if (boxen) {
+    teile.push(<g key="box-rechts">{box(x)}<Nummer p={boxen} k="lautsprecher" bei={[x + 45, -190]} r={34} onWahl={onWahl} /></g>)
+    x += 126
+  }
+  if (mikrofon) {
+    teile.push(
+      <g key="mikrofon">
+        <Teil p={mikrofon}>
+          <path pathLength={1} d={`M${x + 50} 24v-90M${x + 10} 24h80M${x + 16} -112v18q0 32 34 32t34 -32v-18`} />
+          <rect pathLength={1} x={x + 26} y={-176} width={48} height={96} rx={24} className="flaeche" />
+        </Teil>
+        <Nummer p={mikrofon} k="mikrofon" bei={[x + 50, -222]} r={34} onWahl={onWahl} />
+      </g>,
+    )
+    x += 136
+  }
+  const leuchteOben = licht?.produkt.daten.art === 'monitorleuchte'
+  if (licht && !leuchteOben) {
+    const ring = licht.produkt.daten.art === 'videoleuchte'
+    hoechster = Math.max(hoechster, 440)
+    teile.push(
+      <g key="licht">
+        <Teil p={licht}>
+          {ring
+            ? <><path pathLength={1} d={`M${x + 90} 24v-240M${x + 40} 24h100`} /><circle pathLength={1} cx={x + 90} cy={-306} r={86} className="flaeche" /><circle pathLength={1} cx={x + 90} cy={-306} r={56} className="duenn" /></>
+            : <><path pathLength={1} d={`M${x + 140} 24l-60 -200l80 -150M${x + 90} 24h100`} /><path pathLength={1} d={`M${x + 172} -350l-106 34l-26 74l166 -54z`} className="flaeche" /></>}
+        </Teil>
+        <Nummer p={licht} k="licht" bei={ring ? [x + 90, -306] : [x + 80, -400]} r={34} onWahl={onWahl} />
+      </g>,
+    )
+    x += 226
+  }
+  if (nas) {
+    const schaechte = Math.min(6, nas.produkt.daten.schaechte ?? 2)
+    const breite = 30 + schaechte * 40
+    teile.push(
+      <g key="nas">
+        <Teil p={nas}>
+          <rect pathLength={1} x={x} y={-150} width={breite} height={180} rx={6} className="flaeche" />
+          {Array.from({ length: schaechte }, (_, i) => <rect key={i} pathLength={1} x={x + 19 + i * 40} y={-134} width={32} height={118} rx={3} className="duenn" />)}
+        </Teil>
+        <Nummer p={nas} k="nas" bei={[x + breite / 2, -194]} r={34} onWahl={onWahl} />
+      </g>,
+    )
+    x += breite + 36
+  }
+  if (netzwerk) {
+    teile.push(
+      <g key="netzwerk">
+        <Teil p={netzwerk}>
+          <path pathLength={1} d={`M${x + 24} -20v-120M${x + 176} -20v-120`} />
+          <rect pathLength={1} x={x} y={-20} width={200} height={46} rx={8} className="flaeche" />
+          <path pathLength={1} d={`M${x + 20} 4h90`} className="duenn" />
+        </Teil>
+        <Nummer p={netzwerk} k="netzwerk" bei={[x + 100, -66]} r={34} onWahl={onWahl} />
+      </g>,
+    )
+    x += 236
+  }
+
+  // Webcam und Monitorleuchte sitzen auf dem ersten Bildschirm.
+  if (kante && (webcam || leuchteOben)) {
+    const { mitte: m, y, links } = kante
+    const kamera = leuchteOben ? links + 70 : m
+    hoechster = Math.max(hoechster, -y + 100)
+    teile.push(
+      <g key="oben-drauf">
+        {leuchteOben && <Teil p={licht}><rect pathLength={1} x={m - 120} y={y - 24} width={240} height={20} rx={10} className="flaeche" /></Teil>}
+        {leuchteOben && <Nummer p={licht} k="licht" bei={[m, y - 66]} r={34} onWahl={onWahl} />}
+        {webcam && <Teil p={webcam}><rect pathLength={1} x={kamera - 44} y={y - 32} width={88} height={28} rx={14} className="flaeche" /><circle pathLength={1} cx={kamera} cy={y - 18} r={7} /></Teil>}
+        {webcam && <Nummer p={webcam} k="webcam" bei={[kamera, y - 74]} r={34} onWahl={onWahl} />}
+      </g>,
+    )
+  }
+  const breite = Math.max(x - 36, 640, tasten + 516, (tisch?.produkt.daten.breiteCm ?? 0) * 10)
 
   return (
     <svg viewBox={`-60 ${-hoechster - 30} ${breite + 120} ${hoechster + TIEFE + 110}`} style={{ flexGrow: breite + 120 }} aria-hidden="true">
       <path className="platte" d={`M0 0H${breite}L${breite + 40} ${TIEFE}H-40Z`} />
       <path d={`M-40 ${TIEFE}v26H${breite + 40}v-26M0 ${TIEFE + 26}v36M${breite} ${TIEFE + 26}v36`} className="ruhig" />
-      {schirme}
+      {tisch && <Nummer p={tisch} k="tisch" bei={[breite - 60, TIEFE + 6]} r={34} onWahl={onWahl} />}
+      {teile}
       <Teil p={headset}>
         <path pathLength={1} d="M24 -40C24 -230 176 -230 176 -40" />
         <rect pathLength={1} x={4} y={-70} width={44} height={96} rx={20} className="flaeche" />
@@ -103,10 +223,14 @@ function Tisch({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl
         <path pathLength={1} d={`M${tasten + 475} 146q-14 -76 34 -76q48 0 34 76q-34 14 -68 0z`} className="flaeche" />
       </Teil>
       <Nummer p={maus} k="maus" bei={[tasten + 509, 32]} r={34} onWahl={onWahl} />
-      <Teil p={system}>
-        <path pathLength={1} d={`M${tasten - 74} 96h52v28h-52zM${tasten - 22} 102h18v16h-18`} className="flaeche" />
-      </Teil>
-      <Nummer p={system} k="betriebssystem" bei={[tasten - 116, 110]} r={34} onWahl={onWahl} />
+      {(system || !ohnePc) && (
+        <>
+          <Teil p={system}>
+            <path pathLength={1} d={`M${tasten - 74} 96h52v28h-52zM${tasten - 22} 102h18v16h-18`} className="flaeche" />
+          </Teil>
+          <Nummer p={system} k="betriebssystem" bei={[tasten - 116, 110]} r={34} onWahl={onWahl} />
+        </>
+      )}
     </svg>
   )
 }

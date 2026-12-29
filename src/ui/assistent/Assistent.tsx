@@ -10,6 +10,11 @@ const TITEL: Record<SchrittName, string> = {
   zweck: 'Wofür brauchst du es?',
   gaming: 'Was willst du spielen?',
   office: 'Wie arbeitest du?',
+  schule: 'Was machst du für Schule oder Uni?',
+  programmieren: 'Was programmierst du?',
+  video: 'Was bearbeitest du?',
+  streaming: 'Wie willst du streamen?',
+  server: 'Was soll der Server können?',
   vorlieben: 'Was ist dir noch wichtig?',
 }
 

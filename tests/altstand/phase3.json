@@ -1,0 +1,412 @@
+{
+ "sicherung": {
+  "art": "setup-planer-sicherung",
+  "version": 1,
+  "erstellt": "2026-12-29",
+  "aktiv": "plan",
+  "plaene": [
+   {
+    "version": 1,
+    "id": "plan",
+    "name": "Zocken",
+    "budgetCent": 150000,
+    "gaming": {
+     "spiele": [
+      "cs2"
+     ],
+     "aufloesung": "fhd",
+     "zielFps": 144,
+     "grafik": "mittel"
+    },
+    "antworten": {
+     "budgetCent": 150000,
+     "umfang": [
+      "pc",
+      "monitor"
+     ],
+     "vorhanden": [
+      {
+       "id": "eigen-monitor",
+       "kategorie": "monitor",
+       "hersteller": "",
+       "modell": "Alter Monitor",
+       "preis": {
+        "cent": 5000,
+        "datum": "2026-12-29",
+        "haendler": null,
+        "url": null,
+        "lieferbar": null
+       },
+       "quellen": [],
+       "farbe": null,
+       "rgb": null,
+       "daten": {
+        "zoll": null,
+        "aufloesung": null,
+        "hz": null,
+        "panel": null,
+        "anschluesse": null,
+        "hoehenverstellbar": null
+       }
+      }
+     ],
+     "zwecke": [
+      "gaming"
+     ],
+     "gaming": {
+      "spiele": [
+       "cs2"
+      ],
+      "aufloesung": "fhd",
+      "zielFps": 144,
+      "grafik": "mittel"
+     },
+     "office": null,
+     "vorlieben": {
+      "leise": false,
+      "klein": false,
+      "rgb": "egal",
+      "farbe": "egal",
+      "wlan": false
+     }
+    },
+    "positionen": [
+     {
+      "id": "cpu",
+      "kategorie": "cpu",
+      "menge": 1,
+      "teil": {
+       "art": "katalog",
+       "produktId": "amd-ryzen-5-5600"
+      },
+      "status": "will",
+      "fixiert": false,
+      "begruendung": "6 Kerne und rund 63 Prozent der Spieleleistung des schnellsten Prozessors in unseren Messdaten."
+     },
+     {
+      "id": "mainboard",
+      "kategorie": "mainboard",
+      "menge": 1,
+      "teil": {
+       "art": "katalog",
+       "produktId": "gigabyte-b550m-x-aorus-elite-wifi7"
+      },
+      "status": "will",
+      "fixiert": false,
+      "begruendung": "Passt mit Sockel AM4 und DDR4 zu Prozessor und Arbeitsspeicher, hat außerdem 2 Plätze für M.2-SSDs."
+     },
+     {
+      "id": "ram",
+      "kategorie": "ram",
+      "menge": 1,
+      "teil": {
+       "art": "katalog",
+       "produktId": "gskill-ripjaws-v-32gb-ddr4-3200"
+      },
+      "status": "will",
+      "fixiert": false,
+      "begruendung": "32 GB sind für dein Vorhaben genug, und 2 Plätze am Mainboard bleiben zum Nachrüsten frei."
+     },
+     {
+      "id": "grafikkarte",
+      "kategorie": "grafikkarte",
+      "menge": 1,
+      "teil": {
+       "art": "katalog",
+       "produktId": "gainward-rtx-3050-pegasus-6gb"
+      },
+      "status": "will",
+      "fixiert": false,
+      "begruendung": "Schafft in Counter-Strike 2 bei Full HD geschätzt 160 bis 245 FPS."
+     },
+     {
+      "id": "ssd",
+      "kategorie": "ssd",
+      "menge": 2,
+      "teil": {
+       "art": "katalog",
+       "produktId": "kingston-nv3-1tb"
+      },
+      "status": "will",
+      "fixiert": false,
+      "begruendung": "1 TB, damit mehrere große Spiele gleichzeitig Platz haben."
+     },
+     {
+      "id": "netzteil",
+      "kategorie": "netzteil",
+      "menge": 1,
+      "teil": {
+       "art": "katalog",
+       "produktId": "be-quiet-system-power-11-550w"
+      },
+      "status": "bestellt",
+      "fixiert": false,
+      "begruendung": "Der PC braucht höchstens rund 233 W, dieses Netzteil liefert 550 W und erfüllt die Empfehlung des Grafikkarten-Herstellers (300 W)."
+     },
+     {
+      "id": "gehaeuse",
+      "kategorie": "gehaeuse",
+      "menge": 1,
+      "teil": {
+       "art": "katalog",
+       "produktId": "cooler-master-elite-350"
+      },
+      "status": "will",
+      "fixiert": false,
+      "begruendung": "Hat Platz für Mainboards bis µATX, Grafikkarten bis 317 mm, Kühler bis 163 mm Höhe."
+     },
+     {
+      "id": "monitor",
+      "kategorie": "monitor",
+      "menge": 1,
+      "teil": {
+       "art": "katalog",
+       "produktId": "aoc-24g50f"
+      },
+      "status": "will",
+      "fixiert": false,
+      "begruendung": "23,8 Zoll, Full HD und 144 Hz, passend zu deinem Ziel von 144 FPS."
+     },
+     {
+      "id": "habe-monitor",
+      "kategorie": "monitor",
+      "menge": 1,
+      "teil": {
+       "art": "eigen",
+       "produkt": {
+        "id": "eigen-monitor",
+        "kategorie": "monitor",
+        "hersteller": "",
+        "modell": "Alter Monitor",
+        "preis": {
+         "cent": 5000,
+         "datum": "2026-12-29",
+         "haendler": null,
+         "url": null,
+         "lieferbar": null
+        },
+        "quellen": [],
+        "farbe": null,
+        "rgb": null,
+        "daten": {
+         "zoll": null,
+         "aufloesung": null,
+         "hz": null,
+         "panel": null,
+         "anschluesse": null,
+         "hoehenverstellbar": null
+        }
+       }
+      },
+      "status": "habe",
+      "fixiert": true,
+      "begruendung": "Hast du schon, dafür fällt nichts an."
+     }
+    ]
+   }
+  ],
+  "bestand": {
+   "version": 1,
+   "id": "bestand",
+   "name": "Jetziges Setup",
+   "budgetCent": null,
+   "gaming": null,
+   "antworten": null,
+   "positionen": [
+    {
+     "id": "cpu",
+     "kategorie": "cpu",
+     "menge": 1,
+     "teil": {
+      "art": "eigen",
+      "produkt": {
+       "id": "eigen-cpu",
+       "kategorie": "cpu",
+       "hersteller": "",
+       "modell": "Ryzen 5 3600",
+       "preis": {
+        "cent": 5000,
+        "datum": "2026-12-29",
+        "haendler": null,
+        "url": null,
+        "lieferbar": null
+       },
+       "quellen": [],
+       "farbe": null,
+       "rgb": null,
+       "daten": {
+        "chip": null,
+        "sockel": null,
+        "ramTypen": null,
+        "tdpW": null,
+        "maxW": null,
+        "kerne": null,
+        "grafik": null,
+        "kuehlerDabei": null
+       }
+      }
+     },
+     "status": "habe",
+     "fixiert": true,
+     "begruendung": null
+    },
+    {
+     "id": "mainboard",
+     "kategorie": "mainboard",
+     "menge": 1,
+     "teil": {
+      "art": "eigen",
+      "produkt": {
+       "id": "eigen-mainboard",
+       "kategorie": "mainboard",
+       "hersteller": "",
+       "modell": "B450 Tomahawk",
+       "preis": {
+        "cent": 5000,
+        "datum": "2026-12-29",
+        "haendler": null,
+        "url": null,
+        "lieferbar": null
+       },
+       "quellen": [],
+       "farbe": null,
+       "rgb": null,
+       "daten": {
+        "sockel": null,
+        "ramTyp": null,
+        "ramPlaetze": null,
+        "ramMaxGb": null,
+        "format": null,
+        "m2Plaetze": null,
+        "wlan": null,
+        "bildAusgaenge": null
+       }
+      }
+     },
+     "status": "habe",
+     "fixiert": true,
+     "begruendung": null
+    },
+    {
+     "id": "gehaeuse",
+     "kategorie": "gehaeuse",
+     "menge": 1,
+     "teil": {
+      "art": "eigen",
+      "produkt": {
+       "id": "eigen-gehaeuse",
+       "kategorie": "gehaeuse",
+       "hersteller": "",
+       "modell": "Altes Gehäuse",
+       "preis": {
+        "cent": 5000,
+        "datum": "2026-12-29",
+        "haendler": null,
+        "url": null,
+        "lieferbar": null
+       },
+       "quellen": [],
+       "farbe": null,
+       "rgb": null,
+       "daten": {
+        "mainboardFormat": null,
+        "grafikkarteMaxMm": null,
+        "kuehlerMaxMm": null,
+        "netzteilFormat": null,
+        "netzteilMaxMm": null,
+        "volumenL": null
+       }
+      }
+     },
+     "status": "habe",
+     "fixiert": true,
+     "begruendung": null
+    },
+    {
+     "id": "monitor",
+     "kategorie": "monitor",
+     "menge": 1,
+     "teil": {
+      "art": "eigen",
+      "produkt": {
+       "id": "eigen-monitor",
+       "kategorie": "monitor",
+       "hersteller": "",
+       "modell": "Alter Monitor",
+       "preis": {
+        "cent": 5000,
+        "datum": "2026-12-29",
+        "haendler": null,
+        "url": null,
+        "lieferbar": null
+       },
+       "quellen": [],
+       "farbe": null,
+       "rgb": null,
+       "daten": {
+        "zoll": null,
+        "aufloesung": null,
+        "hz": null,
+        "panel": null,
+        "anschluesse": null,
+        "hoehenverstellbar": null
+       }
+      }
+     },
+     "status": "habe",
+     "fixiert": true,
+     "begruendung": null,
+     "privat": {
+      "bezahltCent": null,
+      "kaufdatum": null,
+      "haendler": null,
+      "garantieEnde": null,
+      "notiz": "steht im Zimmer",
+      "wertCent": 4000
+     }
+    }
+   ]
+  }
+ },
+ "linkText": "{\"v\":1,\"name\":\"Zocken\",\"g\":{\"spiele\":[\"cs2\"],\"aufloesung\":\"fhd\",\"zielFps\":144,\"grafik\":\"mittel\"},\"teile\":[{\"k\":\"cpu\",\"p\":\"amd-ryzen-5-5600\"},{\"k\":\"mainboard\",\"p\":\"gigabyte-b550m-x-aorus-elite-wifi7\"},{\"k\":\"ram\",\"p\":\"gskill-ripjaws-v-32gb-ddr4-3200\"},{\"k\":\"grafikkarte\",\"p\":\"gainward-rtx-3050-pegasus-6gb\"},{\"k\":\"ssd\",\"n\":2,\"p\":\"kingston-nv3-1tb\"},{\"k\":\"netzteil\",\"p\":\"be-quiet-system-power-11-550w\"},{\"k\":\"gehaeuse\",\"p\":\"cooler-master-elite-350\"},{\"k\":\"monitor\",\"p\":\"aoc-24g50f\"},{\"k\":\"monitor\",\"h\":1,\"e\":{\"m\":\"Alter Monitor\",\"c\":5000,\"t\":\"2026-12-29\"}}]}",
+ "linkCode": "bZHNctswDIRfpbNnYYaSTHfKWy-99QWayYGSIJoVf1SSsmJ79O4Zxz_JoVdgP2CxuOAIVVcI2jMU_sR-4oAKBuqCPFt2DPWCPjd4raCX0UXOSzBQGA8DKpwtu19zhqp3uwom6dFOUPC2FHbYKhS2HzMuuNb7eUGFGQraD5ROZw4kSe6FwFbdJF7b0EWdhrvQWKO7U2HqpBSe3kjHtGRiZwvTakf7_Ykm7R9QnqxzlOz8V6-ZjtQ2pqNhSDtqmy_LboYnnQo_SG3DqtNAqbxRK6SgmY3OS6a96Z5czld7Aaq5UZMNJpcYKBxbqsunMHA5XyO4T--Y_i2WC-VTLuxpjisnqmuSUqyfrvigeckPS32MjhN5nQun--Gt_JJYDLbE9Ag29tTsjBTjfwSHj2_z9bseCj9d4fTt97PdQ0khRIUChUY0e6oban5g2163dw1",
+ "entwurf": {
+  "budget": "1.500",
+  "umfang": [
+   "pc",
+   "monitor",
+   "tastatur",
+   "maus",
+   "betriebssystem"
+  ],
+  "vorhanden": [],
+  "behalten": true,
+  "neu": false,
+  "zwecke": [
+   "gaming"
+  ],
+  "gaming": {
+   "spiele": [
+    "cs2"
+   ],
+   "aufloesung": "fhd",
+   "zielFps": 144,
+   "grafik": "mittel"
+  },
+  "office": {
+   "programme": [
+    "browser",
+    "office"
+   ],
+   "monitore": 1,
+   "stundenProTag": 4
+  },
+  "vorlieben": {
+   "leise": false,
+   "klein": false,
+   "rgb": "egal",
+   "farbe": "egal",
+   "wlan": true
+  }
+ }
+}

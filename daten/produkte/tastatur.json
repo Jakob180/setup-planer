@@ -29,5 +29,162 @@
       "verbindung": "kabel",
       "layout": "Deutsch"
     }
+  },
+  {
+    "id": "logitech-k120-weiss",
+    "kategorie": "tastatur",
+    "hersteller": "Logitech",
+    "modell": "K120",
+    "preis": {
+      "cent": 919,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/Keyboard-K120-Tastatur/html/product/1061133",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/Keyboard-K120-Tastatur/html/product/1061133",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "verbindung",
+          "layout"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "verbindung": "kabel",
+      "layout": "Deutsch"
+    }
+  },
+  {
+    "id": "logitech-k270",
+    "kategorie": "tastatur",
+    "hersteller": "Logitech",
+    "modell": "K270",
+    "preis": {
+      "cent": 2479,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/Wireless-Keyboard-K270-Tastatur/html/product/999197",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/Wireless-Keyboard-K270-Tastatur/html/product/999197",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "verbindung",
+          "layout"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "verbindung": "funk",
+      "layout": "Deutsch"
+    }
+  },
+  {
+    "id": "sharkoon-skiller-sgk20",
+    "kategorie": "tastatur",
+    "hersteller": "Sharkoon",
+    "modell": "SKILLER SGK20 (mechanisch)",
+    "preis": {
+      "cent": 4039,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Sharkoon/SKILLER-SGK20-Gaming-Tastatur/html/product/1855558",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Sharkoon/SKILLER-SGK20-Gaming-Tastatur/html/product/1855558",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "rgb",
+          "verbindung",
+          "layout"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": true,
+    "daten": {
+      "verbindung": "kabel",
+      "layout": "Deutsch"
+    }
+  },
+  {
+    "id": "cherry-xtrfy-mx-3-1",
+    "kategorie": "tastatur",
+    "hersteller": "CHERRY",
+    "modell": "XTRFY MX 3.1 (mechanisch)",
+    "preis": {
+      "cent": 6190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/CHERRY/XTRFY-MX-3-1-Gaming-Tastatur/html/product/100070791",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/CHERRY/XTRFY-MX-3-1-Gaming-Tastatur/html/product/100070791",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "rgb",
+          "verbindung",
+          "layout"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": true,
+    "daten": {
+      "verbindung": "kabel",
+      "layout": "Deutsch"
+    }
+  },
+  {
+    "id": "logitech-mx-keys-s",
+    "kategorie": "tastatur",
+    "hersteller": "Logitech",
+    "modell": "MX Keys S",
+    "preis": {
+      "cent": 9190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/MX-Keys-S-Tastatur/html/product/100230608",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/MX-Keys-S-Tastatur/html/product/100230608",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "verbindung",
+          "layout"
+        ]
+      }
+    ],
+    "farbe": "graphit",
+    "rgb": null,
+    "daten": {
+      "verbindung": "funk",
+      "layout": "Deutsch"
+    }
   }
 ]

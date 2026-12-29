@@ -7,13 +7,17 @@ import type { BildAnschluesse, BildTyp, DatenVon, Kategorie, MainboardFormat, Ra
  * Die Datei läuft direkt in Node, deshalb hier nur Typen importieren.
  */
 
+/** Für NAS, Licht, Netzwerk, Taschen und Kabel hat die Datenbank nichts Brauchbares. */
+export type OpendbKategorie = Exclude<Kategorie, 'nas' | 'licht' | 'netzwerk' | 'tasche' | 'kabel'>
+
 export type Rohteil = { opendb_id: string; metadata: { name?: string | null; manufacturer?: string | null } } & Record<string, unknown>
-export type Teil = { id: string; hersteller: string; modell: string; farbe: string | null; rgb: true | null; daten: DatenVon<Kategorie> }
+export type Teil = { id: string; hersteller: string; modell: string; farbe: string | null; rgb: true | null; daten: DatenVon<OpendbKategorie> }
 
 /** Wie die Dateien dort heißen */
-export const ORDNER: Record<Kategorie, string> = {
+export const ORDNER: Record<OpendbKategorie, string> = {
   cpu: 'CPU', kuehler: 'CPUCooler', mainboard: 'Motherboard', ram: 'RAM', grafikkarte: 'GPU', ssd: 'Storage', netzteil: 'PSU',
   gehaeuse: 'PCCase', monitor: 'Monitor', tastatur: 'Keyboard', maus: 'Mouse', headset: 'Headphones', betriebssystem: 'OS',
+  laptop: 'Laptop', festplatte: 'Storage', lautsprecher: 'Speaker', mikrofon: 'Microphone', webcam: 'Webcam', tisch: 'Desk', stuhl: 'Chair', zubehoer: 'Mousepad',
 }
 
 /* ---------- Kleine Helfer. 0, "None" und Fehlendes heißen in der Datenbank alle "unbekannt". ---------- */
@@ -79,11 +83,35 @@ function monitorAnschluesse(r: Rohteil): BildAnschluesse | null {
 /** Prozessoren und Karten mit Messwerten, siehe daten/fps. Ein Test vergleicht beide Listen. */
 export const CPU_CHIPS: Record<string, string> = {
   'AMD Ryzen 5 5600': 'ryzen-5-5600', 'AMD Ryzen 5 7600X': 'ryzen-5-7600x', 'AMD Ryzen 5 9600X': 'ryzen-5-9600x',
-  'AMD Ryzen 7 7800X3D': 'ryzen-7-7800x3d', 'AMD Ryzen 7 9800X3D': 'ryzen-7-9800x3d',
+  'AMD Ryzen 7 5800X3D 3.4 GHz 8-Core AM4': 'ryzen-7-5800x3d', 'AMD Ryzen 7 5800X3D 10th Anniversary Edition': 'ryzen-7-5800x3d', 'AMD Ryzen 7 7700X': 'ryzen-7-7700x',
+  'AMD Ryzen 7 9700X': 'ryzen-7-9700x', 'AMD Ryzen 7 7800X3D': 'ryzen-7-7800x3d', 'AMD Ryzen 7 9800X3D': 'ryzen-7-9800x3d',
+  'AMD Ryzen 9 7950X': 'ryzen-9-7950x', 'AMD Ryzen 9 7950X3D': 'ryzen-9-7950x3d', 'AMD Ryzen 9 9950X': 'ryzen-9-9950x',
+  // Das F steht nur für die fehlende Grafikeinheit.
+  'Intel Core i9 12900K': 'core-i9-12900k', 'Intel Core i9 12900KF': 'core-i9-12900k', 'Intel Core i9-14900K': 'core-i9-14900k', 'Intel Core i9-14900KF': 'core-i9-14900k',
+  'Intel Core Ultra 9 285K': 'core-ultra-9-285k',
 }
+/** Diese Karten gibt es mit verschieden viel Speicher und deutlich anderem Tempo. Hier gehört die Größe zum Namen. */
+const NACH_SPEICHER = ['GeForce RTX 3080', 'GeForce RTX 4060 Ti', 'GeForce RTX 5060 Ti', 'Radeon RX 9060 XT']
 export const KARTEN_CHIPS: Record<string, string> = {
-  'GeForce RTX 3050 6 GB': 'rtx-3050-6gb', 'GeForce RTX 3050 8 GB': 'rtx-3050-8gb', 'GeForce RTX 3060 12 GB': 'rtx-3060', 'GeForce RTX 5050': 'rtx-5050',
-  'GeForce RTX 5060': 'rtx-5060', 'GeForce RTX 5070': 'rtx-5070', 'GeForce RTX 5070 Ti': 'rtx-5070-ti', 'Radeon RX 9070 XT': 'rx-9070-xt',
+  'GeForce RTX 3050 6 GB': 'rtx-3050-6gb', 'GeForce RTX 3050 8 GB': 'rtx-3050-8gb', 'GeForce RTX 3060 12 GB': 'rtx-3060', 'GeForce RTX 3060 Ti': 'rtx-3060-ti',
+  // LHR bremst nur das Schürfen von Kryptowährung, nicht Spiele.
+  'GeForce RTX 3070': 'rtx-3070', 'GeForce RTX 3070 LHR': 'rtx-3070', 'GeForce RTX 3070 Ti': 'rtx-3070-ti', 'GeForce RTX 3080 10 GB': 'rtx-3080', 'GeForce RTX 3080 Ti': 'rtx-3080-ti',
+  'GeForce RTX 3090': 'rtx-3090', 'GeForce RTX 3090 Ti': 'rtx-3090-ti',
+  'GeForce RTX 4060': 'rtx-4060', 'GeForce RTX 4060 Ti 8 GB': 'rtx-4060-ti-8gb', 'GeForce RTX 4060 Ti 16 GB': 'rtx-4060-ti-16gb', 'GeForce RTX 4070': 'rtx-4070',
+  'GeForce RTX 4070 SUPER': 'rtx-4070-super', 'GeForce RTX 4070 Ti': 'rtx-4070-ti', 'GeForce RTX 4070 Ti SUPER': 'rtx-4070-ti-super', 'GeForce RTX 4080': 'rtx-4080',
+  'GeForce RTX 4080 SUPER': 'rtx-4080-super', 'GeForce RTX 4090': 'rtx-4090',
+  'GeForce RTX 5050': 'rtx-5050', 'GeForce RTX 5060': 'rtx-5060', 'GeForce RTX 5060 Ti 8 GB': 'rtx-5060-ti-8gb', 'GeForce RTX 5060 Ti 16 GB': 'rtx-5060-ti-16gb',
+  'GeForce RTX 5070': 'rtx-5070', 'GeForce RTX 5070 Ti': 'rtx-5070-ti', 'GeForce RTX 5080': 'rtx-5080', 'GeForce RTX 5090': 'rtx-5090',
+  'Radeon RX 6600': 'rx-6600', 'Radeon RX 6600 XT': 'rx-6600-xt', 'Radeon RX 6650 XT': 'rx-6650-xt', 'Radeon RX 6700 XT': 'rx-6700-xt', 'Radeon RX 6750 XT': 'rx-6750-xt',
+  'Radeon RX 6800 XT': 'rx-6800-xt', 'Radeon RX 6900 XT': 'rx-6900-xt', 'Radeon RX 6950 XT': 'rx-6950-xt', 'Radeon RX 7600': 'rx-7600', 'Radeon RX 7700 XT': 'rx-7700-xt',
+  'Radeon RX 7800 XT': 'rx-7800-xt', 'Radeon RX 7900 XT': 'rx-7900-xt', 'Radeon RX 7900 XTX': 'rx-7900-xtx', 'Radeon RX 9060 XT 8 GB': 'rx-9060-xt-8gb',
+  'Radeon RX 9060 XT 16 GB': 'rx-9060-xt-16gb', 'Radeon RX 9070': 'rx-9070', 'Radeon RX 9070 GRE': 'rx-9070-gre', 'Radeon RX 9070 XT': 'rx-9070-xt',
+  'Arc B570': 'arc-b570', 'Arc B580': 'arc-b580',
+}
+
+/** "GeForce RTX 5060 Ti" ohne Größe und ohne Speicherangabe bleibt unbekannt: Das kann die langsamere sein. */
+function kartenChip(chipsatz: string, vramGb: number | null): string | null {
+  return KARTEN_CHIPS[NACH_SPEICHER.includes(chipsatz) ? `${chipsatz} ${vramGb} GB` : chipsatz] ?? null
 }
 
 const FORMATE: Record<string, MainboardFormat> = { 'Mini-ITX': 'ITX', 'Thin Mini-ITX': 'ITX', 'Micro ATX': 'µATX', ATX: 'ATX', EATX: 'E-ATX' }
@@ -101,7 +129,23 @@ function verbindung(r: Rohteil): 'funk' | 'kabel' | null {
 /** Fehlt die Angabe, kann das "keine" oder "nicht eingetragen" heißen. Bei diesen Namen ist es sicher "keine". */
 const ohneGrafik = (name: string, sockel: string) => /^Intel.*\dK?F\b/.test(name) || (sockel === 'AM4' && /Ryzen .*\d(X|XT|X3D)?$/.test(name.replace(TRAY, '')))
 
-const DATEN: { [K in Kategorie]: (r: Rohteil) => DatenVon<K> | null } = {
+/** Tische tragen ihr Maß in Zoll im Namen: 63x31 1/2 " */
+const ZOLLMASS = /(?<=\s)(\d+)(?: (\d)\/(\d))?x(\d+)(?: (\d)\/(\d))? ?"/
+function zollmass(name: string): { breite: number; tiefe: number } | null {
+  const m = ZOLLMASS.exec(name)
+  const cm = (ab: number) => Math.round((Number(m![ab]) + (m![ab + 1] ? Number(m![ab + 1]) / Number(m![ab + 2]) : 0)) * 2.54)
+  return m && { breite: cm(1), tiefe: cm(4) }
+}
+
+/** Platte und Gesamtmaß widersprechen sich manchmal um ganze Größen. Dann gilt keines von beiden. */
+function tischmass(r: Rohteil, seite: 'width' | 'depth', ausNamen: number | undefined): number | null {
+  const cm = (mm: number) => Math.round(mm / 10)
+  const werte = ['work_surface_dimensions_mm', 'overall_dimensions_mm'].flatMap((f) => zahl(r, `${f}.${seite}`, { min: 300, max: 4000, runde: cm }) ?? [])
+  const alle = ausNamen === undefined ? werte : [ausNamen, ...werte]
+  return alle.length > 0 && Math.max(...alle) - Math.min(...alle) <= 5 ? alle[0]! : null
+}
+
+const DATEN: { [K in OpendbKategorie]: (r: Rohteil) => DatenVon<K> | null } = {
   cpu(r) {
     const sockel = sockelName(text(r, 'socket'))
     if (!SOCKEL.has(sockel)) return null
@@ -134,6 +178,7 @@ const DATEN: { [K in Kategorie]: (r: Rohteil) => DatenVon<K> | null } = {
       ramMaxGb: zahl(r, 'memory.max'),
       format: FORMATE[text(r, 'form_factor')] ?? null,
       m2Plaetze: null,
+      sataPlaetze: zahl(r, 'storage_devices.sata_6_gb_s', { max: 24 }),
       wlan: /wi-?fi/i.test(nameVon(r)) ? true : null,
       bildAusgaenge: null,
     }
@@ -149,7 +194,7 @@ const DATEN: { [K in Kategorie]: (r: Rohteil) => DatenVon<K> | null } = {
     // Bei Karten sagt die Datenbank zu USB-C nichts Genaueres, deshalb bleibt es weg.
     const bild = anschluesse(Object.entries(r.video_outputs ?? {}).filter(([name]) => name !== 'usb_c').map(([name, anzahl]) => [name, Number(anzahl)]))
     return {
-      chip: KARTEN_CHIPS[text(r, 'chipset')] ?? null,
+      chip: kartenChip(text(r, 'chipset'), zahl(r, 'memory')),
       vramGb: zahl(r, 'memory'),
       laengeMm: zahl(r, 'length', { min: 60, max: 450, runde: Math.ceil }),
       verbrauchW: zahl(r, 'tdp'),
@@ -184,6 +229,7 @@ const DATEN: { [K in Kategorie]: (r: Rohteil) => DatenVon<K> | null } = {
       netzteilFormat: netzteile.includes('ATX') ? 'ATX' : netzteile.some((n) => n.startsWith('SFX')) ? 'SFX' : null,
       netzteilMaxMm: null,
       volumenL: null,
+      festplattenPlaetze: null,
     }
   },
   monitor(r) {
@@ -206,6 +252,52 @@ const DATEN: { [K in Kategorie]: (r: Rohteil) => DatenVon<K> | null } = {
     }
   },
   betriebssystem: (r) => (/\bserver\b/i.test(nameVon(r)) ? null : { sprache: null }),
+  laptop(r) {
+    const name = nameVon(r)
+    // Auf einem Chromebook laufen die Programme nicht, für die wir planen.
+    if (/chromebook/i.test(name)) return null
+    const zoll = Number(/\b(1\d(?:\.\d)?)(?:[- ]inch|["”]| in )/i.exec(name)?.[1])
+    return {
+      zoll: zoll || null, pixel: null, prozessor: null, kerne: null, ramGb: null, ssdGb: null, grafik: null, vramGb: null, gewichtG: null, akkuWh: null,
+      system: /^Apple\b/.test(name) ? 'macos' : null, bildAusgaenge: null,
+    }
+  },
+  festplatte(r) {
+    if (text(r, 'storage_type') !== 'HDD' || text(r, 'form_factor') !== '3.5"' || !text(r, 'interface').startsWith('SATA')) return null
+    const name = nameVon(r)
+    return { gb: zahl(r, 'capacity'), upm: Number(/(\d{4,5}) ?RPM/i.exec(name)?.[1]) || null, dauerbetrieb: /\bNAS\b|IronWolf|\bRed (Plus|Pro)\b/i.test(name) ? true : null }
+  },
+  // Die Watt in den Namen sind mal Dauer-, mal Spitzenleistung und passen nicht zu den Herstellerangaben.
+  lautsprecher: () => ({ anschluesse: null, watt: null }),
+  mikrofon(r) {
+    const wege = liste(r, 'connectivity_type')
+    return { anschluss: wege.some((w) => w.startsWith('USB')) ? 'usb' : wege.includes('XLR') ? 'xlr' : null }
+  },
+  webcam(r) {
+    const name = nameVon(r)
+    const alles = `${text(r, 'resolution')} ${name}`
+    return {
+      aufloesung: /\b4k\b/i.test(alles) ? 'uhd' : /\b1080p\b/i.test(alles) ? 'fhd' : /\b720p\b/i.test(alles) ? 'hd' : null,
+      mikrofon: /\bmic(s|rophones?)?\b/i.test(name) && !/mic-disabled|(no|without) mic/i.test(name) ? true : null,
+    }
+  },
+  tisch(r) {
+    const imNamen = zollmass(nameVon(r))
+    const verstellung = text(r, 'height_adjustment_type')
+    return {
+      breiteCm: tischmass(r, 'width', imNamen?.breite),
+      tiefeCm: tischmass(r, 'depth', imNamen?.tiefe),
+      stehhoehe: verstellung === 'Electric' ? true : verstellung === 'Fixed' ? false : null,
+      maxLastKg: zahl(r, 'max_supported_weight_kg', { min: 10, max: 400, runde: Math.floor }),
+    }
+  },
+  // Bei der Traglast steht zum Beispiel für alle Größen eines Stuhls derselbe Wert. Darauf soll sich niemand verlassen.
+  stuhl: (r) => /LAGKAPTEN|\bdesk\b/i.test(nameVon(r)) ? null : ({
+    maxLastKg: null,
+    lordose: /^(Adjustable|Fixed)$/.test(text(r, 'lumbar_support')) ? true : null,
+    armlehnen: /^(MultiDirectional|HeightAdjustable)$/.test(text(r, 'armrest_adjustability')) ? 'verstellbar' : null,
+  }),
+  zubehoer: () => ({ art: 'mauspad', maxZoll: null }),
 }
 
 /* ---------- Name, Farbe, Licht ---------- */
@@ -216,6 +308,14 @@ const FARBEN: Record<string, string> = {
 }
 const BUCHSEN = /[\s,]*(\b(and|with|w\/)\s+)?(\d\s*x\s*)?USB \d.*$/i
 const ZUSATZ = / (Technology|Bare Drives)$/
+
+/** Was am Namen je Kategorie stört. Überall sonst fällt nur "OEM" bei Tray-Ware weg. */
+const NAMEN: Partial<Record<OpendbKategorie, (name: string) => string>> = {
+  gehaeuse: (name) => name.replace(BUCHSEN, ''),
+  tisch: (name) => name.replace(ZOLLMASS, () => `${zollmass(name)!.breite} × ${zollmass(name)!.tiefe} cm`),
+  // Dort fehlt nach dem Zollzeichen der Rest: "Office chair 23 5/8 \"
+  stuhl: (name) => name.replace(/ \d+( \d\/\d)? \\/, ''),
+}
 
 const dicht = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 
@@ -292,13 +392,13 @@ function verschmelze(teile: Teil[]): Teil[] {
   })
 }
 
-export function uebersetze(kategorie: Kategorie, roh: Rohteil[]): Teil[] {
+export function uebersetze(kategorie: OpendbKategorie, roh: Rohteil[]): Teil[] {
   const hersteller = (r: Rohteil) => (r.metadata.manufacturer ?? '').replace(/\s+/g, ' ').trim().replace(ZUSATZ, '')
   const schreibweise = haeufigste(roh.map(hersteller))
   // Lange zuerst, damit "Cooler Master" vor "Cooler" gilt.
   const bekannte = [...schreibweise.values()].filter(Boolean).toSorted((a, b) => b.length - a.length)
   const teile = roh.flatMap((r) => {
-    const name = kategorie === 'gehaeuse' ? nameVon(r).replace(BUCHSEN, '') : nameVon(r).replace(TRAY, ' Tray')
+    const name = NAMEN[kategorie]?.(nameVon(r)) ?? nameVon(r).replace(TRAY, ' Tray')
     const daten = name && DATEN[kategorie](r)
     if (!daten) return []
     const [marke, modell] = benenne(name, schreibweise.get(hersteller(r).toLowerCase()) ?? '', bekannte)

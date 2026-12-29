@@ -1,0 +1,139 @@
+[
+  {
+    "id": "logitech-s150",
+    "kategorie": "lautsprecher",
+    "hersteller": "Logitech",
+    "modell": "S150",
+    "preis": {
+      "cent": 1419,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/S150-Digital-USB-PC-Lautsprecher/html/product/48277",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/S150-Digital-USB-PC-Lautsprecher/html/product/48277",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluesse",
+          "watt"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluesse": [
+        "usb"
+      ],
+      "watt": 1
+    }
+  },
+  {
+    "id": "creative-pebble-v3",
+    "kategorie": "lautsprecher",
+    "hersteller": "Creative",
+    "modell": "Pebble V3",
+    "preis": {
+      "cent": 3389,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Creative/Pebble-V3-PC-Lautsprecher/html/product/100049867",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Creative/Pebble-V3-PC-Lautsprecher/html/product/100049867",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluesse",
+          "watt"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluesse": [
+        "usb",
+        "klinke",
+        "bluetooth"
+      ],
+      "watt": 8
+    }
+  },
+  {
+    "id": "logitech-z207",
+    "kategorie": "lautsprecher",
+    "hersteller": "Logitech",
+    "modell": "Z207",
+    "preis": {
+      "cent": 4589,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/Z207-PC-Lautsprecher/html/product/1406007",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/Z207-PC-Lautsprecher/html/product/1406007",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluesse",
+          "watt"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluesse": [
+        "klinke",
+        "bluetooth"
+      ],
+      "watt": 10
+    }
+  },
+  {
+    "id": "logitech-z407",
+    "kategorie": "lautsprecher",
+    "hersteller": "Logitech",
+    "modell": "Z407",
+    "preis": {
+      "cent": 8790,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/Z407-PC-Lautsprecher/html/product/1679518",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/Z407-PC-Lautsprecher/html/product/1679518",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluesse",
+          "watt"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluesse": [
+        "klinke",
+        "usb",
+        "bluetooth"
+      ],
+      "watt": 40
+    }
+  }
+]

@@ -1,4 +1,5 @@
-import { KATEGORIE_NAMEN, type Antworten, type Position, type UmfangTeil } from '../modell'
+import { arbeitsplatz } from '../bedarf'
+import { KATEGORIE_NAMEN, type Antworten, type Position, type UmfangTeil, type Zweck } from '../modell'
 import { alsHabe, produktVon, vorhandeneAus } from './feste'
 import { bestes, festpreis, machePlan, preisDer, type Plan } from './suche'
 import { alsSetup } from './setup'
@@ -43,6 +44,19 @@ const STREICHBAR: Partial<Record<UmfangTeil, string>> = {
   maus: 'Maus weglassen',
   headset: 'Headset weglassen',
   betriebssystem: 'Windows nicht neu kaufen, zum Beispiel weil du schon eine Lizenz hast oder Linux nimmst',
+  lautsprecher: 'Lautsprecher weglassen',
+  mikrofon: 'Mikrofon weglassen',
+  webcam: 'Webcam weglassen und das Handy als Kamera nehmen',
+  tisch: 'Tisch weglassen',
+  stuhl: 'Stuhl weglassen',
+  licht: 'Licht weglassen',
+  netzwerk: 'Den Router deines Internetanbieters behalten',
+  tasche: 'Tasche weglassen',
+}
+
+const VERZICHT: Record<Zweck, string> = {
+  gaming: 'Auf Gaming verzichten', office: 'Auf Office verzichten', schule: 'Auf Schule und Uni verzichten', programmieren: 'Aufs Programmieren verzichten',
+  video: 'Auf Video und Foto verzichten', streaming: 'Aufs Streaming verzichten', server: 'Auf den Server verzichten',
 }
 
 function streichungen(a: Antworten, welt: Welt, feste: Position[], preis: number, fehltCent: number): Streichung[] {
@@ -51,12 +65,18 @@ function streichungen(a: Antworten, welt: Welt, feste: Position[], preis: number
     const umfang = a.umfang.filter((u) => u !== teil)
     if (umfang.length > 0 && umfang.length < a.umfang.length) ideen.push({ text, antworten: { ...a, umfang } })
   }
-  if (a.zwecke.length > 1) ideen.push({ text: 'Auf Gaming verzichten und nur für Office planen', antworten: { ...a, zwecke: a.zwecke.filter((z) => z !== 'gaming') } })
+  if (a.zwecke.length > 1) {
+    for (const zweck of a.zwecke) ideen.push({ text: VERZICHT[zweck], antworten: { ...a, zwecke: a.zwecke.filter((z) => z !== zweck) } })
+  }
   if (a.gaming && a.zwecke.includes('gaming') && a.gaming.aufloesung !== 'fhd') {
     ideen.push({ text: 'In Full HD statt in höherer Auflösung spielen', antworten: { ...a, gaming: { ...a.gaming, aufloesung: 'fhd' } } })
   }
-  if (a.office && a.zwecke.includes('office') && a.office.monitore > 1) {
-    ideen.push({ text: 'Mit nur einem Monitor beginnen', antworten: { ...a, office: { ...a.office, monitore: 1 } } })
+  if ((arbeitsplatz(a)?.monitore ?? 1) > 1) {
+    const einer = <T extends object>(angaben: T | null) => angaben && { ...angaben, monitore: 1 }
+    ideen.push({ text: 'Mit nur einem Monitor beginnen', antworten: { ...a, office: einer(a.office), programmieren: einer(a.programmieren) } })
+  }
+  if (a.server?.ausfallsicher && a.zwecke.includes('server')) {
+    ideen.push({ text: 'Mit nur einer Festplatte beginnen. Geht sie kaputt, sind die Dateien darauf weg', antworten: { ...a, server: { ...a.server, ausfallsicher: false } } })
   }
   if (a.vorlieben.wlan) ideen.push({ text: 'Den PC per Netzwerkkabel statt WLAN verbinden', antworten: { ...a, vorlieben: { ...a.vorlieben, wlan: false } } })
 

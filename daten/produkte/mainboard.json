@@ -24,7 +24,8 @@
           "format",
           "m2Plaetze",
           "wlan",
-          "bildAusgaenge"
+          "bildAusgaenge",
+          "sataPlaetze"
         ]
       }
     ],
@@ -51,7 +52,8 @@
           "typ": "vga",
           "anzahl": 1
         }
-      ]
+      ],
+      "sataPlaetze": 4
     }
   },
   {
@@ -79,7 +81,8 @@
           "format",
           "m2Plaetze",
           "wlan",
-          "bildAusgaenge"
+          "bildAusgaenge",
+          "sataPlaetze"
         ]
       }
     ],
@@ -102,7 +105,8 @@
           "typ": "dvi",
           "anzahl": 1
         }
-      ]
+      ],
+      "sataPlaetze": 4
     }
   },
   {
@@ -130,7 +134,8 @@
           "format",
           "m2Plaetze",
           "wlan",
-          "bildAusgaenge"
+          "bildAusgaenge",
+          "sataPlaetze"
         ]
       }
     ],
@@ -151,6 +156,266 @@
         },
         {
           "typ": "displayport",
+          "anzahl": 1
+        }
+      ],
+      "sataPlaetze": 4
+    }
+  },
+  {
+    "id": "msi-b850-gaming-plus-wifi",
+    "kategorie": "mainboard",
+    "hersteller": "MSI",
+    "modell": "B850 GAMING PLUS WIFI",
+    "preis": {
+      "cent": 20290,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/MSI/B850-GAMING-PLUS-WIFI-Mainboard/html/product/100102390",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/MSI/B850-GAMING-PLUS-WIFI-Mainboard/html/product/100102390",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTyp",
+          "ramPlaetze",
+          "ramMaxGb",
+          "format",
+          "m2Plaetze",
+          "sataPlaetze",
+          "wlan"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sockel": "AM5",
+      "ramTyp": "DDR5",
+      "ramPlaetze": 4,
+      "ramMaxGb": 256,
+      "format": "ATX",
+      "m2Plaetze": 3,
+      "sataPlaetze": 4,
+      "wlan": true,
+      "bildAusgaenge": null
+    }
+  },
+  {
+    "id": "gigabyte-b650e-eagle-wifi6e",
+    "kategorie": "mainboard",
+    "hersteller": "GIGABYTE",
+    "modell": "B650E EAGLE WIFI6E",
+    "preis": {
+      "cent": 14890,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/GIGABYTE/B650E-EAGLE-WIFI6E-Mainboard/html/product/100173487",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/GIGABYTE/B650E-EAGLE-WIFI6E-Mainboard/html/product/100173487",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTyp",
+          "ramPlaetze",
+          "ramMaxGb",
+          "format",
+          "m2Plaetze",
+          "sataPlaetze",
+          "wlan",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sockel": "AM5",
+      "ramTyp": "DDR5",
+      "ramPlaetze": 4,
+      "ramMaxGb": 256,
+      "format": "ATX",
+      "m2Plaetze": 3,
+      "sataPlaetze": 4,
+      "wlan": true,
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "asus-b850m-max-gaming-wifi",
+    "kategorie": "mainboard",
+    "hersteller": "ASUS",
+    "modell": "B850M MAX GAMING WIFI",
+    "preis": {
+      "cent": 17400,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/B850M-MAX-GAMING-WIFI-Mainboard/html/product/100142952",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/B850M-MAX-GAMING-WIFI-Mainboard/html/product/100142952",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTyp",
+          "ramPlaetze",
+          "ramMaxGb",
+          "format",
+          "m2Plaetze",
+          "sataPlaetze",
+          "wlan",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sockel": "AM5",
+      "ramTyp": "DDR5",
+      "ramPlaetze": 4,
+      "ramMaxGb": 256,
+      "format": "µATX",
+      "m2Plaetze": 3,
+      "sataPlaetze": 4,
+      "wlan": true,
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "gigabyte-b860m-gaming-wifi6",
+    "kategorie": "mainboard",
+    "hersteller": "GIGABYTE",
+    "modell": "B860M GAMING WIFI6",
+    "preis": {
+      "cent": 13890,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/GIGABYTE/B860M-GAMING-WIFI6-Mainboard/html/product/100175437",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/GIGABYTE/B860M-GAMING-WIFI6-Mainboard/html/product/100175437",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTyp",
+          "ramPlaetze",
+          "ramMaxGb",
+          "format",
+          "m2Plaetze",
+          "sataPlaetze",
+          "wlan",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sockel": "LGA1851",
+      "ramTyp": "DDR5",
+      "ramPlaetze": 2,
+      "ramMaxGb": 128,
+      "format": "µATX",
+      "m2Plaetze": 2,
+      "sataPlaetze": 4,
+      "wlan": true,
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "msi-b860-gaming-plus-wifi",
+    "kategorie": "mainboard",
+    "hersteller": "MSI",
+    "modell": "B860 GAMING PLUS WIFI",
+    "preis": {
+      "cent": 17890,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/MSI/B860-GAMING-PLUS-WIFI-Mainboard/html/product/100102370",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/MSI/B860-GAMING-PLUS-WIFI-Mainboard/html/product/100102370",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTyp",
+          "ramPlaetze",
+          "ramMaxGb",
+          "format",
+          "m2Plaetze",
+          "sataPlaetze",
+          "wlan",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sockel": "LGA1851",
+      "ramTyp": "DDR5",
+      "ramPlaetze": 4,
+      "ramMaxGb": 256,
+      "format": "ATX",
+      "m2Plaetze": 3,
+      "sataPlaetze": 4,
+      "wlan": true,
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        },
+        {
+          "typ": "usb-c",
           "anzahl": 1
         }
       ]

@@ -24,7 +24,8 @@
           "kuehlerMaxMm",
           "netzteilFormat",
           "netzteilMaxMm",
-          "volumenL"
+          "volumenL",
+          "festplattenPlaetze"
         ]
       }
     ],
@@ -36,7 +37,8 @@
       "kuehlerMaxMm": 163,
       "netzteilFormat": "ATX",
       "netzteilMaxMm": 180,
-      "volumenL": 35
+      "volumenL": 35,
+      "festplattenPlaetze": 1
     }
   },
   {
@@ -63,7 +65,8 @@
           "kuehlerMaxMm",
           "netzteilFormat",
           "netzteilMaxMm",
-          "volumenL"
+          "volumenL",
+          "festplattenPlaetze"
         ]
       }
     ],
@@ -75,7 +78,130 @@
       "kuehlerMaxMm": 178,
       "netzteilFormat": "ATX",
       "netzteilMaxMm": 180,
-      "volumenL": 48
+      "volumenL": 48,
+      "festplattenPlaetze": 2
+    }
+  },
+  {
+    "id": "montech-ten-white",
+    "kategorie": "gehaeuse",
+    "hersteller": "Montech",
+    "modell": "TEN White",
+    "preis": {
+      "cent": 4990,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Montech/TEN-White-Tower-Geh%C3%A4use/html/product/100207633",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Montech/TEN-White-Tower-Geh%C3%A4use/html/product/100207633",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "mainboardFormat",
+          "grafikkarteMaxMm",
+          "kuehlerMaxMm",
+          "netzteilFormat",
+          "volumenL",
+          "festplattenPlaetze"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "mainboardFormat": "µATX",
+      "grafikkarteMaxMm": 410,
+      "kuehlerMaxMm": 155,
+      "netzteilFormat": "ATX",
+      "netzteilMaxMm": null,
+      "volumenL": 29,
+      "festplattenPlaetze": 2
+    }
+  },
+  {
+    "id": "fractal-design-node-804",
+    "kategorie": "gehaeuse",
+    "hersteller": "Fractal Design",
+    "modell": "Node 804",
+    "preis": {
+      "cent": 11190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Fractal-Design/Node-804-Cube-Geh%C3%A4use/html/product/1132166",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Fractal-Design/Node-804-Cube-Geh%C3%A4use/html/product/1132166",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "mainboardFormat",
+          "grafikkarteMaxMm",
+          "kuehlerMaxMm",
+          "netzteilFormat",
+          "netzteilMaxMm",
+          "volumenL",
+          "festplattenPlaetze"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "mainboardFormat": "µATX",
+      "grafikkarteMaxMm": 320,
+      "kuehlerMaxMm": 160,
+      "netzteilFormat": "ATX",
+      "netzteilMaxMm": 260,
+      "volumenL": 41,
+      "festplattenPlaetze": 8
+    }
+  },
+  {
+    "id": "nzxt-h3-flow-weiss",
+    "kategorie": "gehaeuse",
+    "hersteller": "NZXT",
+    "modell": "H3 Flow",
+    "preis": {
+      "cent": 4990,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/NZXT/H3-Flow-Tower-Geh%C3%A4use/html/product/100119571",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/NZXT/H3-Flow-Tower-Geh%C3%A4use/html/product/100119571",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "mainboardFormat",
+          "grafikkarteMaxMm",
+          "kuehlerMaxMm",
+          "netzteilFormat",
+          "netzteilMaxMm",
+          "volumenL",
+          "festplattenPlaetze"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "mainboardFormat": "µATX",
+      "grafikkarteMaxMm": 377,
+      "kuehlerMaxMm": 170,
+      "netzteilFormat": "ATX",
+      "netzteilMaxMm": 185,
+      "volumenL": 35,
+      "festplattenPlaetze": 1
     }
   }
 ]

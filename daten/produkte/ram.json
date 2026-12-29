@@ -146,5 +146,42 @@
       "gbGesamt": 32,
       "mts": 6000
     }
+  },
+  {
+    "id": "patriot-viper-venom-64gb-ddr5-6000",
+    "kategorie": "ram",
+    "hersteller": "Patriot",
+    "modell": "Viper Venom 64 GB DDR5-6000 (2 × 32 GB)",
+    "preis": {
+      "cent": 117800,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Patriot/DIMM-64-GB-DDR5-6000-2x-32-GB-Dual-Kit-Arbeitsspeicher/html/product/100006896",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Patriot/DIMM-64-GB-DDR5-6000-2x-32-GB-Dual-Kit-Arbeitsspeicher/html/product/100006896",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "typ",
+          "module",
+          "gbProModul",
+          "gbGesamt",
+          "mts"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "typ": "DDR5",
+      "module": 2,
+      "gbProModul": 32,
+      "gbGesamt": 64,
+      "mts": 6000
+    }
   }
 ]

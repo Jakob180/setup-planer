@@ -1,0 +1,130 @@
+[
+  {
+    "id": "wd-red-plus-2tb",
+    "kategorie": "festplatte",
+    "hersteller": "Western Digital",
+    "modell": "WD Red Plus 2 TB",
+    "preis": {
+      "cent": 16490,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/WD/Red-Plus-NAS-Festplatte-2-TB/html/product/1891746",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/WD/Red-Plus-NAS-Festplatte-2-TB/html/product/1891746",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "gb",
+          "upm",
+          "dauerbetrieb"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "gb": 2000,
+      "upm": 5400,
+      "dauerbetrieb": true
+    }
+  },
+  {
+    "id": "wd-red-plus-4tb",
+    "kategorie": "festplatte",
+    "hersteller": "Western Digital",
+    "modell": "WD Red Plus 4 TB",
+    "preis": {
+      "cent": 20890,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/WD/Red-Plus-NAS-Festplatte-4-TB/html/product/100176742",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/WD/Red-Plus-NAS-Festplatte-4-TB/html/product/100176742",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "gb",
+          "upm",
+          "dauerbetrieb"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "gb": 4000,
+      "upm": 5400,
+      "dauerbetrieb": true
+    }
+  },
+  {
+    "id": "wd-red-plus-8tb",
+    "kategorie": "festplatte",
+    "hersteller": "Western Digital",
+    "modell": "WD Red Plus 8 TB",
+    "preis": {
+      "cent": 38600,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/WD/Red-Plus-NAS-Festplatte-8-TB/html/product/100052402",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/WD/Red-Plus-NAS-Festplatte-8-TB/html/product/100052402",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "gb",
+          "upm",
+          "dauerbetrieb"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "gb": 8000,
+      "upm": 5640,
+      "dauerbetrieb": true
+    }
+  },
+  {
+    "id": "wd-red-plus-12tb",
+    "kategorie": "festplatte",
+    "hersteller": "Western Digital",
+    "modell": "WD Red Plus 12 TB",
+    "preis": {
+      "cent": 55700,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/WD/Red-Plus-NAS-Festplatte-12-TB/html/product/100158642",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/WD/Red-Plus-NAS-Festplatte-12-TB/html/product/100158642",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "gb",
+          "upm",
+          "dauerbetrieb"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "gb": 12000,
+      "upm": 7200,
+      "dauerbetrieb": true
+    }
+  }
+]

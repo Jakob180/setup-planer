@@ -7,8 +7,10 @@ import { Quellen } from './Quellen'
 import { useRoute, zerlege } from './route'
 import { Geteilt } from './setups/Geteilt'
 import { Setups } from './setups/Setups'
+import { Vergleich } from './setups/Vergleich'
 import { Bestand } from './uebersicht/Bestand'
 import { Plan } from './uebersicht/Plan'
+import { Upgrade } from './uebersicht/Upgrade'
 import { THEMEN, useZustand, type Zustand } from './zustand'
 
 const REPO = 'https://github.com/Jakob180/setup-planer'
@@ -45,7 +47,9 @@ export function App() {
     // So hieß die Seite früher, gespeicherte Links sollen weiter gehen.
     ergebnis: plan,
     jetzt: () => <Bestand zustand={zustand} />,
+    upgrade: () => <Upgrade zustand={zustand} />,
     setups: () => <Setups zustand={zustand} />,
+    vergleich: () => <Vergleich zustand={zustand} />,
     geteilt: () => <Geteilt key={rest[0]} zustand={zustand} code={rest[0] ?? ''} />,
     assistent: () => <Assistent zustand={zustand} schritt={rest[0]} />,
     quellen: () => <Quellen />,
@@ -66,12 +70,16 @@ export function App() {
           <a href={REPO}>Quellcode</a>
         </nav>
       </footer>
-      {seite !== 'assistent' && <Melder zustand={zustand} />}
+      {!OHNE_MELDUNG.includes(seite) && <Melder zustand={zustand} />}
       {auswahl && <Auswahl key={`${adresse} ${auswahl.kategorie} ${auswahl.platz}`} zustand={zustand} basis={basis} {...auswahl} />}
     </>
   )
 }
 
+/** Hier läge die letzte Meldung nur im Weg. Zurück im Plan steht sie wieder da. */
+const OHNE_MELDUNG = ['assistent', 'vergleich']
+/** Seiten ohne eigenen Menüpunkt und der, zu dem sie gehören */
+const GEHOERT_ZU: Record<string, string> = { ergebnis: '', vergleich: 'setups', upgrade: 'jetzt' }
 const MENUE = [['', 'Plan'], ['jetzt', 'Jetziges Setup'], ['setups', 'Setups'], ['assistent', 'Assistent']] as const
 
 function Kopf({ zustand, seite }: { zustand: Zustand; seite: string }) {
@@ -80,7 +88,7 @@ function Kopf({ zustand, seite }: { zustand: Zustand; seite: string }) {
     <header>
       <a className="marke" href="#/">Setup-Planer</a>
       <nav aria-label="Hauptmenü">
-        {MENUE.map(([pfad, name]) => <a key={pfad} href={`#/${pfad}`} aria-current={pfad === seite ? 'page' : undefined}>{name}</a>)}
+        {MENUE.map(([pfad, name]) => <a key={pfad} href={`#/${pfad}`} aria-current={pfad === seite ? 'page' : pfad === GEHOERT_ZU[seite] ? 'true' : undefined}>{name}</a>)}
       </nav>
       <label className="thema">
         <span className="nur-vorlesen">Farbschema</span>

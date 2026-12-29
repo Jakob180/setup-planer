@@ -1,33 +1,36 @@
 import type { Setup } from '../modell'
-import { HUELLE, KERN, kombinationen, leistung, passt, preisDer, wunschPunkte, type Plan } from './suche'
+import { HUELLE, HUELLE_REGELN, KERN, KERN_REGELN, auffaellig, kernPasst, kombinationen, leistung, passendeHuellen, passt, preisDer, wunschPunkte, type Plan } from './suche'
 import { alsSetup, planVon } from './setup'
 import type { Belegung, Schritt, Welt } from './typen'
 
-/** Neben jedem einzelnen Teil darf auch die ganze Plattform auf einmal wechseln, weil Sockel und RAM-Typ zusammenhängen. */
-const PLATTFORM = KERN.filter((id) => id !== 'grafikkarte')
+/** Neben jedem einzelnen Teil darf auch wechseln, was zusammengehört: Sockel und RAM-Typ oder Laptop und Tasche. */
+const PAKETE = [KERN.filter((id) => id !== 'grafikkarte' && id !== 'laptop'), ['laptop', 'tasche']]
 /** Kleinere Unterschiede merkt niemand, dafür lohnt kein Tausch. */
 const MINDESTGEWINN = 0.5
 const SPIELRAUM = { spielraum: true }
 
 type Variante = { belegung: Belegung; preis: number; leistung: number; wunsch: number }
 
+/** Alle möglichen Tausche. Keiner davon bringt eine Warnung, die vorher nicht da war, auch nicht bei festgelegten Teilen. */
 function* varianten(plan: Plan, jetzt: Belegung): Generator<Belegung> {
+  const bekannt = new Set(auffaellig(plan, jetzt))
+  const nichtsNeues = (b: Belegung, regeln: typeof KERN_REGELN) => auffaellig(plan, b, regeln).every((r) => bekannt.has(r))
   const optionen = (id: string) => plan.erlaubt[id] ?? []
   const freieHuelle = HUELLE.filter((id) => id in jetzt)
-  const plattform = PLATTFORM.filter((id) => id in jetzt)
-  for (const gruppe of [...Object.keys(jetzt).map((id) => [id]), ...(plattform.length > 1 ? [plattform] : [])]) {
+  const pakete = PAKETE.map((ids) => ids.filter((id) => id in jetzt)).filter((ids) => ids.length > 1)
+  for (const gruppe of [...Object.keys(jetzt).map((id) => [id]), ...pakete]) {
     for (const tausch of kombinationen(gruppe, optionen)) {
       if (gruppe.every((id) => tausch[id]?.id === jetzt[id]?.id)) continue
       const neu = { ...jetzt, ...tausch }
-      if (passt(plan, neu)) {
+      if (!kernPasst(plan, neu) || !nichtsNeues(neu, KERN_REGELN)) continue
+      if (passt(plan, neu) && nichtsNeues(neu, HUELLE_REGELN)) {
         yield neu
         continue
       }
       // Kühler, Gehäuse oder Netzteil passen nicht mehr: die billigste passende Hülle dazu nehmen.
-      const nachziehen = freieHuelle.filter((id) => !gruppe.includes(id))
-      const passende = [...kombinationen(nachziehen, optionen, neu)].filter((b) => passt(plan, b))
-      const billigste = passende.toSorted((x, y) => preisDer(plan, x) - preisDer(plan, y))[0]
-      if (billigste) yield billigste
+      const bleibt = freieHuelle.filter((id) => gruppe.includes(id))
+      const billigste = passendeHuellen(plan, neu).find((h) => bleibt.every((id) => h[id]?.id === neu[id]?.id) && nichtsNeues({ ...neu, ...h }, HUELLE_REGELN))
+      if (billigste) yield { ...neu, ...billigste }
     }
   }
 }

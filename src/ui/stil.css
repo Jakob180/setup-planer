@@ -175,6 +175,8 @@ progress::-webkit-progress-value { background: var(--gold); }
 progress::-moz-progress-bar { background: var(--gold); }
 .assistent fieldset { display: grid; gap: 0.75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font: 600 1.25rem/1.25 var(--titel); }
+.eintragen { display: grid; gap: 0.5rem; }
+.eintragen h2 { font-size: 1.0625rem; }
 .assistent fieldset > legend + * { margin-top: 0.5rem; }
 .wahl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.625rem; }
 .wahl label {
@@ -229,6 +231,9 @@ legend { padding: 0; font: 600 1.25rem/1.25 var(--titel); }
 .teile li:focus { background: var(--zart); box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem); }
 .teile .neu .nr { outline: 2px solid var(--gold); outline-offset: 3px; }
 .teile li > div { display: grid; gap: 0.25rem; justify-items: start; min-width: 0; }
+.weitere { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.weitere .knopf { gap: 0.375rem; border-color: var(--rand); }
+.weitere [data-platz]:focus-visible { outline: 3px solid var(--gold); }
 .teile .frei { align-items: center; padding-block: 0.5rem; }
 .frei .nr { border: 1.5px solid var(--rand); background: transparent; color: var(--gruen); text-decoration: none; }
 .handgriffe { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
@@ -328,6 +333,43 @@ html:has(dialog[open]) { overflow: hidden; }
 .melder button { color: inherit; }
 .melder .knoepfe { gap: 0 1.5rem; }
 
+/* ---------- Upgrade ---------- */
+
+.upgrade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 60rem; }
+.upgrade section { display: grid; gap: 0.75rem; }
+.fragen { display: grid; gap: 1.25rem; }
+.fragen legend { float: left; width: 100%; }
+.fragen details + details { margin-top: 0; }
+.genauer { display: grid; gap: 1.5rem; padding-block: 0.5rem; }
+.genauer fieldset { display: grid; gap: 0.75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.genauer legend { float: none; font-size: 1.125rem; }
+.genauer fieldset > legend + * { margin-top: 0.5rem; }
+.upgrade section > ol { padding: 0; list-style: none; border-bottom: 1px solid var(--linie); }
+.upgrade ol > li { display: grid; gap: 0.875rem 2.5rem; padding-block: 1.5rem; border-top: 1px solid var(--linie); }
+.upgrade ol h3 { font-size: 1.375rem; }
+.was { display: grid; gap: 0.875rem; justify-items: start; min-width: 0; }
+.kaufen { display: grid; gap: 0.625rem; padding: 0; list-style: none; }
+.zahlen { display: grid; gap: 0.25rem; align-content: start; }
+.zahlen .betrag { font-size: 1.75rem; line-height: 1.15; text-align: left; }
+.zahlen .balken { height: 0.5rem; }
+.zahlen .balken span { left: 0; border-radius: 0 4px 4px 0; }
+.luecken { display: grid; gap: 0.5rem; padding-left: 1.25rem; }
+
+/* ---------- Vergleich ---------- */
+
+.vergleich { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.vergleich table { width: 100%; min-width: calc(var(--spalten) * 9.5rem); table-layout: fixed; }
+.vergleich :is(th, td) { overflow-wrap: anywhere; }
+.vergleich thead th { padding-bottom: 0.75rem; border-bottom: 2px solid var(--gold); font: 600 1.25rem/1.2 var(--titel); vertical-align: bottom; }
+.vergleich tbody th { padding-top: 1rem; border: 0; font-weight: 400; color: var(--leise); }
+.vergleich tbody td { padding-bottom: 1rem; }
+.vergleich td p + p { margin-top: 0.5rem; }
+.vergleich td p { font-weight: 600; }
+.vergleich td small { display: block; font-weight: 400; color: var(--leise); }
+.vergleich .zahl p:first-child { font: 600 1.375rem/1.2 var(--titel); }
+.vergleich .bester::before { content: '✓ ' / ''; }
+.vergleich td .bester { margin-top: 0.125rem; color: var(--gruen); }
+
 /* ---------- Quellen ---------- */
 
 .quellen ol, .quellen ul { display: grid; gap: 0.5rem; padding-left: 1.5rem; }
@@ -336,7 +378,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .tabelle { max-width: 100%; overflow-x: auto; }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 0.375rem 1rem 0.375rem 0; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: top; }
-td:nth-child(2), td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
+.quellen :is(td:nth-child(2), td:nth-child(4), td:nth-child(5)) { white-space: nowrap; }
 
 /* ---------- Breite Bildschirme ---------- */
 
@@ -345,6 +387,8 @@ td:nth-child(2), td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
   .oben { grid-template-columns: 23rem minmax(0, 1fr); }
   .oben > section { grid-area: 2 / 1 / auto / -1; }
   .spalten { grid-template-columns: minmax(0, 1fr) 22rem; }
+  .upgrade ol > li { grid-template: auto 1fr / minmax(0, 1fr) 13rem; }
+  .upgrade .zahlen { grid-area: 1 / 2 / span 2; }
   .spalten:has(aside:empty) { grid-template-columns: minmax(0, 1fr); }
   .spalten:has(aside:empty) .teile { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
   .spalten:has(aside:empty) .teile > :first-child { grid-row: span 2; }

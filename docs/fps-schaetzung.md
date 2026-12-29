@@ -8,7 +8,7 @@ Die langsamste Stelle bestimmt die FPS: **das Kleinste aus Grafikkarte, Prozesso
 1. **Grafikkarte**
    - Messung mit genau dieser Karte, Auflösung und Grafikstufe: ±10 Prozent
    - Messung mit einer anderen Karte: umgerechnet über den Leistungsindex, ±20 Prozent. Ist die Karte mehr als
-     doppelt oder weniger als halb so schnell, ±30 Prozent
+     doppelt oder weniger als halb so schnell, ±30 Prozent. Nie über den Messwert einer stärkeren Karte hinaus
    - nur Messungen mit anderen Einstellungen: ein grober Rahmen aus einer schwereren und einer leichteren
      Einstellung, auf der Seite gestreift gezeichnet
 2. **Prozessor:** gemessener Höchstwert mit sehr schneller Karte, ±10 Prozent. Fehlt er, wird vom Ryzen 7 9800X3D
@@ -24,6 +24,14 @@ Gerundet wird auf 5er-Schritte nach außen. Ohne passende Messung gibt es keine 
 - Leistungsindex Karten: Tom's Hardware, GPU Hierarchy
 - Leistungsindex Prozessoren: TechSpot, Test des Ryzen 7 9800X3D
 - Selbst abgeleitet und so gekennzeichnet: RTX 3050 6 GB und Ryzen 5 5600
+
+Die Indexwerte übernehmen wir unverändert, für 48 Grafikkarten und 14 Prozessoren. Die RX 7600 XT fehlt, weil ihr Wert für
+Full HD in der Quelle nicht zu ihren übrigen passt. Karten mit dem Zusatz LHR zählen wie die ohne, er bremst nur das
+Schürfen von Kryptowährung. Intel-Prozessoren mit KF zählen wie die mit K, ihnen fehlt nur die Grafikeinheit.
+
+## Warum es für Laptops keine Schätzung gibt
+Dieselbe Grafikkarte ist im Laptop je nach Kühlung und erlaubtem Strom sehr unterschiedlich schnell, und die Messwerte oben
+stammen alle aus PCs. Eine Zahl wäre geraten, deshalb steht dort nur, warum sie fehlt.
 
 ## Was unsicher bleibt
 - **Minecraft:** keine Schätzung, uns fehlt eine belastbare Messung

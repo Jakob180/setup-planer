@@ -2,6 +2,7 @@ import type { Bedarf, Platz } from '../bedarf'
 import { schaetzeFps, type FpsTabellen, type Schaetzung } from '../fps'
 import { schaetzeLast, type Teil } from '../kompatibilitaet'
 import { AUFLOESUNG_NAMEN, speicherGroesse, zahl, type DatenVon, type Kategorie, type Produkt } from '../modell'
+import * as platz from './arbeitsplatz'
 
 export type Zusammenhang = { platz: Platz; bedarf: Bedarf; teile: Teil[]; fps: FpsTabellen }
 
@@ -18,9 +19,22 @@ export function begruende(p: Produkt, z: Zusammenhang): string {
     case 'gehaeuse': return gehaeuse(p.daten, z)
     case 'monitor': return monitor(p.daten, z)
     case 'tastatur': return `Layout ${p.daten.layout ?? 'nicht angegeben'}, ${p.daten.verbindung === 'kabel' ? 'per Kabel angeschlossen und damit ohne Akku' : 'kabellos'}.`
-    case 'maus': return `${p.daten.verbindung === 'kabel' ? 'Per Kabel angeschlossen und damit ohne Akku' : 'Kabellos'}${p.daten.dpi ? `, Abtastung bis ${zahl(p.daten.dpi)} dpi` : ''}.`
+    case 'maus': return `${p.daten.verbindung === 'kabel' ? 'Per Kabel angeschlossen und damit ohne Akku' : 'Kabellos, es liegt also nichts im Weg'}${p.daten.dpi ? `, Abtastung bis ${zahl(p.daten.dpi)} dpi` : ''}.`
     case 'headset': return `Kopfhörer${p.daten.mikrofon ? ' und Mikrofon' : ''} in einem${p.daten.anschluss === 'usb' ? ', Anschluss per USB' : ''}.`
     case 'betriebssystem': return `Ein selbst gebauter PC kommt ohne Betriebssystem.${p.daten.sprache ? ` Sprache: ${p.daten.sprache}.` : ''}`
+    case 'laptop': return platz.laptop(p.daten, z.bedarf)
+    case 'nas': return platz.nas(p.daten, z.bedarf)
+    case 'festplatte': return platz.festplatte(p.daten, z.bedarf)
+    case 'lautsprecher': return platz.lautsprecher(p.daten)
+    case 'mikrofon': return platz.mikrofon(p.daten)
+    case 'webcam': return platz.webcam(p.daten)
+    case 'tisch': return platz.tisch(p.daten, z.bedarf)
+    case 'stuhl': return platz.stuhl(p.daten, z.bedarf)
+    case 'licht': return platz.licht(p.daten)
+    case 'netzwerk': return platz.netzwerk(p.daten)
+    case 'tasche': return platz.tasche(p.daten, datenVon(z.teile, 'laptop'))
+    case 'kabel': return platz.kabel(p.daten)
+    case 'zubehoer': return platz.zubehoer(p.daten)
   }
 }
 
@@ -36,8 +50,9 @@ function prozessor(d: DatenVon<'cpu'>, { bedarf, fps, teile }: Zusammenhang): st
       : `${kerne}, aber für Spiele liegen uns zu diesem Prozessor keine Messwerte vor.`
   }
   if ((d.kerne ?? 0) < bedarf.cpu.zielKerne) {
-    return `${kerne} genügen für den Anfang, für so viel gleichzeitig wären ${bedarf.cpu.zielKerne} besser.`
+    return `${kerne} genügen für den Anfang, für dein Vorhaben wären ${bedarf.cpu.zielKerne} besser.`
   }
+  if (bedarf.cpu.rechenlast) return `${kerne}, damit du beim Rechnen von Videos und Übersetzen von Programmen weniger wartest.`
   const ohneKarte = d.grafik && !datenVon(teile, 'grafikkarte')
   return `${kerne} reichen für deine Programme${ohneKarte ? ', und die eingebaute Grafikeinheit erspart dir eine Grafikkarte' : ''}.`
 }
@@ -59,12 +74,15 @@ function arbeitsspeicher(d: DatenVon<'ram'>, { bedarf, teile }: Zusammenhang): s
   const nachruesten = frei > 0 ? `, und ${frei} Plätze am Mainboard bleiben zum Nachrüsten frei` : ''
   return (d.gbGesamt ?? 0) >= bedarf.ramGb.ziel
     ? `${d.gbGesamt} GB sind für dein Vorhaben genug${nachruesten}.`
-    : `${d.gbGesamt ?? '?'} GB sind ein solider Einstieg${nachruesten || ', empfohlen wären für dich später 32 GB'}.`
+    : `${d.gbGesamt ?? '?'} GB sind ein solider Einstieg${nachruesten || `, empfohlen wären für dich später ${bedarf.ramGb.ziel} GB`}.`
 }
 
-function grafikkarte(d: DatenVon<'grafikkarte'>, { bedarf: { gaming }, fps, teile }: Zusammenhang): string {
+function grafikkarte(d: DatenVon<'grafikkarte'>, { bedarf: { gaming, minVramGb, zielVramGb }, fps, teile }: Zusammenhang): string {
   const speicher = `${d.vramGb ?? '?'} GB Grafikspeicher`
-  if (!gaming) return `Gibt das Bild aus und hat ${speicher}.`
+  if (!gaming) {
+    if (minVramGb === 0) return `Gibt das Bild aus und hat ${speicher}.`
+    return (d.vramGb ?? 0) >= zielVramGb ? `Hat ${speicher}, für deine Programme ist das genug.` : `Hat ${speicher}, damit läuft alles, für große Projekte wären ${zielVramGb} GB bequemer.`
+  }
   const prozessor = datenVon(teile, 'cpu')?.chip ?? null
   const [knappstes] = gaming.spiele
     .map((spiel) => ({ spiel, s: schaetzeFps({ spiel, aufloesung: gaming.aufloesung, grafik: gaming.grafik, karte: d.chip, prozessor }, fps) }))
@@ -78,7 +96,10 @@ function grafikkarte(d: DatenVon<'grafikkarte'>, { bedarf: { gaming }, fps, teil
 
 function ssd(d: DatenVon<'ssd'>, { bedarf }: Zusammenhang): string {
   const groesse = d.gb ? speicherGroesse(d.gb) : 'Größe unbekannt'
-  if (!bedarf.gaming) return `${groesse}, genug für Windows, Programme und Dokumente.`
+  if (!bedarf.gaming) {
+    if (bedarf.ssdGb.ziel <= 500) return `${groesse}, genug für Windows, Programme und Dokumente.`
+    return (d.gb ?? 0) >= bedarf.ssdGb.ziel ? `${groesse}, damit auch große Projekte Platz haben.` : `${groesse}, genug für den Anfang, erweitern geht später.`
+  }
   return (d.gb ?? 0) >= bedarf.ssdGb.ziel
     ? `${groesse}, damit mehrere große Spiele gleichzeitig Platz haben.`
     : `${groesse}, genug für Windows und ein paar Spiele, erweitern geht später.`
@@ -96,6 +117,7 @@ function gehaeuse(d: DatenVon<'gehaeuse'>, { bedarf }: Zusammenhang): string {
     d.mainboardFormat && `Mainboards bis ${d.mainboardFormat}`,
     d.grafikkarteMaxMm && `Grafikkarten bis ${d.grafikkarteMaxMm} mm`,
     d.kuehlerMaxMm && `Kühler bis ${d.kuehlerMaxMm} mm Höhe`,
+    bedarf.server && !bedarf.server.aufNas && d.festplattenPlaetze && `${d.festplattenPlaetze} Festplatten`,
   ].filter(Boolean).join(', ')
   return `Hat Platz für ${platz}${bedarf.wuensche.klein && d.volumenL ? `, bei ${d.volumenL} Litern Volumen` : ''}.`
 }

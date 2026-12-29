@@ -10,7 +10,7 @@ export const OPENDB = {
   lizenz: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de',
   version: '3c6953f529d0b9e36514b2b38618415819670283',
   abgerufen: '2026-12-29',
-  rundTeile: 39_000,
+  rundTeile: 42_000,
 }
 
 /** Jede Zeile: Kennung, Hersteller, Modell, Farbe, RGB, dann die Werte zu `felder`. Fehlt am Ende etwas, ist es unbekannt. */
@@ -39,6 +39,7 @@ export function ohneKatalog(teile: Produkt[], katalog: Produkt[]): Produkt[] {
 
 /** Beschreibungen, die in den Namen der Datenbank stecken, aber in keinem Shop */
 const BEIWERK: RegExp[] = [
+  /\s—\s.*$/, /\s(internal|hdd|3\.5"|\d+\s?rpm)(?=\s|$)/gi,
   /\s(with|w\/|tempered glass|mesh side|acrylic)\b.*$/i, /\s\d+(\.\d+)?"\s.*(monitor|p\b).*$/i, /\s(ssd|m\.2(-\d+)?|2\.5"|pcie|nvme|sata)\b.*$/i,
   /\s(rgb\s)?(wired|wireless|optical|bluetooth)\b.*(keyboard|mouse|mice).*$/i, /\s(am\d\+?|fm\d\+?|lga\s?\d+(-\d)?)(?=\s).*$/i,
   /\s\(\d+\s?x\s?\d+\s?gb\)/gi, /\s\d+(\.\d+)?\s?(mm|cfm)\b/gi, /\sgddr\d\w?\b/gi, /\s(fully|semi|non)[\s-]modular\b/gi, /\s80\+(\s(bronze|silver|gold|platinum|titanium))?(\scertified)?/gi,

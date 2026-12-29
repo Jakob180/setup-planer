@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
 import { bewerte, empfehle, festeAus, guenstiger, staerker, type Empfehlung, type Welt } from '../src/logik/empfehlung'
-import { AUFLOESUNGEN, SPIELE, leeresProdukt, type Antworten, type Kategorie, type Position, type Produkt, type Setup } from '../src/logik/modell'
+import { AUFLOESUNGEN, SPIELE, leeresProdukt, type Antworten, type DatenVon, type Kategorie, type Position, type Produkt, type Setup } from '../src/logik/modell'
 import { gamingAntworten, officeAntworten } from './hilfen'
 
 const welt: Welt = { katalog, fps: fpsTabellen }
@@ -37,7 +37,7 @@ const raster: [string, Antworten][] = [
       umfang: ['pc', 'monitor', 'tastatur', 'maus', 'headset', 'betriebssystem'],
       gaming: { spiele: [...SPIELE], aufloesung: 'wqhd', zielFps: 100, grafik: 'mittel' },
       office: { programme: ['office', 'viele-gleichzeitig'], monitore: 2, stundenProTag: 8 },
-      vorlieben: { leise: true, klein: true, rgb: 'nein', farbe: 'schwarz', wlan: true },
+      vorlieben: { leise: true, klein: true, rgb: 'nein', farbe: 'schwarz', wlan: true, geraet: 'pc' },
     },
   ]),
 ]
@@ -82,6 +82,11 @@ describe('Empfehlung', () => {
     const karte = (aufloesung: 'fhd' | 'uhd') =>
       daten(ok({ ...gamingAntworten, budgetCent: euro(3500), gaming: { spiele: ['cyberpunk'], aufloesung, zielFps: 60, grafik: 'hoch' } }).setup, 'grafikkarte')!.vramGb as number
     expect(karte('uhd')).toBeGreaterThan(karte('fhd'))
+  })
+
+  test('wer 144 FPS will, bekommt einen Monitor, der sie auch zeigt, selbst wenn er daran arbeitet', () => {
+    const a: Antworten = { ...gamingAntworten, budgetCent: euro(2500), zwecke: ['gaming', 'office'], office: { programme: ['office'], monitore: 1, stundenProTag: 4 } }
+    expect(daten(ok(a).setup, 'monitor')!.hz).toBeGreaterThanOrEqual(144)
   })
 
   test('WLAN gewünscht: Das Mainboard hat es', () => {
@@ -312,6 +317,29 @@ describe('günstiger und stärker', () => {
       expect(setup.positionen.find((p) => p.id === 'grafikkarte')).toEqual(fest.positionen.find((p) => p.id === 'grafikkarte'))
     }
   })
+
+  const warnungen = (s: Setup) => bewerte(s, welt).pruefungen.filter((p) => p.ergebnis !== 'ok').map((p) => p.regel)
+
+  test.each(['grafikkarte', 'cpu', 'mainboard', 'gehaeuse', 'netzteil'])('%s festgelegt: kein Tausch bringt eine Warnung, die vorher nicht da war', (id) => {
+    const fest = { ...start, positionen: start.positionen.map((p) => (p.id === id ? { ...p, fixiert: true } : p)) }
+    expect(warnungen(fest)).toEqual([])
+    for (const richtung of [guenstiger, staerker]) {
+      let schritte = 0
+      for (let s = richtung(fest, welt); s; s = richtung(s.setup, welt)) {
+        expect(warnungen(s.setup), s.aenderungen.map((a) => `${a.platz}: ${a.zu?.id}`).join()).toEqual([])
+        schritte++
+      }
+      expect(schritte).toBeGreaterThan(0)
+    }
+  })
+
+  test('gab es die Warnung schon, darf weiter getauscht werden', () => {
+    const netzteil: Produkt = { ...leeresProdukt('netzteil', 'Altes Netzteil') }
+    const mitAltem: Setup = { ...start, positionen: start.positionen.map((p) => (p.id === 'netzteil' ? { ...p, status: 'habe' as const, teil: { art: 'eigen' as const, produkt: netzteil } } : p)) }
+    expect(warnungen(mitAltem)).toContain('netzteil')
+    expect(guenstiger(mitAltem, welt)).not.toBeNull()
+    expect(staerker(mitAltem, welt)).not.toBeNull()
+  })
 })
 
 describe('ehrliche Rückmeldung', () => {
@@ -327,22 +355,37 @@ describe('ehrliche Rückmeldung', () => {
     expect(ziel(g(['cyberpunk'], 240))).toMatchObject({ ziel: 'verfehlt' })
   })
 
-  const wunsch = (vorlieben: Partial<Antworten['vorlieben']>, wort: string) =>
-    bewerte(ok({ ...gamingAntworten, budgetCent: euro(2000), vorlieben: { ...gamingAntworten.vorlieben, ...vorlieben } }).setup, welt).wuensche.find((w) => w.text.includes(wort))
+  /** Katalog, in dem das kleinste Gehäuse (Montech TEN) diese Angaben hat */
+  const mitTen = (masse: Partial<DatenVon<'gehaeuse'>>, rgb: boolean | null = null): Welt => ({
+    ...welt,
+    katalog: katalog.map((p) => (p.id === 'montech-ten-white' && p.kategorie === 'gehaeuse'
+      ? { ...p, rgb, daten: { ...p.daten, kuehlerMaxMm: 170, netzteilMaxMm: 180, ...masse } }
+      : p)),
+  })
+  const wunsch = (vorlieben: Partial<Antworten['vorlieben']>, w: Welt) =>
+    bewerte(ok({ ...gamingAntworten, budgetCent: euro(2000), vorlieben: { ...gamingAntworten.vorlieben, ...vorlieben } }, w).setup, w).wuensche.find((x) => x.text.includes('Liter'))
 
   test('klein: Das kleinste Gehäuse erfüllt den Wunsch', () => {
-    expect(wunsch({ klein: true }, 'Liter')).toMatchObject({ erfuellt: true })
+    expect(wunsch({ klein: true }, mitTen({}))).toMatchObject({ erfuellt: true })
   })
 
   test('klein ohne RGB: nennt das kleinere Gehäuse und warum es nicht gewählt wurde', () => {
-    const w = wunsch({ klein: true, rgb: 'nein' }, 'Liter')
+    const w = wunsch({ klein: true, rgb: 'nein' }, mitTen({}, true))
     expect(w?.erfuellt).toBe(false)
-    expect(w?.text).toContain('Elite 350')
+    expect(w?.text).toContain('TEN')
     expect(w?.text).toContain('RGB')
+  })
+
+  test('klein mit fehlender Angabe: behauptet nicht, dass etwas nicht passt', () => {
+    const w = wunsch({ klein: true }, mitTen({ netzteilMaxMm: null }))
+    expect(w?.erfuellt).toBe(false)
+    expect(w?.text).toContain('lässt sich nicht prüfen')
+    expect(w?.text).not.toContain('passen die Teile nicht hinein')
   })
 
   test('klein mit langer Karte: sagt, dass die Teile nicht ins kleinere passen', () => {
     const a = { ...gamingAntworten, budgetCent: euro(4000), gaming: { spiele: ['cyberpunk' as const], aufloesung: 'uhd' as const, zielFps: 60, grafik: 'hoch' as const }, vorlieben: { ...gamingAntworten.vorlieben, klein: true } }
-    expect(bewerte(ok(a).setup, welt).wuensche[0]?.text).toContain('passen die Teile nicht hinein')
+    const w = mitTen({ grafikkarteMaxMm: 300 })
+    expect(bewerte(ok(a, w).setup, w).wuensche[0]?.text).toContain('passen die Teile nicht hinein')
   })
 })

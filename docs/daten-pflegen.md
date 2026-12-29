@@ -16,9 +16,10 @@ Nach 30 Tagen zeigt die Seite beim Produkt einen Hinweis.
 3. In `quellen` steht zu jeder Seite, welche `felder` von dort stammen. Fehlt eine Quelle, schlägt der Test fehl
 4. Neue Grafikkarte oder neuer Prozessor: Der `chip` muss auch in `daten/fps/grafikkarten.json` oder
    `prozessoren.json` stehen, sonst gibt es keine FPS. Prozessoren ohne Eintrag werden fürs Gaming nicht empfohlen.
-   Alles mit Messdaten gehört auch in die Auswahlliste für eigene Teile, `src/logik/eigen/eckdaten.ts`. Ein Test
-   vergleicht beide
-5. Der Test „genau 30 Produkte“ in `tests/daten.test.ts` muss mitwachsen
+   Alles mit Messdaten gehört auch in die Auswahlliste für eigene Teile, `src/logik/eigen/eckdaten.ts`, und in
+   `werkzeuge/opendb/uebersetze.ts`, damit die Teilesuche den Chip am Namen erkennt. Danach `npm run teile`
+5. Jede Kategorie soll mehrere Preisklassen abdecken, und zu jeder Speichergröße im Assistenten braucht es eine
+   Festplatte. Beides prüft `tests/daten.test.ts`
 
 Keine Preise von Preisvergleichsseiten. Der Test lehnt bekannte Adressen ab.
 
@@ -42,12 +43,17 @@ falsche Angabe ist schlimmer als keine. Deshalb bleibt leer:
 | Mainboard | M.2-Plätze, Bildausgänge. WLAN steht nur da, wenn es im Namen vorkommt |
 | Grafikkarte | Netzteil-Empfehlung. Anschlüsse nur ab drei Stück, Verbrauch nicht bei mehr als 35 % Abstand zum mittleren Wert desselben Chips |
 | SSD | Lesetempo |
-| Gehäuse | Volumen, Platz für das Netzteil |
+| Gehäuse | Volumen, Platz für das Netzteil, Einbauplätze für Festplatten |
 | Monitor | Höhenverstellung |
 | Tastatur | Layout |
+| Laptop | alles außer Bildschirmgröße und macOS, beides aus dem Namen. Chromebooks fehlen ganz |
+| Lautsprecher | Anschlüsse und Watt. Mal ist die Dauer-, mal die Spitzenleistung gemeint |
+| Stuhl | Traglast. Dort steht oft für alle Größen derselbe Wert |
+| Festplatte | Eignung für Dauerbetrieb außer bei NAS-Reihen. Nur 3,5 Zoll mit SATA |
+| Zubehör | Es gibt nur Mauspads |
 
 Unmögliche Maße, `0` und „None“ gelten als unbekannt. Widersprechen sich zwei Einträge mit demselben Namen, bleibt das Feld
-leer. Ganz draußen bleiben Festplatten, Notebook- und Server-RAM, Server-Windows und alles vor DDR3. Die Regeln stehen in
+leer. Ganz draußen bleiben externe und Notebook-Festplatten, Notebook- und Server-RAM, Server-Windows und alles vor DDR3. Die Regeln stehen in
 `werkzeuge/opendb/uebersetze.ts`, die Beispiele dazu in `tests/opendb.test.ts`.
 
 ## Später: automatische Preise

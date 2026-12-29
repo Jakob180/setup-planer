@@ -1,0 +1,226 @@
+[
+  {
+    "id": "ikea-smaellen",
+    "kategorie": "stuhl",
+    "hersteller": "IKEA",
+    "modell": "SMÄLLEN",
+    "preis": {
+      "cent": 1999,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/smaellen-drehstuhl-schwarz-00503435/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/smaellen-drehstuhl-schwarz-00503435/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "maxLastKg": 110,
+      "lordose": null,
+      "armlehnen": null
+    }
+  },
+  {
+    "id": "ikea-millberget",
+    "kategorie": "stuhl",
+    "hersteller": "IKEA",
+    "modell": "MILLBERGET",
+    "preis": {
+      "cent": 9900,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/millberget-drehstuhl-murum-schwarz-70489394/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/millberget-drehstuhl-murum-schwarz-70489394/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "maxLastKg": 110,
+      "lordose": null,
+      "armlehnen": null
+    }
+  },
+  {
+    "id": "ikea-flintan-armlehnen",
+    "kategorie": "stuhl",
+    "hersteller": "IKEA",
+    "modell": "FLINTAN mit Armlehnen",
+    "preis": {
+      "cent": 9999,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/flintan-drehstuhl-mit-armlehnen-schwarz-s89424468/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/flintan-drehstuhl-mit-armlehnen-schwarz-s89424468/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "maxLastKg"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "maxLastKg": 110,
+      "lordose": null,
+      "armlehnen": null
+    }
+  },
+  {
+    "id": "ikea-markus",
+    "kategorie": "stuhl",
+    "hersteller": "IKEA",
+    "modell": "MARKUS",
+    "preis": {
+      "cent": 15900,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "maxLastKg",
+          "lordose"
+        ]
+      }
+    ],
+    "farbe": "dunkelgrau",
+    "rgb": null,
+    "daten": {
+      "maxLastKg": 110,
+      "lordose": true,
+      "armlehnen": null
+    }
+  },
+  {
+    "id": "ikea-jaervfjaellet",
+    "kategorie": "stuhl",
+    "hersteller": "IKEA",
+    "modell": "JÄRVFJÄLLET mit Armlehnen",
+    "preis": {
+      "cent": 19900,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-gunnared-dunkelgrau-10605570/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/jaervfjaellet-drehstuhl-mit-armlehnen-gunnared-dunkelgrau-10605570/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "maxLastKg",
+          "lordose",
+          "armlehnen"
+        ]
+      }
+    ],
+    "farbe": "dunkelgrau",
+    "rgb": null,
+    "daten": {
+      "maxLastKg": 110,
+      "lordose": true,
+      "armlehnen": "verstellbar"
+    }
+  },
+  {
+    "id": "sharkoon-skiller-sgs30-fabric",
+    "kategorie": "stuhl",
+    "hersteller": "Sharkoon",
+    "modell": "SKILLER SGS30 Fabric",
+    "preis": {
+      "cent": 30300,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Sharkoon/SKILLER-SGS30-Fabric-Gaming-Stuhl/html/product/1764067",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Sharkoon/SKILLER-SGS30-Fabric-Gaming-Stuhl/html/product/1764067",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "maxLastKg",
+          "lordose",
+          "armlehnen"
+        ]
+      }
+    ],
+    "farbe": "schwarz/grau",
+    "rgb": null,
+    "daten": {
+      "maxLastKg": 130,
+      "lordose": true,
+      "armlehnen": "verstellbar"
+    }
+  },
+  {
+    "id": "arozzi-vernazza-supersoft",
+    "kategorie": "stuhl",
+    "hersteller": "Arozzi",
+    "modell": "Vernazza Supersoft Fabric",
+    "preis": {
+      "cent": 34990,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Arozzi/Vernazza-Supersoft-Fabric-Gaming-Stuhl/html/product/100184671",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Arozzi/Vernazza-Supersoft-Fabric-Gaming-Stuhl/html/product/100184671",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "maxLastKg",
+          "lordose",
+          "armlehnen"
+        ]
+      }
+    ],
+    "farbe": "schwarz/grau",
+    "rgb": null,
+    "daten": {
+      "maxLastKg": 145,
+      "lordose": true,
+      "armlehnen": "verstellbar"
+    }
+  }
+]

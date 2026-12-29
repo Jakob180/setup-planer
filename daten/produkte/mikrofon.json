@@ -1,0 +1,89 @@
+[
+  {
+    "id": "cherry-um-3-0",
+    "kategorie": "mikrofon",
+    "hersteller": "CHERRY",
+    "modell": "UM 3.0",
+    "preis": {
+      "cent": 2579,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/CHERRY/UM-3-0-Mikrofon/html/product/1901912",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/CHERRY/UM-3-0-Mikrofon/html/product/1901912",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluss"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluss": "usb"
+    }
+  },
+  {
+    "id": "endorfy-solum-2-core",
+    "kategorie": "mikrofon",
+    "hersteller": "ENDORFY",
+    "modell": "Solum 2 Core",
+    "preis": {
+      "cent": 6190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ENDORFY/Solum-2-Core-Mikrofon/html/product/100208348",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ENDORFY/Solum-2-Core-Mikrofon/html/product/100208348",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluss"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "anschluss": "usb"
+    }
+  },
+  {
+    "id": "rode-x-xcm-50",
+    "kategorie": "mikrofon",
+    "hersteller": "Rode",
+    "modell": "X XCM-50",
+    "preis": {
+      "cent": 10190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Rode-X/XCM-50-Mikrofon/html/product/1876549",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Rode-X/XCM-50-Mikrofon/html/product/1876549",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluss"
+        ]
+      }
+    ],
+    "farbe": "schwarz/rot",
+    "rgb": null,
+    "daten": {
+      "anschluss": "usb"
+    }
+  }
+]

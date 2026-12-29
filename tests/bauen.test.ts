@@ -169,6 +169,12 @@ describe('Was noch fehlt', () => {
     expect(fehlt(setze(leer, ausKatalog(alle('cpu')[0]!), welt))).toEqual(['mainboard', 'ram', 'ssd', 'netzteil', 'gehaeuse'])
   })
 
+  test('ein NAS braucht eine Festplatte', () => {
+    const mitNas = setze(leer, ausKatalog(alle('nas')[0]!), welt)
+    expect(fehlt(mitNas)).toEqual(['festplatte'])
+    expect(fehlt(setze(mitNas, ausKatalog(alle('festplatte')[0]!), welt))).toEqual([])
+  })
+
   test('ohne PC-Teile und beim fertigen PC fehlt nichts', () => {
     expect(fehlt(setze(leer, ausKatalog(alle('maus')[0]!), welt))).toEqual([])
     expect(fehlt(empfohlen)).toEqual([])

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { alsAntworten, entwurfSchema, leererEntwurf, mitAntworten, pruefeSchritt, schritte, type Entwurf } from '../src/logik/assistent'
+import { alsAntworten, entwurfSchema, fragtNachGeraet, leererEntwurf, mitAntworten, nurNas, plantPc, pruefeSchritt, schritte, setzeUnterwegs, waehleZwecke, type Entwurf } from '../src/logik/assistent'
 import { antwortenSchema, leeresProdukt, leseEuro } from '../src/logik/modell'
 
 describe('Budget lesen', () => {
@@ -20,6 +20,9 @@ describe('Schritte', () => {
     expect(schritte({ ...leererEntwurf, zwecke: ['gaming'] })).toEqual(['budget', 'vorhanden', 'zweck', 'gaming', 'vorlieben'])
     expect(schritte({ ...leererEntwurf, zwecke: ['office'] })).toEqual(['budget', 'vorhanden', 'zweck', 'office', 'vorlieben'])
     expect(schritte({ ...leererEntwurf, zwecke: ['gaming', 'office'] })).toHaveLength(6)
+    // Immer in derselben Reihenfolge, egal, was zuerst angehakt wurde.
+    expect(schritte({ ...leererEntwurf, zwecke: ['server', 'streaming', 'video', 'programmieren', 'schule'] }))
+      .toEqual(['budget', 'vorhanden', 'zweck', 'schule', 'programmieren', 'video', 'streaming', 'server', 'vorlieben'])
   })
 
   test('Weiter ist mit verständlichem Hinweis gesperrt, solange etwas fehlt', () => {
@@ -28,6 +31,10 @@ describe('Schritte', () => {
     expect(pruefeSchritt('zweck', { ...gaming(), zwecke: [] })).toContain('mindestens')
     expect(pruefeSchritt('gaming', gaming({ spiele: [] }))).toContain('Spiel')
     expect(pruefeSchritt('office', { ...gaming(), office: { ...leererEntwurf.office, programme: [] } })).toContain('Programm')
+    expect(pruefeSchritt('schule', { ...gaming(), schule: { ...leererEntwurf.schule, faecher: [] } })).toContain('mindestens')
+    expect(pruefeSchritt('programmieren', { ...gaming(), programmieren: { ...leererEntwurf.programmieren, arten: [] } })).toContain('mindestens')
+    expect(pruefeSchritt('video', { ...gaming(), video: { arten: [] } })).toContain('mindestens')
+    expect(pruefeSchritt('server', { ...gaming(), server: { ...leererEntwurf.server, dienste: [] } })).toContain('mindestens')
   })
 
   test('vollständige Schritte haben keinen Hinweis', () => {
@@ -49,6 +56,52 @@ describe('Antworten', () => {
   test('vorhandene Teile kommen fertig aus dem jetzigen Setup', () => {
     const maus = leeresProdukt('maus', 'Meine Maus')
     expect(alsAntworten({ ...gaming(), vorhanden: ['maus'] }, [maus])!.vorhanden).toEqual([maus])
+  })
+})
+
+test('Monitore und Stunden werden einmal gefragt und gelten für Büro und Programmieren', () => {
+  const e: Entwurf = { ...leererEntwurf, budget: '1.500', zwecke: ['office', 'programmieren'], office: { ...leererEntwurf.office, monitore: 3, stundenProTag: 8 } }
+  expect(alsAntworten(e)!.programmieren).toMatchObject({ monitore: 3, stundenProTag: 8 })
+  expect(alsAntworten({ ...e, zwecke: ['programmieren'] })!.programmieren).toMatchObject({ monitore: 1, stundenProTag: 4 })
+})
+
+test('reicht ein NAS, fallen PC und Zubehör weg', () => {
+  expect(nurNas({ ...leererEntwurf, zwecke: ['server'] })).toBe(true)
+  expect(nurNas({ ...leererEntwurf, zwecke: ['server'], server: { ...leererEntwurf.server, geraet: 'pc' } })).toBe(false)
+  expect(nurNas({ ...leererEntwurf, zwecke: ['server', 'office'] })).toBe(false)
+  expect(nurNas(leererEntwurf)).toBe(false)
+})
+
+describe('PC oder Laptop', () => {
+  const mit = (zwecke: Entwurf['zwecke'], rest: Partial<Entwurf> = {}): Entwurf => ({ ...leererEntwurf, budget: '1.500', zwecke, ...rest })
+  const vorlieben = (v: Partial<Entwurf['vorlieben']>) => ({ ...leererEntwurf.vorlieben, ...v })
+
+  test('wer für die Schule täglich unterwegs ist, bekommt den Laptop vorausgewählt', () => {
+    const mitSchule = waehleZwecke(leererEntwurf, ['schule'])
+    expect(mitSchule).toMatchObject({ zwecke: ['schule'], vorlieben: { geraet: 'laptop' } })
+    expect(waehleZwecke({ ...leererEntwurf, schule: { faecher: ['texte'], unterwegs: false } }, ['schule']).vorlieben).toBeUndefined()
+    // Danach zählt die eigene Wahl.
+    const dochPc = { ...leererEntwurf, ...mitSchule, vorlieben: vorlieben({ geraet: 'pc' }) }
+    expect(waehleZwecke(dochPc, ['schule', 'gaming']).vorlieben).toBeUndefined()
+    expect(waehleZwecke({ ...leererEntwurf, ...mitSchule }, [])).toMatchObject({ vorlieben: { geraet: 'pc' } })
+    expect(setzeUnterwegs(leererEntwurf, false)).toMatchObject({ schule: { unterwegs: false }, vorlieben: { geraet: 'pc' } })
+    expect(setzeUnterwegs(leererEntwurf, true)).toMatchObject({ schule: { unterwegs: true }, vorlieben: { geraet: 'laptop' } })
+  })
+
+  test('für einen reinen Server stellt sich die Frage nicht', () => {
+    expect(fragtNachGeraet(mit(['schule', 'server']))).toBe(true)
+    expect(fragtNachGeraet(mit(['server']))).toBe(false)
+    expect(fragtNachGeraet(mit(['gaming'], { umfang: ['monitor'] }))).toBe(false)
+    expect(plantPc(mit(['server']))).toBe(false)
+    expect(plantPc(mit(['server'], { server: { ...leererEntwurf.server, geraet: 'pc' }, vorlieben: vorlieben({ geraet: 'laptop' }) }))).toBe(true)
+    expect(plantPc(mit(['office'], { vorlieben: vorlieben({ geraet: 'laptop' }) }))).toBe(false)
+  })
+
+  test('was nur für PCs gefragt wird, gilt beim Laptop nicht und bleibt trotzdem gemerkt', () => {
+    const e = mit(['office'], { vorlieben: vorlieben({ geraet: 'laptop', leise: true, klein: true, wlan: false }) })
+    const a = alsAntworten(e)!
+    expect(a.vorlieben).toMatchObject({ geraet: 'laptop', leise: false, klein: false, wlan: true })
+    expect(mitAntworten(e, a)).toEqual(e)
   })
 })
 

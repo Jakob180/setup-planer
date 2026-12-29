@@ -192,5 +192,242 @@
         }
       ]
     }
+  },
+  {
+    "id": "inno3d-rtx-5050-twin-x2",
+    "kategorie": "grafikkarte",
+    "hersteller": "INNO3D",
+    "modell": "GeForce RTX 5050 Twin X2 8 GB",
+    "preis": {
+      "cent": 46100,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/INNO3D/GeForce-RTX-5050-Twin-X2-8GB-Grafikkarte/html/product/100141727",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/INNO3D/GeForce-RTX-5050-Twin-X2-8GB-Grafikkarte/html/product/100141727",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "rtx-5050",
+      "vramGb": 8,
+      "laengeMm": 225,
+      "verbrauchW": 130,
+      "netzteilMinW": 550,
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "xfx-swift-rx-9060-xt-16gb",
+    "kategorie": "grafikkarte",
+    "hersteller": "XFX",
+    "modell": "Radeon RX 9060 XT Swift OC 16 GB",
+    "preis": {
+      "cent": 81900,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/XFX/Radeon-RX-9060-XT-Swift-OC-Triple-Fan-Grafikkarte/html/product/100133859",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/XFX/Radeon-RX-9060-XT-Swift-OC-Triple-Fan-Grafikkarte/html/product/100133859",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "chip": "rx-9060-xt-16gb",
+      "vramGb": 16,
+      "laengeMm": 290,
+      "verbrauchW": 182,
+      "netzteilMinW": 450,
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "pny-rtx-5060-ti-oc-16gb",
+    "kategorie": "grafikkarte",
+    "hersteller": "PNY",
+    "modell": "GeForce RTX 5060 Ti OC 16 GB",
+    "preis": {
+      "cent": 91600,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/PNY/GeForce-RTX-5060-Ti-OC-16GB-Grafikkarte/html/product/100146368",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/PNY/GeForce-RTX-5060-Ti-OC-16GB-Grafikkarte/html/product/100146368",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "rtx-5060-ti-16gb",
+      "vramGb": 16,
+      "laengeMm": 262,
+      "verbrauchW": 180,
+      "netzteilMinW": 650,
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "gigabyte-rtx-5070-ti-eagle-oc-ice",
+    "kategorie": "grafikkarte",
+    "hersteller": "GIGABYTE",
+    "modell": "GeForce RTX 5070 Ti EAGLE OC ICE 16 GB",
+    "preis": {
+      "cent": 151100,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/GIGABYTE/GeForce-RTX-5070-Ti-EAGLE-OC-ICE-16G-Grafikkarte/html/product/100115015",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/GIGABYTE/GeForce-RTX-5070-Ti-EAGLE-OC-ICE-16G-Grafikkarte/html/product/100115015",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "rgb",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": true,
+    "daten": {
+      "chip": "rtx-5070-ti",
+      "vramGb": 16,
+      "laengeMm": 304,
+      "verbrauchW": 300,
+      "netzteilMinW": 750,
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "gainward-rtx-5080-python-iii",
+    "kategorie": "grafikkarte",
+    "hersteller": "Gainward",
+    "modell": "GeForce RTX 5080 Python III 16 GB",
+    "preis": {
+      "cent": 200800,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Gainward/GeForce-RTX-5080-Python-III-Grafikkarte/html/product/100204362",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Gainward/GeForce-RTX-5080-Python-III-Grafikkarte/html/product/100204362",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "rtx-5080",
+      "vramGb": 16,
+      "laengeMm": 332,
+      "verbrauchW": 360,
+      "netzteilMinW": 850,
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 3
+        }
+      ]
+    }
   }
 ]

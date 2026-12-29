@@ -68,5 +68,75 @@
       "laengeMm": 150,
       "effizienz": "80 PLUS Gold"
     }
+  },
+  {
+    "id": "corsair-cx750-weiss",
+    "kategorie": "netzteil",
+    "hersteller": "Corsair",
+    "modell": "CX750 3.1 750W Gold",
+    "preis": {
+      "cent": 7090,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Corsair/CX750-3-1-750W-Gold-PC-Netzteil/html/product/100219835",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Corsair/CX750-3-1-750W-Gold-PC-Netzteil/html/product/100219835",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "watt",
+          "format",
+          "laengeMm",
+          "effizienz"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "watt": 750,
+      "format": "ATX",
+      "laengeMm": 125,
+      "effizienz": "Cybenetics Gold"
+    }
+  },
+  {
+    "id": "be-quiet-pure-power-13-m-1000w",
+    "kategorie": "netzteil",
+    "hersteller": "be quiet!",
+    "modell": "Pure Power 13 M 1000 W",
+    "preis": {
+      "cent": 13990,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/be-quiet/Pure-Power-13-M-1000W-PC-Netzteil/html/product/100136411",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/be-quiet/Pure-Power-13-M-1000W-PC-Netzteil/html/product/100136411",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "watt",
+          "format",
+          "laengeMm",
+          "effizienz"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "watt": 1000,
+      "format": "ATX",
+      "laengeMm": 160,
+      "effizienz": "80 PLUS Gold"
+    }
   }
 ]

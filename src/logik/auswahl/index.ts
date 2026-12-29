@@ -1,7 +1,7 @@
 import { produktVon, type Welt } from '../empfehlung'
 import { kostenVon } from '../kauf/kosten'
-import { pruefe, type Ergebnis, type Pruefung, type Regel, type Teil } from '../kompatibilitaet'
-import { AUFLOESUNGEN, AUFLOESUNG_NAMEN, speicherGroesse, zahl, type Kategorie, type Produkt, type Setup } from '../modell'
+import { pruefe, regelnZu, type Ergebnis, type Pruefung, type Regel, type Teil } from '../kompatibilitaet'
+import { ARMLEHNEN, ART_NAMEN, AUFLOESUNGEN, AUFLOESUNG_NAMEN, SYSTEM_NAMEN, WEBCAM_AUFLOESUNGEN, WEBCAM_NAMEN, speicherGroesse, zahl, type Kategorie, type Produkt, type Setup } from '../modell'
 import { SSD_BAUFORM, kurzdaten } from './kurzdaten'
 import { suchwoerter, suchziel, treffer, type Suchziel } from './suche'
 
@@ -38,10 +38,11 @@ export function kandidaten(setup: Setup, welt: Welt, kategorie: Kategorie, platz
     const produkt = p === jetzt ? null : produktVon(p, welt)
     return produkt ? [{ produkt, menge: p.menge }] : []
   })
-  const egal = new Set(NOCH_OFFEN.filter((x) => kategorie === 'cpu' && !andere.some((t) => t.produkt.kategorie === x.fehlt)).map((x) => x.regel))
+  const egal = NOCH_OFFEN.filter((x) => kategorie === 'cpu' && !andere.some((t) => t.produkt.kategorie === x.fehlt)).map((x) => x.regel)
+  const regeln = regelnZu([kategorie]).filter((r) => !egal.includes(r))
 
   return [...welt.katalog.filter((p) => p.kategorie === kategorie), ...weitere].map((produkt) => {
-    const pruefungen = pruefe([...andere, { produkt, menge }], kategorie).filter((p) => !egal.has(p.regel))
+    const pruefungen = pruefe([...andere, { produkt, menge }], regeln)
     const hinweise = pruefungen.filter((p) => p.ergebnis !== 'ok').toSorted((x, y) => SCHWERE.indexOf(y.ergebnis) - SCHWERE.indexOf(x.ergebnis))
     return {
       produkt,
@@ -65,6 +66,9 @@ function leistung(p: Produkt, setup: Setup, { fps }: Welt): number | null {
     case 'netzteil': return p.daten.watt
     case 'kuehler': return p.daten.maxTdpW
     case 'monitor': return p.daten.hz
+    case 'festplatte': return p.daten.gb
+    case 'lautsprecher': return p.daten.watt
+    case 'licht': return p.daten.lumen
     default: return null
   }
 }
@@ -74,6 +78,7 @@ function leistung(p: Produkt, setup: Setup, { fps }: Welt): number | null {
 const jaNein = { true: 'Ja', false: 'Nein' }
 type Feld = { feld: string; name: string; text?: (wert: string) => string; reihenfolge?: readonly string[] }
 const ALLGEMEIN: Feld[] = [{ feld: 'hersteller', name: 'Hersteller' }, { feld: 'farbe', name: 'Farbe', text: (w) => w[0]!.toUpperCase() + w.slice(1) }]
+const art = (k: keyof typeof ART_NAMEN): Feld => ({ feld: 'art', name: 'Art', text: (w) => (ART_NAMEN[k] as Record<string, string>)[w]! })
 const FELDER: Partial<Record<Kategorie, Feld[]>> = {
   cpu: [{ feld: 'sockel', name: 'Sockel' }, { feld: 'kerne', name: 'Kerne' }],
   mainboard: [{ feld: 'sockel', name: 'Sockel' }, { feld: 'ramTyp', name: 'Arbeitsspeicher' }, { feld: 'format', name: 'Format' }, { feld: 'wlan', name: 'WLAN', text: (w) => jaNein[w as 'true'] }],
@@ -88,6 +93,25 @@ const FELDER: Partial<Record<Kategorie, Feld[]>> = {
   ],
   tastatur: [{ feld: 'verbindung', name: 'Verbindung', text: (w) => (w === 'kabel' ? 'Kabel' : 'Kabellos') }],
   maus: [{ feld: 'verbindung', name: 'Verbindung', text: (w) => (w === 'kabel' ? 'Kabel' : 'Kabellos') }],
+  laptop: [
+    { feld: 'zoll', name: 'Größe', text: (w) => `${zahl(Number(w))} Zoll` }, { feld: 'ramGb', name: 'Arbeitsspeicher', text: (w) => `${w} GB` },
+    { feld: 'ssdGb', name: 'SSD', text: (w) => speicherGroesse(Number(w)) }, { feld: 'vramGb', name: 'Grafikspeicher', text: (w) => (w === '0' ? 'Keine eigene Grafikkarte' : `${w} GB`) },
+    { feld: 'system', name: 'Betriebssystem', text: (w) => (w === 'ohne' ? 'Keines' : SYSTEM_NAMEN[w as 'windows']) },
+  ],
+  nas: [{ feld: 'schaechte', name: 'Platz für Festplatten' }, { feld: 'ramGb', name: 'Arbeitsspeicher', text: (w) => `${w} GB` }],
+  festplatte: [{ feld: 'gb', name: 'Größe', text: (w) => speicherGroesse(Number(w)) }, { feld: 'dauerbetrieb', name: 'Für Dauerbetrieb', text: (w) => jaNein[w as 'true'] }],
+  mikrofon: [{ feld: 'anschluss', name: 'Anschluss', text: (w) => w.toUpperCase() }],
+  webcam: [{ feld: 'aufloesung', name: 'Auflösung', text: (w) => WEBCAM_NAMEN[w as 'hd'], reihenfolge: WEBCAM_AUFLOESUNGEN }, { feld: 'mikrofon', name: 'Mikrofon', text: (w) => jaNein[w as 'true'] }],
+  tisch: [{ feld: 'breiteCm', name: 'Breite', text: (w) => `${w} cm` }, { feld: 'stehhoehe', name: 'Zum Stehen', text: (w) => jaNein[w as 'true'] }],
+  stuhl: [
+    { feld: 'lordose', name: 'Rückenstütze', text: (w) => jaNein[w as 'true'] },
+    { feld: 'armlehnen', name: 'Armlehnen', text: (w) => ({ ohne: 'Keine', fest: 'Fest', verstellbar: 'Verstellbar' })[w]!, reihenfolge: ARMLEHNEN },
+  ],
+  licht: [art('licht')],
+  netzwerk: [art('netzwerk'), { feld: 'wlanStandard', name: 'WLAN', text: (w) => `WLAN ${w}` }],
+  tasche: [art('tasche'), { feld: 'maxZoll', name: 'Bis Laptopgröße', text: (w) => `${zahl(Number(w))} Zoll` }],
+  kabel: [art('kabel'), { feld: 'laengeCm', name: 'Länge', text: (w) => `${zahl(Number(w) / 100)} m` }],
+  zubehoer: [art('zubehoer')],
 }
 
 const UNBEKANNT = ''

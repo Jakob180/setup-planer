@@ -22,6 +22,8 @@ Sprache Deutsch, Preise in Euro für Österreich.
 3. Mein Setup: mehrere Setups, Status, Teilen
 4. Restliche Zwecke, 100 Produkte, Vergleich, Upgrade-Planer
 
+Alle vier sind gebaut. Für Phase 4 steht das Genaue in `docs/superpowers/plans/2026-12-29-phase-4.md`.
+
 **Neuer Wunsch (29.12.2026):** „Man soll sein aktuelles Setup eintragen können mit PC-Specs, dass man sieht,
 was das wert wäre.“ In Phase 2 gebaut. Für Gebrauchtpreise gibt es keine belegbare freie Quelle, deshalb trägt man
 den Wert selbst ein und bekommt Suchlinks zum Nachschauen.

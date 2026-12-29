@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { antwortenSchema, euro, festeEinheiten, leeresProdukt, produktSchema, setupSchema } from '../src/logik/modell'
+import { KATEGORIEN, KATEGORIE_NAMEN, antwortenSchema, euro, festeEinheiten, leeresProdukt, produktSchema, setupSchema } from '../src/logik/modell'
 
 const netzteil = {
   id: 'netzteil-test',
@@ -46,6 +46,18 @@ test('ein vorhandenes Teil startet mit lauter unbekannten Werten und nimmt bekan
   expect(ram.preis).toBeNull()
 })
 
+test('zu jeder Kategorie gibt es ein leeres Produkt, einen Namen und ein gültiges Schema', () => {
+  expect(KATEGORIEN).toHaveLength(26)
+  for (const k of KATEGORIEN) {
+    expect(KATEGORIE_NAMEN[k]).toBeTruthy()
+    expect(produktSchema.parse(leeresProdukt(k, 'Test')).kategorie).toBe(k)
+  }
+})
+
+test('ein Laptop ohne eigene Grafikkarte hat 0 GB Grafikspeicher, das ist etwas anderes als unbekannt', () => {
+  expect(leeresProdukt('laptop', 'L', { vramGb: 0 }).daten).toMatchObject({ vramGb: 0, ramGb: null })
+})
+
 const antworten = {
   budgetCent: 150000,
   umfang: ['pc', 'monitor'],
@@ -60,6 +72,19 @@ test('Gaming braucht Angaben zu den Spielen', () => {
   expect(antwortenSchema.safeParse(antworten).success).toBe(true)
   expect(antwortenSchema.safeParse({ ...antworten, gaming: null }).success).toBe(false)
   expect(antwortenSchema.safeParse({ ...antworten, gaming: { ...antworten.gaming, spiele: [] } }).success).toBe(false)
+})
+
+test.each([
+  ['schule', { faecher: ['texte'], unterwegs: false }],
+  ['programmieren', { arten: ['web'], monitore: 2, stundenProTag: 6 }],
+  ['video', { arten: ['foto'] }],
+  ['streaming', { kamera: true }],
+  ['server', { dienste: ['backup'], speicherTb: 4, ausfallsicher: true, geraet: 'nas' }],
+])('der Zweck %s braucht seine eigenen Angaben', (zweck, angaben) => {
+  const mit = (x: unknown) => antwortenSchema.safeParse({ ...antworten, zwecke: [zweck], gaming: null, [zweck]: x })
+  expect(mit(angaben).error).toBeUndefined()
+  expect(mit(null).success).toBe(false)
+  for (const [feld, wert] of Object.entries(angaben)) if (Array.isArray(wert)) expect(mit({ ...angaben, [feld]: [] }).success).toBe(false)
 })
 
 test('ohne Zweck oder ohne Umfang sind die Antworten unvollständig', () => {

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "ikea-tertial",
+    "kategorie": "licht",
+    "hersteller": "IKEA",
+    "modell": "TERTIAL (ohne Leuchtmittel)",
+    "preis": {
+      "cent": 1699,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/tertial-schreibtischlampe-weiss-70355455/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/tertial-schreibtischlampe-weiss-70355455/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "art": "schreibtischlampe",
+      "lumen": null,
+      "dimmbar": null
+    }
+  },
+  {
+    "id": "digitus-monitorleuchte",
+    "kategorie": "licht",
+    "hersteller": "Digitus",
+    "modell": "LED-Monitorleuchte mit Klemme",
+    "preis": {
+      "cent": 2389,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Digitus/LED-Monitor-Leuchte-mit-Klemmbefestigung-LED-Leuchte/html/product/100048279",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Digitus/LED-Monitor-Leuchte-mit-Klemmbefestigung-LED-Leuchte/html/product/100048279",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "dimmbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "monitorleuchte",
+      "lumen": null,
+      "dimmbar": true
+    }
+  },
+  {
+    "id": "digitus-da-90491",
+    "kategorie": "licht",
+    "hersteller": "Digitus",
+    "modell": "LED-Schreibtischlampe DA-90491",
+    "preis": {
+      "cent": 5177,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Digitus/LED-Schreibtischlampe-DA-90491-LED-Leuchte/html/product/100229003",
+      "lieferbar": false
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Digitus/LED-Schreibtischlampe-DA-90491-LED-Leuchte/html/product/100229003",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "dimmbar"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "art": "schreibtischlampe",
+      "lumen": null,
+      "dimmbar": true
+    }
+  },
+  {
+    "id": "benq-screenbar",
+    "kategorie": "licht",
+    "hersteller": "BenQ",
+    "modell": "ScreenBar",
+    "preis": {
+      "cent": 10490,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/BenQ/ScreenBar-LED-Leuchte/html/product/100162582",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/BenQ/ScreenBar-LED-Leuchte/html/product/100162582",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "dimmbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "monitorleuchte",
+      "lumen": null,
+      "dimmbar": true
+    }
+  },
+  {
+    "id": "neewer-nl48b",
+    "kategorie": "licht",
+    "hersteller": "NEEWER",
+    "modell": "NL48B",
+    "preis": {
+      "cent": 2369,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/NEEWER/NL48B-magnetisches-Selfie-Licht-LED-Leuchte/html/product/100226818",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/NEEWER/NL48B-magnetisches-Selfie-Licht-LED-Leuchte/html/product/100226818",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "dimmbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "videoleuchte",
+      "lumen": null,
+      "dimmbar": true
+    }
+  },
+  {
+    "id": "ikea-lanespelare-ringleuchte",
+    "kategorie": "licht",
+    "hersteller": "IKEA",
+    "modell": "LÅNESPELARE Ringleuchte",
+    "preis": {
+      "cent": 3999,
+      "datum": "2026-12-29",
+      "haendler": "IKEA Österreich",
+      "url": "https://www.ikea.com/at/de/p/lanespelare-ringleuchte-mit-mobiltelefonhalter-10514358/",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.ikea.com/at/de/p/lanespelare-ringleuchte-mit-mobiltelefonhalter-10514358/",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "art",
+          "lumen",
+          "dimmbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "art": "videoleuchte",
+      "lumen": 240,
+      "dimmbar": true
+    }
+  }
+]

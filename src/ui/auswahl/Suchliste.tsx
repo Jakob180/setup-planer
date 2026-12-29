@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
-import { ladeTeile } from '../../datenbank'
+import { hatTeileliste, ladeTeile } from '../../datenbank'
 import { filtere, kandidaten, kurzdaten, leererFilter, merkmale, sortierungen, type Filter, type Kandidat, type Sortierung } from '../../logik/auswahl'
 import { OPENDB, ausDatenbank } from '../../logik/datenbank'
 import { euro, festeEinheiten, zahl, type Kategorie, type Produkt, type Setup } from '../../logik/modell'
@@ -14,6 +14,8 @@ const SORTIERT: Record<Sortierung, string> = { 'preis-auf': 'Preis, günstig zue
 const BEISPIEL: Record<Kategorie, string> = {
   cpu: 'i5-12400F', kuehler: 'Dark Rock 4', mainboard: 'B550 Tomahawk', ram: '32 GB DDR5', grafikkarte: 'RTX 3060', ssd: 'Kingston NV2', netzteil: '750 W Gold',
   gehaeuse: 'Corsair 4000D', monitor: 'AOC 24G2', tastatur: 'Logitech G915', maus: 'G502 Hero', headset: 'Arctis 7', betriebssystem: 'Windows 11',
+  laptop: 'Vivobook S16', nas: 'QNAP', festplatte: 'IronWolf 4 TB', lautsprecher: 'Logitech Z407', mikrofon: 'HyperX QuadCast', webcam: 'Logitech C920', tisch: 'IKEA 140',
+  stuhl: 'MARKUS', licht: 'ScreenBar', netzwerk: 'Switch', tasche: 'Rucksack', kabel: 'HDMI', zubehoer: 'Mauspad',
 }
 /** So viele Treffer zeigen wir auf einmal. Alle auf einmal wären bei manchen Kategorien über 4.000. */
 const SEITE = 30
@@ -112,7 +114,8 @@ export function Suchliste({ setup, kategorie, platz, art, onWahl, onSelbst }: {
         Nicht dabei? Probier weniger Wörter oder <button type="button" className="schlicht" onClick={onSelbst}>trag das Teil selbst ein</button>.
       </p>
       <p className="leise">
-        Teile mit dem Vermerk „geprüft“ haben wir selbst nachgesehen. Alle anderen stammen aus der freien Datenbank <a href={OPENDB.url} target="_blank" rel="noreferrer">{OPENDB.name}</a> (<a href={OPENDB.lizenz} target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>, bearbeitet).
+        {hatTeileliste(kategorie) ? <>Teile mit dem Vermerk „geprüft“ haben wir selbst nachgesehen. Alle anderen stammen aus der freien Datenbank <a href={OPENDB.url} target="_blank" rel="noreferrer">{OPENDB.name}</a> (<a href={OPENDB.lizenz} target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>, bearbeitet).</>
+          : 'Diese Teile haben wir selbst nachgesehen. Eine große Teileliste wie bei den PC-Teilen gibt es dafür nicht.'}
       </p>
     </>
   )

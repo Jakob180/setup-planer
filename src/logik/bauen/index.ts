@@ -149,10 +149,13 @@ export function festeFuerPlan(plan: Setup, bestand: Setup, vorhanden: string[], 
 const UNVERZICHTBAR: Kategorie[] = ['cpu', 'mainboard', 'ram', 'ssd', 'netzteil', 'gehaeuse']
 
 /**
- * Teile, ohne die ein begonnener PC nicht läuft. Kühler und Grafikkarte fehlen hier absichtlich:
+ * Teile, ohne die ein begonnener PC oder ein NAS nicht läuft. Kühler und Grafikkarte fehlen hier absichtlich:
  * Ob man sie braucht, hängt vom Prozessor ab, das klären die Kompatibilitätsregeln.
  */
 export function fehlt(setup: Setup): Kategorie[] {
   const da = new Set(setup.positionen.map((p) => p.kategorie))
-  return PC_TEILE.some((k) => da.has(k)) ? UNVERZICHTBAR.filter((k) => !da.has(k)) : []
+  return [
+    ...(PC_TEILE.some((k) => da.has(k)) ? UNVERZICHTBAR.filter((k) => !da.has(k)) : []),
+    ...(da.has('nas') && !da.has('festplatte') ? ['festplatte' as const] : []),
+  ]
 }

@@ -3,7 +3,7 @@ import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
 import { ECKDATEN, alsEingabe, eigenesProdukt, leereEingabe, type EigeneEingabe } from '../src/logik/eigen'
 import { pruefe } from '../src/logik/kompatibilitaet'
-import { KATEGORIEN, leeresProdukt, produktSchema, type Produkt } from '../src/logik/modell'
+import { KATEGORIEN, leeresProdukt, produktSchema, type Kategorie, type Produkt } from '../src/logik/modell'
 
 const HEUTE = '2026-12-29'
 const mache = (e: Partial<EigeneEingabe> & Pick<EigeneEingabe, 'kategorie'>) => eigenesProdukt({ ...leereEingabe(e.kategorie), ...e }, katalog, HEUTE)
@@ -52,6 +52,25 @@ describe('Eckdaten', () => {
   test('Unsinn in einem Zahlenfeld wird gemeldet', () => {
     const x = mache({ kategorie: 'netzteil', name: 'Altes', eckdaten: { watt: 'viel' } })
     expect('fehler' in x && x.fehler.watt).toMatch(/Zahl/)
+  })
+
+  test('Zahlen so, wie man sie schreibt: Tausenderpunkt und, wo es sinnvoll ist, Komma', () => {
+    expect(produkt({ kategorie: 'festplatte', name: 'P', eckdaten: { gb: '4.000' } })).toMatchObject({ daten: { gb: 4000 } })
+    expect(produkt({ kategorie: 'laptop', name: 'L', eckdaten: { zoll: '15,6', ramGb: '16' } })).toMatchObject({ daten: { zoll: 15.6, ramGb: 16 } })
+    expect('fehler' in mache({ kategorie: 'laptop', name: 'L', eckdaten: { ramGb: '15,6' } })).toBe(true)
+  })
+
+  test('zu allem, was die Prüfregeln brauchen, gibt es eine Frage', () => {
+    const felder = (k: Kategorie) => ECKDATEN[k]?.map((f) => f.feld)
+    expect(felder('laptop')).toEqual(expect.arrayContaining(['zoll', 'bildAusgaenge']))
+    expect(felder('nas')).toContain('schaechte')
+    expect(felder('mainboard')).toContain('sataPlaetze')
+    expect(felder('gehaeuse')).toContain('festplattenPlaetze')
+    expect(felder('monitor')).toContain('zoll')
+    expect(felder('tisch')).toContain('breiteCm')
+    expect(felder('tasche')).toContain('maxZoll')
+    expect(felder('zubehoer')).toEqual(['art', 'maxZoll'])
+    for (const k of ['festplatte', 'lautsprecher', 'mikrofon', 'webcam', 'stuhl', 'licht', 'netzwerk', 'kabel'] as const) expect(felder(k)?.length, k).toBeGreaterThan(0)
   })
 
   test('jede angebotene Antwort ergibt ein gültiges Produkt und lässt sich wieder bearbeiten', () => {
@@ -111,7 +130,7 @@ describe('Eckdaten', () => {
       const cpu = leeresProdukt('cpu', 'Ryzen 5 5600', { chip: 'ryzen-5-5600', sockel: 'AM4', kerne: 6 })
       expect(speichere(cpu, { eckdaten: { chip: 'ryzen-7-7800x3d' } }).daten).toMatchObject({ sockel: 'AM5', kerne: 8 })
       // Dieser steht nicht im Katalog. Dann ist sein Sockel unbekannt, aber sicher nicht AM4.
-      expect(speichere(cpu, { eckdaten: { chip: 'ryzen-7-9800x3d' } }).daten).toMatchObject({ chip: 'ryzen-7-9800x3d', sockel: null, kerne: null })
+      expect(speichere(cpu, { eckdaten: { chip: 'ryzen-5-7600x' } }).daten).toMatchObject({ chip: 'ryzen-5-7600x', sockel: null, kerne: null })
     })
   })
 

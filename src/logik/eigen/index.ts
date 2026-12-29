@@ -46,7 +46,7 @@ export function eigenesProdukt(e: EigeneEingabe, katalog: Produkt[], heute: stri
   }
 
   const angaben: [string, unknown][] = []
-  for (const { feld, lies } of fragen) {
+  for (const { feld, komma, lies } of fragen) {
     const text = e.eckdaten[feld]?.trim() ?? ''
     if (alt && text === (alt.eckdaten[feld] ?? '')) continue
     if (!text) {
@@ -54,7 +54,7 @@ export function eigenesProdukt(e: EigeneEingabe, katalog: Produkt[], heute: stri
       continue
     }
     const wert = lies(text)
-    if (wert === null) fehler[feld] = 'Trag eine ganze Zahl ein oder lass das Feld leer.'
+    if (wert === null) fehler[feld] = `Trag eine ${komma ? '' : 'ganze '}Zahl ein oder lass das Feld leer.`
     else angaben.push([feld, wert])
   }
   if (Object.keys(fehler).length > 0) return { fehler }
@@ -77,7 +77,7 @@ export function alsEingabe(p: Produkt): EigeneEingabe {
   const eckdaten = (ECKDATEN[p.kategorie] ?? []).flatMap(({ feld, optionen, lies }) => {
     const wert = daten[feld]
     if (wert === null || wert === undefined) return []
-    if (!optionen) return [[feld, String(wert)]]
+    if (!optionen) return [[feld, String(wert).replace('.', ',')]]
     const option = optionen.find((o) => JSON.stringify(lies(o.wert)) === JSON.stringify(wert))
     return option ? [[feld, option.wert]] : []
   })
