@@ -1,0 +1,30 @@
+[
+  {
+    "id": "microsoft-windows-11-home",
+    "kategorie": "betriebssystem",
+    "hersteller": "Microsoft",
+    "modell": "Windows 11 Home (USB-Stick, Deutsch)",
+    "preis": {
+      "cent": 14500,
+      "datum": "2026-12-29",
+      "haendler": "Microsoft Store Österreich",
+      "url": "https://www.microsoft.com/de-at/d/windows-11-home/dg7gmgf0krt0",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.microsoft.com/de-at/d/windows-11-home/dg7gmgf0krt0",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sprache"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sprache": "Deutsch"
+    }
+  }
+]

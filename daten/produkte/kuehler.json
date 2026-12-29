@@ -1,0 +1,40 @@
+[
+  {
+    "id": "arctic-freezer-36",
+    "kategorie": "kuehler",
+    "hersteller": "ARCTIC",
+    "modell": "Freezer 36",
+    "preis": {
+      "cent": 2529,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ARCTIC/Freezer-36-CPU-K%C3%BChler/html/product/100059506",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ARCTIC/Freezer-36-CPU-K%C3%BChler/html/product/100059506",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "sockel",
+          "hoeheMm",
+          "maxTdpW"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "sockel": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ],
+      "hoeheMm": 159,
+      "maxTdpW": 205
+    }
+  }
+]

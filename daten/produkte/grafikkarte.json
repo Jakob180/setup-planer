@@ -1,0 +1,196 @@
+[
+  {
+    "id": "gainward-rtx-3050-pegasus-6gb",
+    "kategorie": "grafikkarte",
+    "hersteller": "Gainward",
+    "modell": "GeForce RTX 3050 Pegasus 6 GB",
+    "preis": {
+      "cent": 31100,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Gainward/GeForce-RTX-3050-Pegasus-Grafikkarte/html/product/100151919",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Gainward/GeForce-RTX-3050-Pegasus-Grafikkarte/html/product/100151919",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "rtx-3050-6gb",
+      "vramGb": 6,
+      "laengeMm": 162,
+      "verbrauchW": 70,
+      "netzteilMinW": 300,
+      "anschluesse": [
+        {
+          "typ": "dvi",
+          "anzahl": 1
+        },
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "asus-dual-rtx-5060-oc",
+    "kategorie": "grafikkarte",
+    "hersteller": "ASUS",
+    "modell": "GeForce RTX 5060 DUAL OC Advanced 8 GB",
+    "preis": {
+      "cent": 55200,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/GeForce-RTX-5060-DUAL-OC-Edition-Advanced-8GB-Grafikkarte/html/product/100208072",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/GeForce-RTX-5060-DUAL-OC-Edition-Advanced-8GB-Grafikkarte/html/product/100208072",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "rtx-5060",
+      "vramGb": 8,
+      "laengeMm": 228,
+      "verbrauchW": 145,
+      "netzteilMinW": 550,
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "asus-dual-rtx-5070-oc",
+    "kategorie": "grafikkarte",
+    "hersteller": "ASUS",
+    "modell": "GeForce RTX 5070 DUAL OC 12 GB",
+    "preis": {
+      "cent": 94400,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/GeForce-RTX-5070-DUAL-OC-Grafikkarte/html/product/100132495",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/GeForce-RTX-5070-DUAL-OC-Grafikkarte/html/product/100132495",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "rgb",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": true,
+    "daten": {
+      "chip": "rtx-5070",
+      "vramGb": 12,
+      "laengeMm": 249,
+      "verbrauchW": 250,
+      "netzteilMinW": 750,
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "xfx-swift-rx-9070-xt-weiss",
+    "kategorie": "grafikkarte",
+    "hersteller": "XFX",
+    "modell": "Radeon RX 9070 XT Swift 16 GB",
+    "preis": {
+      "cent": 118900,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/XFX/Radeon-RX-9070-XT-Swift-Grafikkarte/html/product/100117826",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/XFX/Radeon-RX-9070-XT-Swift-Grafikkarte/html/product/100117826",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "vramGb",
+          "laengeMm",
+          "verbrauchW",
+          "netzteilMinW",
+          "anschluesse",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "chip": "rx-9070-xt",
+      "vramGb": 16,
+      "laengeMm": 325,
+      "verbrauchW": 304,
+      "netzteilMinW": 800,
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 3
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "cherry-stream-keyboard",
+    "kategorie": "tastatur",
+    "hersteller": "CHERRY",
+    "modell": "STREAM KEYBOARD",
+    "preis": {
+      "cent": 3269,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/CHERRY/STREAM-KEYBOARD-Tastatur/html/product/1585058",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/CHERRY/STREAM-KEYBOARD-Tastatur/html/product/1585058",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "verbindung",
+          "layout"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "verbindung": "kabel",
+      "layout": "Deutsch"
+    }
+  }
+]

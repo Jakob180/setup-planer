@@ -1,0 +1,81 @@
+[
+  {
+    "id": "cooler-master-elite-350",
+    "kategorie": "gehaeuse",
+    "hersteller": "Cooler Master",
+    "modell": "Elite 350 Black",
+    "preis": {
+      "cent": 3990,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Cooler-Master/Elite-350-Black-Tower-Geh%C3%A4use/html/product/100217896",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Cooler-Master/Elite-350-Black-Tower-Geh%C3%A4use/html/product/100217896",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "rgb",
+          "mainboardFormat",
+          "grafikkarteMaxMm",
+          "kuehlerMaxMm",
+          "netzteilFormat",
+          "netzteilMaxMm",
+          "volumenL"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": true,
+    "daten": {
+      "mainboardFormat": "µATX",
+      "grafikkarteMaxMm": 317,
+      "kuehlerMaxMm": 163,
+      "netzteilFormat": "ATX",
+      "netzteilMaxMm": 180,
+      "volumenL": 35
+    }
+  },
+  {
+    "id": "be-quiet-pure-base-501-airflow",
+    "kategorie": "gehaeuse",
+    "hersteller": "be quiet!",
+    "modell": "Pure Base 501 Airflow",
+    "preis": {
+      "cent": 6690,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/be-quiet/PURE-BASE-501-Airflow-Tower-Geh%C3%A4use/html/product/100074433",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/be-quiet/PURE-BASE-501-Airflow-Tower-Geh%C3%A4use/html/product/100074433",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "mainboardFormat",
+          "grafikkarteMaxMm",
+          "kuehlerMaxMm",
+          "netzteilFormat",
+          "netzteilMaxMm",
+          "volumenL"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "mainboardFormat": "ATX",
+      "grafikkarteMaxMm": 368,
+      "kuehlerMaxMm": 178,
+      "netzteilFormat": "ATX",
+      "netzteilMaxMm": 180,
+      "volumenL": 48
+    }
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "logitech-g203-lightsync",
+    "kategorie": "maus",
+    "hersteller": "Logitech",
+    "modell": "G203 LIGHTSYNC",
+    "preis": {
+      "cent": 2229,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech-Gaming/G203-LIGHTSYNC-Gaming-Maus/html/product/1639430",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech-Gaming/G203-LIGHTSYNC-Gaming-Maus/html/product/1639430",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "rgb",
+          "verbindung",
+          "dpi"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": true,
+    "daten": {
+      "verbindung": "kabel",
+      "dpi": 8000
+    }
+  }
+]

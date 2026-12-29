@@ -1,0 +1,66 @@
+[
+  {
+    "id": "intenso-mi500-500gb",
+    "kategorie": "ssd",
+    "hersteller": "Intenso",
+    "modell": "MI500 500 GB",
+    "preis": {
+      "cent": 9890,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Intenso/MI500-500-GB-SSD/html/product/100052958",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Intenso/MI500-500-GB-SSD/html/product/100052958",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "anschluss",
+          "gb",
+          "leseMbs"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "anschluss": "m2-pcie",
+      "gb": 500,
+      "leseMbs": 5300
+    }
+  },
+  {
+    "id": "kingston-nv3-1tb",
+    "kategorie": "ssd",
+    "hersteller": "Kingston",
+    "modell": "NV3 1 TB",
+    "preis": {
+      "cent": 15390,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Kingston/NV3-1-TB-SSD/html/product/100070710",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Kingston/NV3-1-TB-SSD/html/product/100070710",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "anschluss",
+          "gb",
+          "leseMbs"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "anschluss": "m2-pcie",
+      "gb": 1000,
+      "leseMbs": 6000
+    }
+  }
+]

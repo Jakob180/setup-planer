@@ -1,0 +1,159 @@
+[
+  {
+    "id": "asus-prime-h610m-a-wifi-d4",
+    "kategorie": "mainboard",
+    "hersteller": "ASUS",
+    "modell": "PRIME H610M-A WIFI D4",
+    "preis": {
+      "cent": 10800,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ASUS/PRIME-H610M-A-WIFI-D4-Mainboard/html/product/100020045",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ASUS/PRIME-H610M-A-WIFI-D4-Mainboard/html/product/100020045",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTyp",
+          "ramPlaetze",
+          "ramMaxGb",
+          "format",
+          "m2Plaetze",
+          "wlan",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sockel": "LGA1700",
+      "ramTyp": "DDR4",
+      "ramPlaetze": 2,
+      "ramMaxGb": 64,
+      "format": "µATX",
+      "m2Plaetze": 2,
+      "wlan": true,
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        },
+        {
+          "typ": "vga",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "gigabyte-b550m-x-aorus-elite-wifi7",
+    "kategorie": "mainboard",
+    "hersteller": "GIGABYTE",
+    "modell": "B550M X AORUS ELITE WIFI7",
+    "preis": {
+      "cent": 13590,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/GIGABYTE/B550M-X-AORUS-ELITE-WIFI7-Mainboard/html/product/100215500",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/GIGABYTE/B550M-X-AORUS-ELITE-WIFI7-Mainboard/html/product/100215500",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTyp",
+          "ramPlaetze",
+          "ramMaxGb",
+          "format",
+          "m2Plaetze",
+          "wlan",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sockel": "AM4",
+      "ramTyp": "DDR4",
+      "ramPlaetze": 4,
+      "ramMaxGb": 128,
+      "format": "µATX",
+      "m2Plaetze": 2,
+      "wlan": true,
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "dvi",
+          "anzahl": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "sapphire-pulse-b850m-wifi",
+    "kategorie": "mainboard",
+    "hersteller": "SAPPHIRE",
+    "modell": "PULSE B850M WIFI",
+    "preis": {
+      "cent": 15090,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/SAPPHIRE/PULSE-B850M-WIFI-Mainboard/html/product/100146180",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/SAPPHIRE/PULSE-B850M-WIFI-Mainboard/html/product/100146180",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTyp",
+          "ramPlaetze",
+          "ramMaxGb",
+          "format",
+          "m2Plaetze",
+          "wlan",
+          "bildAusgaenge"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "sockel": "AM5",
+      "ramTyp": "DDR5",
+      "ramPlaetze": 4,
+      "ramMaxGb": 256,
+      "format": "µATX",
+      "m2Plaetze": 2,
+      "wlan": true,
+      "bildAusgaenge": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ]
+    }
+  }
+]

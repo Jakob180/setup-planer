@@ -1,0 +1,176 @@
+[
+  {
+    "id": "amd-ryzen-5-5600",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 5 5600 (Boxed)",
+    "preis": {
+      "cent": 14490,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-5-5600-Prozessor/html/product/1831263",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-5-5600-Prozessor/html/product/1831263",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "tdpW",
+          "kerne",
+          "grafik",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-5-5600",
+      "sockel": "AM4",
+      "ramTypen": [
+        "DDR4"
+      ],
+      "tdpW": 65,
+      "maxW": null,
+      "kerne": 6,
+      "grafik": false,
+      "kuehlerDabei": true
+    }
+  },
+  {
+    "id": "amd-ryzen-5-9600x",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 5 9600X (Boxed)",
+    "preis": {
+      "cent": 17400,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-5-9600X-Prozessor/html/product/100065801",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-5-9600X-Prozessor/html/product/100065801",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "tdpW",
+          "kerne",
+          "grafik",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-5-9600x",
+      "sockel": "AM5",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "tdpW": 65,
+      "maxW": null,
+      "kerne": 6,
+      "grafik": true,
+      "kuehlerDabei": false
+    }
+  },
+  {
+    "id": "amd-ryzen-7-7800x3d",
+    "kategorie": "cpu",
+    "hersteller": "AMD",
+    "modell": "Ryzen 7 7800X3D (Boxed)",
+    "preis": {
+      "cent": 29900,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AMD/Ryzen-7-7800X3D-Prozessor/html/product/1898270",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AMD/Ryzen-7-7800X3D-Prozessor/html/product/1898270",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "tdpW",
+          "kerne",
+          "grafik",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "ryzen-7-7800x3d",
+      "sockel": "AM5",
+      "ramTypen": [
+        "DDR5"
+      ],
+      "tdpW": 120,
+      "maxW": null,
+      "kerne": 8,
+      "grafik": true,
+      "kuehlerDabei": false
+    }
+  },
+  {
+    "id": "intel-core-i3-14100",
+    "kategorie": "cpu",
+    "hersteller": "Intel",
+    "modell": "Core i3-14100 (Boxed)",
+    "preis": {
+      "cent": 14190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Intel/Core-i3-14100-Prozessor/html/product/100029711",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Intel/Core-i3-14100-Prozessor/html/product/100029711",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "sockel",
+          "ramTypen",
+          "tdpW",
+          "maxW",
+          "kerne",
+          "grafik",
+          "kuehlerDabei",
+          "chip"
+        ]
+      }
+    ],
+    "farbe": null,
+    "rgb": null,
+    "daten": {
+      "chip": "core-i3-14100",
+      "sockel": "LGA1700",
+      "ramTypen": [
+        "DDR4",
+        "DDR5"
+      ],
+      "tdpW": 60,
+      "maxW": 110,
+      "kerne": 4,
+      "grafik": true,
+      "kuehlerDabei": true
+    }
+  }
+]

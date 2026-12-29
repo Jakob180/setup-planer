@@ -1,0 +1,93 @@
+import { expect, test } from 'vitest'
+import { antwortenSchema, leeresProdukt, produktSchema, setupSchema } from '../src/logik/modell'
+
+const netzteil = {
+  id: 'netzteil-test',
+  kategorie: 'netzteil',
+  hersteller: 'Test',
+  modell: 'N 550',
+  preis: { cent: 5690, datum: '2026-12-29', haendler: 'Shop', url: 'https://example.com/n', lieferbar: true },
+  quellen: [{ url: 'https://example.com/n', abgerufen: '2026-12-29', felder: ['watt'] }],
+  farbe: null,
+  rgb: null,
+  daten: { watt: 550, format: 'ATX', laengeMm: null, effizienz: null },
+}
+
+test('fehlende technische Daten sind erlaubt und bleiben null', () => {
+  const p = produktSchema.parse(netzteil)
+  expect(p.kategorie === 'netzteil' && p.daten.laengeMm).toBeNull()
+})
+
+test('ein Produkt ohne belegten Preis ist erlaubt', () => {
+  expect(produktSchema.parse({ ...netzteil, preis: null }).preis).toBeNull()
+})
+
+test('ein Preis ohne Quelle wird abgelehnt', () => {
+  const { url: _, ...ohneUrl } = netzteil.preis
+  expect(produktSchema.safeParse({ ...netzteil, preis: ohneUrl }).success).toBe(false)
+})
+
+test('ein Preis ohne Datum wird abgelehnt', () => {
+  const { datum: _, ...ohneDatum } = netzteil.preis
+  expect(produktSchema.safeParse({ ...netzteil, preis: ohneDatum }).success).toBe(false)
+})
+
+test('Tippfehler in technischen Feldern fallen auf', () => {
+  expect(produktSchema.safeParse({ ...netzteil, daten: { ...netzteil.daten, wat: 550 } }).success).toBe(false)
+})
+
+test('eine unbekannte Kategorie wird abgelehnt', () => {
+  expect(produktSchema.safeParse({ ...netzteil, kategorie: 'toaster' }).success).toBe(false)
+})
+
+test('ein vorhandenes Teil startet mit lauter unbekannten Werten und nimmt bekannte auf', () => {
+  const ram = leeresProdukt('ram', 'Mein RAM', { typ: 'DDR4' })
+  expect(ram.daten).toEqual({ typ: 'DDR4', module: null, gbProModul: null, gbGesamt: null, mts: null })
+  expect(ram.preis).toBeNull()
+})
+
+const antworten = {
+  budgetCent: 150000,
+  umfang: ['pc', 'monitor'],
+  vorhanden: [],
+  zwecke: ['gaming'],
+  gaming: { spiele: ['cs2'], aufloesung: 'fhd', zielFps: 144, grafik: 'mittel' },
+  office: null,
+  vorlieben: { leise: false, klein: false, rgb: 'egal', farbe: 'egal', wlan: true },
+}
+
+test('Gaming braucht Angaben zu den Spielen', () => {
+  expect(antwortenSchema.safeParse(antworten).success).toBe(true)
+  expect(antwortenSchema.safeParse({ ...antworten, gaming: null }).success).toBe(false)
+  expect(antwortenSchema.safeParse({ ...antworten, gaming: { ...antworten.gaming, spiele: [] } }).success).toBe(false)
+})
+
+test('ohne Zweck oder ohne Umfang sind die Antworten unvollständig', () => {
+  expect(antwortenSchema.safeParse({ ...antworten, zwecke: [] }).success).toBe(false)
+  expect(antwortenSchema.safeParse({ ...antworten, umfang: [] }).success).toBe(false)
+})
+
+test('private Kaufdaten stehen getrennt von den übrigen Angaben einer Position', () => {
+  const setup = setupSchema.parse({
+    version: 1,
+    id: 's1',
+    name: 'Mein Setup',
+    budgetCent: 150000,
+    antworten,
+    positionen: [
+      {
+        id: 'p1',
+        kategorie: 'netzteil',
+        menge: 1,
+        teil: { art: 'katalog', produktId: 'netzteil-test' },
+        status: 'will',
+        fixiert: false,
+        begruendung: 'Reicht mit Reserve.',
+        privat: { bezahltCent: 5000, kaufdatum: null, haendler: null, garantieEnde: null, notiz: 'geheim' },
+      },
+    ],
+  })
+  const { privat, ...oeffentlich } = setup.positionen[0]!
+  expect(privat?.notiz).toBe('geheim')
+  expect(JSON.stringify(oeffentlich)).not.toContain('geheim')
+})

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "teamgroup-vulcan-z-16gb-ddr4-3200",
+    "kategorie": "ram",
+    "hersteller": "Team Group",
+    "modell": "Vulcan Z 16 GB DDR4-3200 (2 × 8 GB)",
+    "preis": {
+      "cent": 13190,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Team-Group/DIMM-16-GB-DDR4-3200-2x-8-GB-Dual-Kit-Arbeitsspeicher/html/product/1780731",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Team-Group/DIMM-16-GB-DDR4-3200-2x-8-GB-Dual-Kit-Arbeitsspeicher/html/product/1780731",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "typ",
+          "module",
+          "gbProModul",
+          "gbGesamt",
+          "mts"
+        ]
+      }
+    ],
+    "farbe": "grau",
+    "rgb": null,
+    "daten": {
+      "typ": "DDR4",
+      "module": 2,
+      "gbProModul": 8,
+      "gbGesamt": 16,
+      "mts": 3200
+    }
+  },
+  {
+    "id": "gskill-ripjaws-v-32gb-ddr4-3200",
+    "kategorie": "ram",
+    "hersteller": "G.Skill",
+    "modell": "Ripjaws V 32 GB DDR4-3200 (2 × 16 GB)",
+    "preis": {
+      "cent": 25100,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/G-Skill/DIMM-32-GB-DDR4-3200-2x-16-GB-Dual-Kit-Arbeitsspeicher/html/product/1230516",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/G-Skill/DIMM-32-GB-DDR4-3200-2x-16-GB-Dual-Kit-Arbeitsspeicher/html/product/1230516",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "typ",
+          "module",
+          "gbProModul",
+          "gbGesamt",
+          "mts"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "typ": "DDR4",
+      "module": 2,
+      "gbProModul": 16,
+      "gbGesamt": 32,
+      "mts": 3200
+    }
+  },
+  {
+    "id": "adata-premier-16gb-ddr5-5600",
+    "kategorie": "ram",
+    "hersteller": "ADATA",
+    "modell": "Premier 16 GB DDR5-5600 (2 × 8 GB)",
+    "preis": {
+      "cent": 30500,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/ADATA/DIMM-16-GB-DDR5-5600-2x-8-GB-Dual-Kit-Arbeitsspeicher/html/product/1907689",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/ADATA/DIMM-16-GB-DDR5-5600-2x-8-GB-Dual-Kit-Arbeitsspeicher/html/product/1907689",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "typ",
+          "module",
+          "gbProModul",
+          "gbGesamt",
+          "mts"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "typ": "DDR5",
+      "module": 2,
+      "gbProModul": 8,
+      "gbGesamt": 16,
+      "mts": 5600
+    }
+  },
+  {
+    "id": "patriot-viper-venom-32gb-ddr5-6000",
+    "kategorie": "ram",
+    "hersteller": "Patriot",
+    "modell": "Viper Venom 32 GB DDR5-6000 (2 × 16 GB)",
+    "preis": {
+      "cent": 52600,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Patriot/DIMM-32-GB-DDR5-6000-2x-16-GB-Dual-Kit-Arbeitsspeicher/html/product/100063948",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Patriot/DIMM-32-GB-DDR5-6000-2x-16-GB-Dual-Kit-Arbeitsspeicher/html/product/100063948",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "typ",
+          "module",
+          "gbProModul",
+          "gbGesamt",
+          "mts"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "typ": "DDR5",
+      "module": 2,
+      "gbProModul": 16,
+      "gbGesamt": 32,
+      "mts": 6000
+    }
+  }
+]

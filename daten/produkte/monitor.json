@@ -1,0 +1,198 @@
+[
+  {
+    "id": "msi-pro-mp245pg",
+    "kategorie": "monitor",
+    "hersteller": "MSI",
+    "modell": "PRO MP245PG",
+    "preis": {
+      "cent": 8900,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/MSI/PRO-MP245PG-LED-Monitor/html/product/100098774",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/MSI/PRO-MP245PG-LED-Monitor/html/product/100098774",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "aufloesung",
+          "hz",
+          "panel",
+          "anschluesse",
+          "hoehenverstellbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 23.8,
+      "aufloesung": "fhd",
+      "hz": 100,
+      "panel": "IPS",
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        },
+        {
+          "typ": "vga",
+          "anzahl": 1
+        }
+      ],
+      "hoehenverstellbar": true
+    }
+  },
+  {
+    "id": "aoc-24g50f",
+    "kategorie": "monitor",
+    "hersteller": "AOC",
+    "modell": "24G50F",
+    "preis": {
+      "cent": 11490,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/AOC/24G50F-Gaming-Monitor/html/product/100215151",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/AOC/24G50F-Gaming-Monitor/html/product/100215151",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "aufloesung",
+          "hz",
+          "panel",
+          "anschluesse",
+          "hoehenverstellbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 23.8,
+      "aufloesung": "fhd",
+      "hz": 144,
+      "panel": "IPS",
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ],
+      "hoehenverstellbar": false
+    }
+  },
+  {
+    "id": "samsung-odyssey-g50f-27",
+    "kategorie": "monitor",
+    "hersteller": "Samsung",
+    "modell": "Odyssey G5 G50F (S27FG502EU)",
+    "preis": {
+      "cent": 15390,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Samsung/Odyssey-S27FG502EU-G50F-Gaming-Monitor/html/product/100173872",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Samsung/Odyssey-S27FG502EU-G50F-Gaming-Monitor/html/product/100173872",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "aufloesung",
+          "hz",
+          "panel",
+          "anschluesse",
+          "hoehenverstellbar"
+        ]
+      }
+    ],
+    "farbe": "schwarz",
+    "rgb": null,
+    "daten": {
+      "zoll": 27,
+      "aufloesung": "wqhd",
+      "hz": 180,
+      "panel": "IPS",
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 1
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ],
+      "hoehenverstellbar": true
+    }
+  },
+  {
+    "id": "gigabyte-m27up-ice",
+    "kategorie": "monitor",
+    "hersteller": "GIGABYTE",
+    "modell": "M27UP ICE",
+    "preis": {
+      "cent": 30600,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/GIGABYTE/M27UP-ICE-Gaming-Monitor/html/product/100162128",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/GIGABYTE/M27UP-ICE-Gaming-Monitor/html/product/100162128",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "zoll",
+          "aufloesung",
+          "hz",
+          "panel",
+          "anschluesse",
+          "hoehenverstellbar"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "zoll": 27,
+      "aufloesung": "uhd",
+      "hz": 160,
+      "panel": "SS-IPS",
+      "anschluesse": [
+        {
+          "typ": "hdmi",
+          "anzahl": 2
+        },
+        {
+          "typ": "displayport",
+          "anzahl": 1
+        }
+      ],
+      "hoehenverstellbar": true
+    }
+  }
+]

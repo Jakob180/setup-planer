@@ -1,0 +1,33 @@
+[
+  {
+    "id": "logitech-h390",
+    "kategorie": "headset",
+    "hersteller": "Logitech",
+    "modell": "H390",
+    "preis": {
+      "cent": 3969,
+      "datum": "2026-12-29",
+      "haendler": "ALTERNATE Österreich",
+      "url": "https://www.alternate.at/Logitech/H390-Headset/html/product/100065844",
+      "lieferbar": true
+    },
+    "quellen": [
+      {
+        "url": "https://www.alternate.at/Logitech/H390-Headset/html/product/100065844",
+        "abgerufen": "2026-12-29",
+        "felder": [
+          "preis",
+          "farbe",
+          "anschluss",
+          "mikrofon"
+        ]
+      }
+    ],
+    "farbe": "weiß",
+    "rgb": null,
+    "daten": {
+      "anschluss": "usb",
+      "mikrofon": true
+    }
+  }
+]
