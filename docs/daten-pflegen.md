@@ -15,7 +15,9 @@ Nach 30 Tagen zeigt die Seite beim Produkt einen Hinweis.
 2. Alle Werte von der Hersteller- oder Shopseite übernehmen, Unbelegtes auf `null`
 3. In `quellen` steht zu jeder Seite, welche `felder` von dort stammen. Fehlt eine Quelle, schlägt der Test fehl
 4. Neue Grafikkarte oder neuer Prozessor: Der `chip` muss auch in `daten/fps/grafikkarten.json` oder
-   `prozessoren.json` stehen, sonst gibt es keine FPS. Prozessoren ohne Eintrag werden fürs Gaming nicht empfohlen
+   `prozessoren.json` stehen, sonst gibt es keine FPS. Prozessoren ohne Eintrag werden fürs Gaming nicht empfohlen.
+   Alles mit Messdaten gehört auch in die Auswahlliste für eigene Teile, `src/logik/eigen/eckdaten.ts`. Ein Test
+   vergleicht beide
 5. Der Test „genau 30 Produkte“ in `tests/daten.test.ts` muss mitwachsen
 
 Keine Preise von Preisvergleichsseiten. Der Test lehnt bekannte Adressen ab.

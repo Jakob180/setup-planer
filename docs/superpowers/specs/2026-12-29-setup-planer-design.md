@@ -18,13 +18,16 @@ Sprache Deutsch, Preise in Euro für Österreich.
 
 ## Phasen
 1. Datenmodell, 30 Produkte, Assistent für Gaming und Office, Ergebnisseite, Veröffentlichung
-2. Baukasten mit Kompatibilitätsprüfung
-3. Mein Setup: Speichern, Status, Teilen
+2. Übersicht als Startseite, Baukasten mit Kompatibilitätsprüfung, jetziges Setup mit Wert
+3. Mein Setup: mehrere Setups, Status, Teilen
 4. Restliche Zwecke, 100 Produkte, Vergleich, Upgrade-Planer
 
 **Neuer Wunsch (29.12.2026):** „Man soll sein aktuelles Setup eintragen können mit PC-Specs, dass man sieht,
-was das wert wäre.“ Braucht die Teileauswahl aus Phase 2 und eine belegte Grundlage für Gebrauchtpreise.
-Weg und Zeitpunkt klären wir vor Phase 2.
+was das wert wäre.“ In Phase 2 gebaut. Für Gebrauchtpreise gibt es keine belegbare freie Quelle, deshalb trägt man
+den Wert selbst ein und bekommt Suchlinks zum Nachschauen.
+
+**Neue Wünsche (29.12.2026), später:** aktuelle Preise über das offizielle Partnerprogramm von Geizhals (automatisches
+Auslesen verbieten die AGB) und eine weniger statische Oberfläche.
 
 Nach jeder Phase: Tests laufen lassen, erklären, wie man es ausprobiert, und stoppen.
 

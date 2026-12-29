@@ -5,7 +5,13 @@ Preisen in Euro für Österreich.
 
 **Ausprobieren:** https://jakob180.github.io/setup-planer/
 
-Stand: Phase 1 von 4. Der Assistent plant Gaming und Office aus 30 Produkten. Baukasten, „Mein Setup“ und weitere
+Stand: Phase 2 von 4.
+
+- **Mein Plan:** jedes Teil selbst wählen, tauschen oder eintragen. Preis, Kompatibilität und FPS rechnen sofort mit
+- **Jetziges Setup:** eintragen, was du hast, und sehen, ob es passt, was es kann und was es wert ist
+- **Assistent:** ein paar Fragen beantworten, dann füllt er den Plan passend zum Budget (Gaming und Office)
+
+Der Katalog hat erst 30 Produkte, alles andere lässt sich selbst eintragen. Mehrere Setups, Status, Teilen und weitere
 Zwecke folgen.
 
 ## Auf dem eigenen Rechner

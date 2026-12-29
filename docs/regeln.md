@@ -64,9 +64,24 @@ weniger, bleibt das Geld übrig. Das Budget wird nie überschritten.
 - **Günstiger:** der Tausch, der je gespartem Euro am wenigsten Punkte kostet
 - **Stärker:** der Tausch, der je Euro Aufpreis am meisten bringt. Leistung über dem Ziel zählt hier auch, mit
   abnehmender Wirkung. Das Budget darf überschritten werden, die Seite zeigt es dann rot an
+- Beide sehen nur Plätze an, die im Plan besetzt sind. Was du entfernst, kommt nicht von selbst zurück
 - CPU, Mainboard und RAM können gemeinsam wechseln. Passt danach Kühler, Gehäuse oder Netzteil nicht mehr, kommt
   das billigste passende dazu
+
+### Festgelegte Teile
+Quelle im Code: `src/logik/empfehlung/feste.ts`
+
+Fest sind Teile, die du selbst gewählt oder festgelegt hast, und Teile, die du schon besitzt. Assistent, „Günstiger“,
+„Stärker“ und „Rest passend neu planen“ lassen sie stehen und suchen nur für die übrigen Plätze. Ihr Preis zählt zum
+Budget, vorhandene Teile kosten nichts. Passt ein festes Teil zu nichts im Katalog, sagt die Seite, welches es ist.
 
 ## 5. Budget reicht nicht
 Die Seite zeigt das günstigste Setup, das alle Anforderungen erfüllt, den Fehlbetrag und für jede mögliche
 Streichung, wie viel sie spart und ob das allein reicht.
+
+## 6. Wert des jetzigen Setups
+Quelle im Code: `src/logik/bauen/bestand.ts`
+
+Die Seite schätzt keine Gebrauchtpreise, dafür fehlt eine belegbare Quelle. Die Summe besteht aus den Beträgen, die du
+selbst einträgst. Zum Nachschauen führt je ein Link zur Suche bei willhaben und zu verkauften Artikeln bei eBay. Steht
+das Teil im Katalog, siehst du daneben den heutigen Neupreis.
