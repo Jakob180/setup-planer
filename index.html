@@ -4,7 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Plane dein komplettes Setup: PC, Monitor und Zubehör, passend zu Budget und Zweck. Preise in Euro für Österreich." />
+    <meta name="theme-color" content="#edf2ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d3b2d" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./symbol.svg" />
     <title>Setup-Planer</title>
+    <script>
+      // Vor dem ersten Bild, damit die Seite nicht kurz im falschen Farbschema aufblitzt.
+      try {
+        document.documentElement.dataset.thema = JSON.parse(localStorage.getItem('setup-planer:v1:thema')) ?? 'auto'
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="app"></div>

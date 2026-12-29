@@ -57,3 +57,8 @@ test.each(katalog)('$id: ein ganzer Satz ohne Lücken', (p) => {
     expect(s).not.toMatch(/null|undefined|NaN/)
   }
 })
+
+test('Windows wird mit seiner Sprache begründet', () => {
+  const windows = katalog.find((p) => p.kategorie === 'betriebssystem')!
+  expect(satz(gamingAntworten, windows.id)).toBe('Ein selbst gebauter PC kommt ohne Betriebssystem. Sprache: Deutsch.')
+})

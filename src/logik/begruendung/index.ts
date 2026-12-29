@@ -20,7 +20,7 @@ export function begruende(p: Produkt, z: Zusammenhang): string {
     case 'tastatur': return `Layout ${p.daten.layout ?? 'nicht angegeben'}, ${p.daten.verbindung === 'kabel' ? 'per Kabel angeschlossen und damit ohne Akku' : 'kabellos'}.`
     case 'maus': return `${p.daten.verbindung === 'kabel' ? 'Per Kabel angeschlossen und damit ohne Akku' : 'Kabellos'}${p.daten.dpi ? `, Abtastung bis ${zahl(p.daten.dpi)} dpi` : ''}.`
     case 'headset': return `Kopfhörer${p.daten.mikrofon ? ' und Mikrofon' : ''} in einem${p.daten.anschluss === 'usb' ? ', Anschluss per USB' : ''}.`
-    case 'betriebssystem': return `Ein selbst gebauter PC kommt ohne Betriebssystem, deshalb ist es extra eingeplant${p.daten.sprache ? ` (${p.daten.sprache})` : ''}.`
+    case 'betriebssystem': return `Ein selbst gebauter PC kommt ohne Betriebssystem.${p.daten.sprache ? ` Sprache: ${p.daten.sprache}.` : ''}`
   }
 }
 

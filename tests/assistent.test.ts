@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { alsAntworten, ECKDATEN, entwurfSchema, leererEntwurf, leseEuro, pruefeSchritt, schritte, type Entwurf } from '../src/logik/assistent'
+import { alsAntworten, ECKDATEN, entwurfSchema, leererEntwurf, leseEuro, mitAntworten, pruefeSchritt, schritte, type Entwurf } from '../src/logik/assistent'
 import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
 import { antwortenSchema, KATEGORIEN, produktSchema } from '../src/logik/modell'
@@ -85,4 +85,16 @@ test('zu jedem auswählbaren Prozessor und jeder Grafikkarte gibt es Messdaten',
   const chips = (k: 'cpu' | 'grafikkarte') => ECKDATEN[k]!.find((f) => f.feld === 'chip')!.optionen!.map((o) => o.wert)
   expect(chips('cpu').toSorted()).toEqual(fpsTabellen.prozessoren.map((p) => p.chip).toSorted())
   expect(chips('grafikkarte').toSorted()).toEqual(fpsTabellen.karten.map((p) => p.chip).toSorted())
+})
+
+test('eine übernommene Streichung landet auch im Assistenten, der Rest bleibt stehen', () => {
+  const vorher: Entwurf = { ...gaming({ aufloesung: 'uhd' }), umfang: ['pc', 'monitor', 'headset'] }
+  const antworten = { ...alsAntworten(vorher)!, umfang: ['pc' as const], gaming: { ...vorher.gaming, aufloesung: 'fhd' as const } }
+  const nachher = mitAntworten(vorher, antworten)
+  expect(nachher).toEqual({ ...vorher, umfang: ['pc'], gaming: { ...vorher.gaming, aufloesung: 'fhd' } })
+  expect(alsAntworten(nachher)).toEqual(antworten)
+})
+
+test('ein erhöhtes Budget steht danach auch im Eingabefeld', () => {
+  expect(mitAntworten(gaming(), { ...alsAntworten(gaming())!, budgetCent: 124907 }).budget).toBe('1.249,07')
 })

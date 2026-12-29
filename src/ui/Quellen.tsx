@@ -1,0 +1,77 @@
+import { fpsTabellen } from '../fps-daten'
+import { katalog } from '../katalog'
+import { AUFLOESUNG_NAMEN, KATEGORIEN, KATEGORIE_NAMEN, euro } from '../logik/modell'
+import { FELD_NAMEN, datum, titelVon } from './format'
+
+const seite = (url: string) => new URL(url).hostname.replace('www.', '')
+
+export function Quellen() {
+  const spiel = (id: string) => fpsTabellen.spiele.find((s) => s.id === id)?.name ?? id
+  const karte = (chip: string) => fpsTabellen.karten.find((k) => k.chip === chip)?.name ?? chip
+  return (
+    <div className="quellen">
+      <h1 tabIndex={-1}>Daten und Quellen</h1>
+      <p>
+        Der Katalog hat {katalog.length} Produkte. Preise und technische Daten stammen von der Produktseite im jeweiligen Shop und tragen das Datum, an dem wir sie abgelesen haben. Was dort nicht stand, bleibt leer und gilt bei der Prüfung als „nicht prüfbar“.
+      </p>
+
+      <h2>Produkte</h2>
+      {KATEGORIEN.map((k) => (
+        <details key={k}>
+          <summary>{KATEGORIE_NAMEN[k]} ({katalog.filter((p) => p.kategorie === k).length})</summary>
+          <ul className="produkte">
+            {katalog.filter((p) => p.kategorie === k).map((p) => {
+              const leer = Object.entries({ ...p.daten, farbe: p.farbe, rgb: p.rgb }).filter(([, wert]) => wert === null).map(([feld]) => FELD_NAMEN[feld] ?? feld)
+              return (
+                <li key={p.id}>
+                  <strong>{titelVon(p)}</strong>
+                  <span>{p.preis ? <>{euro(p.preis.cent)} am {datum(p.preis.datum)} bei <a href={p.preis.url} target="_blank" rel="noreferrer">{p.preis.haendler}</a></> : 'Kein belegter Preis'}</span>
+                  {leer.length > 0 && <span className="leise">Nicht angegeben: {leer.join(', ')}</span>}
+                </li>
+              )
+            })}
+          </ul>
+        </details>
+      ))}
+
+      <h2>So schätzen wir die FPS</h2>
+      <p>Die langsamste Stelle bestimmt, wie flüssig ein Spiel läuft. Deshalb rechnen wir drei Grenzen aus und nehmen die kleinste:</p>
+      <ol>
+        <li>Was schafft die Grafikkarte? Gibt es eine Messung mit genau dieser Karte und Einstellung, gilt sie mit 10 Prozent Spielraum. Sonst rechnen wir von einer ähnlichen Karte um, mit 20 bis 30 Prozent Spielraum.</li>
+        <li>Was schafft der Prozessor? Dafür nehmen wir gemessene Höchstwerte oder rechnen sie über die Spieleleistung um.</li>
+        <li>Begrenzt das Spiel selbst? GTA V läuft in der neuen Fassung (Enhanced) nie über rund 160 FPS, in der alten nie über rund 188. Wir rechnen mit dem kleineren Wert.</li>
+      </ol>
+      <p>Gibt es nur Messungen mit anderen Einstellungen, zeigen wir einen breiten Rahmen. Ohne Messung gibt es keine Zahl. Treiber, Spielversion und Spielszene können das Ergebnis trotzdem deutlich verschieben.</p>
+
+      <details>
+        <summary>Alle {fpsTabellen.messungen.length} Messwerte</summary>
+        <div className="tabelle" tabIndex={0} role="region" aria-label="Tabelle der Messwerte">
+          <table>
+            <thead><tr><th>Spiel</th><th>Auflösung</th><th>Einstellung</th><th>Grafikkarte</th><th>FPS</th><th>Quelle</th></tr></thead>
+            <tbody>
+              {fpsTabellen.messungen.map((m) => (
+                <tr key={`${m.spiel}${m.aufloesung}${m.grafik}${m.chip}${m.fps}`}>
+                  <td>{spiel(m.spiel)}</td><td>{AUFLOESUNG_NAMEN[m.aufloesung]}</td><td>{m.einstellung}</td><td>{karte(m.chip)}</td>
+                  <td title={m.hinweis ?? undefined}>{m.art === 'mindestens' && 'mind. '}{m.fps}</td><td><a href={m.quelle} target="_blank" rel="noreferrer">{seite(m.quelle)}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details>
+        <summary>Leistungsvergleich der Karten und Prozessoren</summary>
+        <p>
+          Karten: <a href={fpsTabellen.indexQuellen!.karten} target="_blank" rel="noreferrer">{seite(fpsTabellen.indexQuellen!.karten)}</a>. Prozessoren: <a href={fpsTabellen.indexQuellen!.prozessoren} target="_blank" rel="noreferrer">{seite(fpsTabellen.indexQuellen!.prozessoren)}</a>.
+        </p>
+        <p>Diese Werte haben wir selbst abgeleitet:</p>
+        <ul>
+          {[...fpsTabellen.karten, ...fpsTabellen.prozessoren].flatMap((x) => (x.abgeleitet ? [<li key={x.chip}><strong>{x.name}</strong>: {x.abgeleitet.erklaerung} <a href={x.abgeleitet.quelle} target="_blank" rel="noreferrer">Quelle</a></li>] : []))}
+        </ul>
+      </details>
+
+      <h2>So entsteht die Empfehlung</h2>
+      <p>Feste Regeln, keine KI. Gesucht wird die Kombination mit dem meisten Nutzen in deinem Budget. Teile, die nicht zusammenpassen, sind ausgeschlossen. Bringt ein Aufpreis kaum etwas, bleibt das Geld übrig. Alle Regeln und Gewichte stehen im <a href="https://github.com/Jakob180/setup-planer/blob/main/docs/regeln.md">Regelwerk</a>.</p>
+    </div>
+  )
+}

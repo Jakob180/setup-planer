@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest'
-import { antwortenSchema, leeresProdukt, produktSchema, setupSchema } from '../src/logik/modell'
+import { describe, expect, test } from 'vitest'
+import { antwortenSchema, euro, festeEinheiten, leeresProdukt, produktSchema, setupSchema } from '../src/logik/modell'
 
 const netzteil = {
   id: 'netzteil-test',
@@ -90,4 +90,17 @@ test('private Kaufdaten stehen getrennt von den übrigen Angaben einer Position'
   const { privat, ...oeffentlich } = setup.positionen[0]!
   expect(privat?.notiz).toBe('geheim')
   expect(JSON.stringify(oeffentlich)).not.toContain('geheim')
+})
+
+describe('Beträge und Einheiten brechen nicht um', () => {
+  test('das Euro-Zeichen hängt mit geschütztem Leerzeichen am Betrag', () => {
+    expect(euro(168907)).toBe('1.689,07 €')
+    expect(euro(0)).toBe('0,00 €')
+  })
+
+  test('Einheiten hängen an ihrer Zahl, andere Wörter nicht', () => {
+    expect(festeEinheiten('höchstens rund 308 W, dieses Netzteil liefert 550 W und mehr')).toBe('höchstens rund 308 W, dieses Netzteil liefert 550 W und mehr')
+    expect(festeEinheiten('32 GB DDR5-6000 (2 × 16 GB)')).toBe('32 GB DDR5-6000 (2 × 16 GB)')
+    expect(festeEinheiten('2 Plätze, 6 Kerne, 24 Watt')).toBe('2 Plätze, 6 Kerne, 24 Watt')
+  })
 })

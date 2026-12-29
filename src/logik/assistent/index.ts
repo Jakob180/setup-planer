@@ -85,3 +85,16 @@ export function alsAntworten(e: Entwurf, katalog: Produkt[] = []): Antworten | n
     vorlieben: e.vorlieben,
   }).data ?? null
 }
+
+/** Überträgt geänderte Antworten zurück in den Entwurf, z. B. nach einer übernommenen Streichung. */
+export function mitAntworten(e: Entwurf, a: Antworten): Entwurf {
+  return {
+    ...e,
+    budget: leseEuro(e.budget) === a.budgetCent ? e.budget : (a.budgetCent / 100).toLocaleString('de-DE', { minimumFractionDigits: a.budgetCent % 100 ? 2 : 0 }),
+    umfang: a.umfang,
+    zwecke: a.zwecke,
+    gaming: a.gaming ?? e.gaming,
+    office: a.office ?? e.office,
+    vorlieben: a.vorlieben,
+  }
+}
