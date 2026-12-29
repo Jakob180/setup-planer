@@ -1,0 +1,6 @@
+{
+  // Prüft nur die Logik, absichtlich ohne DOM: window, document und localStorage gibt es hier nicht.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": [], "jsx": "preserve" },
+  "include": ["src/logik"]
+}
