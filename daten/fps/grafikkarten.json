@@ -1,0 +1,74 @@
+{
+  "quelle": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+  "abgerufen": "2026-12-29",
+  "erklaerung": "Leistung in Spielen in Prozent der schnellsten Karte, getrennt nach Auflösung.",
+  "karten": [
+    {
+      "chip": "rx-9070-xt",
+      "name": "Radeon RX 9070 XT",
+      "fhd": 76.9,
+      "wqhd": 69.7,
+      "uhd": 59.4,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-5070-ti",
+      "name": "GeForce RTX 5070 Ti",
+      "fhd": 76.2,
+      "wqhd": 69.8,
+      "uhd": 61.9,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-5070",
+      "name": "GeForce RTX 5070",
+      "fhd": 65.1,
+      "wqhd": 57.6,
+      "uhd": 49.0,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-5060",
+      "name": "GeForce RTX 5060",
+      "fhd": 43.4,
+      "wqhd": 35.8,
+      "uhd": 19.6,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-5050",
+      "name": "GeForce RTX 5050",
+      "fhd": 34.0,
+      "wqhd": 27.1,
+      "uhd": 15.4,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3060",
+      "name": "GeForce RTX 3060 12 GB",
+      "fhd": 30.2,
+      "wqhd": 25.0,
+      "uhd": 20.0,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3050-8gb",
+      "name": "GeForce RTX 3050 8 GB",
+      "fhd": 21.9,
+      "wqhd": 17.8,
+      "uhd": 11.4,
+      "abgeleitet": null
+    },
+    {
+      "chip": "rtx-3050-6gb",
+      "name": "GeForce RTX 3050 6 GB",
+      "fhd": 18.0,
+      "wqhd": 14.6,
+      "uhd": 9.3,
+      "abgeleitet": {
+        "erklaerung": "RTX 3050 8 GB mal 0,82, weil die 6-GB-Version im Test 18 Prozent langsamer war.",
+        "quelle": "https://www.techspot.com/review/2816-nvidia-geforce-rtx-3050-6gb/"
+      }
+    }
+  ]
+}

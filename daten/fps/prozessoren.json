@@ -1,0 +1,62 @@
+{
+  "quelle": "https://www.techspot.com/review/2915-amd-ryzen-7-9800x3d/",
+  "abgerufen": "2026-12-29",
+  "erklaerung": "Spieleleistung in Prozent des Ryzen 7 9800X3D (Schnitt aus 14 Spielen, Full HD).",
+  "prozessoren": [
+    {
+      "chip": "ryzen-7-9800x3d",
+      "name": "Ryzen 7 9800X3D",
+      "index": 100,
+      "grenzen": {
+        "cs2": 668,
+        "valorant": 697,
+        "fortnite": 733,
+        "cyberpunk": 219
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-7-7800x3d",
+      "name": "Ryzen 7 7800X3D",
+      "index": 89.8,
+      "grenzen": {
+        "cs2": 592,
+        "cyberpunk": 202
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-5-9600x",
+      "name": "Ryzen 5 9600X",
+      "index": 73.7,
+      "grenzen": {
+        "cs2": 521,
+        "cyberpunk": 154
+      },
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-5-7600x",
+      "name": "Ryzen 5 7600X",
+      "index": 72.7,
+      "grenzen": {},
+      "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-5-5600",
+      "name": "Ryzen 5 5600",
+      "index": 62.9,
+      "grenzen": {},
+      "abgeleitet": {
+        "erklaerung": "Aus einem zweiten Test umgerechnet: Mit derselben Grafikkarte 116 statt 134 FPS beim Ryzen 5 7600, also Index des 7600X mal 0,87.",
+        "quelle": "https://www.techspot.com/review/3193-gpu-for-budget-pc-scaling-test/"
+      }
+    }
+  ],
+  "grenzenQuellen": {
+    "cs2": "https://www.techspot.com/review/2915-amd-ryzen-7-9800x3d/",
+    "cyberpunk": "https://www.techspot.com/review/2915-amd-ryzen-7-9800x3d/",
+    "valorant": "https://www.techspot.com/review/3130-geforce-rtx-5070-ti-vs-radeon-rx-9070-xt/",
+    "fortnite": "https://www.techspot.com/review/3130-geforce-rtx-5070-ti-vs-radeon-rx-9070-xt/"
+  }
+}

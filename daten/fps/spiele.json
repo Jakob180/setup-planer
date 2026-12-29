@@ -1,0 +1,11 @@
+[
+  { "id": "cs2", "name": "Counter-Strike 2", "stufen": { "niedrig": "Niedrig", "mittel": "Mittel", "hoch": "Sehr hoch" }, "limit": null },
+  { "id": "valorant", "name": "Valorant", "stufen": { "niedrig": "Niedrig", "mittel": "Mittel", "hoch": "Hoch" }, "limit": null },
+  { "id": "fortnite", "name": "Fortnite", "stufen": { "niedrig": "Leistungsmodus", "mittel": "Mittel", "hoch": "Episch, ohne Raytracing" }, "limit": null },
+  { "id": "minecraft", "name": "Minecraft", "stufen": { "niedrig": "Schnell", "mittel": "Schön", "hoch": "Mit Shadern" }, "limit": null },
+  {
+    "id": "gta5", "name": "GTA V", "stufen": { "niedrig": "Normal", "mittel": "Hoch", "hoch": "Sehr hoch" },
+    "limit": { "fps": 160, "hinweis": "GTA V Enhanced lief im Test nie über rund 160 FPS.", "quelle": "https://www.techspot.com/review/3130-geforce-rtx-5070-ti-vs-radeon-rx-9070-xt/" }
+  },
+  { "id": "cyberpunk", "name": "Cyberpunk 2077", "stufen": { "niedrig": "Niedrig", "mittel": "Mittel", "hoch": "Hoch, ohne Raytracing" }, "limit": null }
+]
