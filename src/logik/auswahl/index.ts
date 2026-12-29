@@ -1,0 +1,150 @@
+import { produktVon, type Welt } from '../empfehlung'
+import { pruefe, type Ergebnis, type Pruefung, type Regel, type Teil } from '../kompatibilitaet'
+import { AUFLOESUNGEN, AUFLOESUNG_NAMEN, speicherGroesse, zahl, type Kategorie, type Produkt, type Setup } from '../modell'
+import { SSD_BAUFORM, kurzdaten } from './kurzdaten'
+
+export { kurzdaten } from './kurzdaten'
+
+export type Kandidat = {
+  produkt: Produkt
+  /** Das schlechteste Ergebnis aller Regeln, die dieses Teil betreffen */
+  urteil: Ergebnis
+  /** Alles, was nicht "passt", mit Erklärung */
+  hinweise: Pruefung[]
+  /** Mehr- oder Minderpreis gegenüber dem jetzigen Teil. `null`, wenn der Preis fehlt. */
+  unterschiedCent: number | null
+  gewaehlt: boolean
+  leistung: number | null
+}
+
+const SCHWERE: Ergebnis[] = ['ok', 'nicht-pruefbar', 'warnung', 'fehler']
+
+/** Diese Regeln melden beim Prozessor nur, dass noch etwas fehlt. Beim Aussuchen ist das kein Gegenargument. */
+const NOCH_OFFEN: { regel: Regel; fehlt: Kategorie }[] = [{ regel: 'kuehlung', fehlt: 'kuehler' }, { regel: 'bildausgabe', fehlt: 'grafikkarte' }]
+
+/** Alle Produkte einer Kategorie, jedes so geprüft, als säße es schon im Setup. `platz` ist die Position, die es ersetzen würde. */
+export function kandidaten(setup: Setup, welt: Welt, kategorie: Kategorie, platz?: string): Kandidat[] {
+  const jetzt = setup.positionen.find((p) => p.id === platz)
+  const jetztProdukt = jetzt && produktVon(jetzt, welt)
+  const menge = jetzt?.menge ?? 1
+  const jetztCent = jetzt && jetzt.status !== 'habe' ? (jetztProdukt?.preis?.cent ?? 0) * menge : 0
+  const andere = setup.positionen.flatMap((p): Teil[] => {
+    const produkt = p === jetzt ? null : produktVon(p, welt)
+    return produkt ? [{ produkt, menge: p.menge }] : []
+  })
+  const egal = new Set(NOCH_OFFEN.filter((x) => kategorie === 'cpu' && !andere.some((t) => t.produkt.kategorie === x.fehlt)).map((x) => x.regel))
+
+  return welt.katalog.filter((p) => p.kategorie === kategorie).map((produkt) => {
+    const pruefungen = pruefe([...andere, { produkt, menge }]).filter((p) => p.betrifft.includes(kategorie) && !egal.has(p.regel))
+    const hinweise = pruefungen.filter((p) => p.ergebnis !== 'ok').toSorted((x, y) => SCHWERE.indexOf(y.ergebnis) - SCHWERE.indexOf(x.ergebnis))
+    return {
+      produkt,
+      urteil: hinweise[0]?.ergebnis ?? 'ok',
+      hinweise,
+      unterschiedCent: produkt.preis ? produkt.preis.cent * menge - jetztCent : null,
+      gewaehlt: jetztProdukt?.id === produkt.id,
+      leistung: leistung(produkt, setup, welt),
+    }
+  })
+}
+
+/** Eine Zahl, nach der sich Teile derselben Kategorie ordnen lassen. Sie wird nie angezeigt. */
+function leistung(p: Produkt, setup: Setup, { fps }: Welt): number | null {
+  switch (p.kategorie) {
+    case 'cpu': return fps.prozessoren.find((x) => x.chip === p.daten.chip)?.index ?? null
+    case 'grafikkarte': return fps.karten.find((x) => x.chip === p.daten.chip)?.[setup.gaming?.aufloesung ?? 'fhd'] ?? null
+    case 'ram': return p.daten.gbGesamt
+    case 'ssd': return p.daten.gb
+    case 'netzteil': return p.daten.watt
+    case 'kuehler': return p.daten.maxTdpW
+    case 'monitor': return p.daten.hz
+    default: return null
+  }
+}
+
+/* ---------- Filter ---------- */
+
+const jaNein = { true: 'Ja', false: 'Nein' }
+type Feld = { feld: string; name: string; text?: (wert: string) => string; reihenfolge?: readonly string[] }
+const ALLGEMEIN: Feld[] = [{ feld: 'hersteller', name: 'Hersteller' }, { feld: 'farbe', name: 'Farbe', text: (w) => w[0]!.toUpperCase() + w.slice(1) }]
+const FELDER: Partial<Record<Kategorie, Feld[]>> = {
+  cpu: [{ feld: 'sockel', name: 'Sockel' }, { feld: 'kerne', name: 'Kerne' }],
+  mainboard: [{ feld: 'sockel', name: 'Sockel' }, { feld: 'ramTyp', name: 'Arbeitsspeicher' }, { feld: 'format', name: 'Format' }, { feld: 'wlan', name: 'WLAN', text: (w) => jaNein[w as 'true'] }],
+  ram: [{ feld: 'typ', name: 'Typ' }, { feld: 'gbGesamt', name: 'Größe', text: (w) => `${w} GB` }],
+  grafikkarte: [{ feld: 'vramGb', name: 'Grafikspeicher', text: (w) => `${w} GB` }],
+  ssd: [{ feld: 'gb', name: 'Größe', text: (w) => speicherGroesse(Number(w)) }, { feld: 'anschluss', name: 'Bauform', text: (w) => SSD_BAUFORM[w as 'sata'] }],
+  netzteil: [{ feld: 'watt', name: 'Leistung', text: (w) => `${w} W` }, { feld: 'format', name: 'Format' }],
+  gehaeuse: [{ feld: 'mainboardFormat', name: 'Mainboard bis' }],
+  monitor: [
+    { feld: 'aufloesung', name: 'Auflösung', text: (w) => AUFLOESUNG_NAMEN[w as 'fhd'], reihenfolge: AUFLOESUNGEN },
+    { feld: 'zoll', name: 'Größe', text: (w) => `${zahl(Number(w))} Zoll` }, { feld: 'hz', name: 'Hertz', text: (w) => `${w} Hz` },
+  ],
+  tastatur: [{ feld: 'verbindung', name: 'Verbindung', text: (w) => (w === 'kabel' ? 'Kabel' : 'Kabellos') }],
+  maus: [{ feld: 'verbindung', name: 'Verbindung', text: (w) => (w === 'kabel' ? 'Kabel' : 'Kabellos') }],
+}
+
+const UNBEKANNT = ''
+/** Der Wert als Text, damit er in ein Auswahlfeld passt. Leer heißt: nicht angegeben. */
+function wertVon(p: Produkt, feld: string): string {
+  const wert = feld === 'hersteller' || feld === 'farbe' ? p[feld] : (p.daten as Record<string, unknown>)[feld]
+  return wert === null || wert === undefined ? UNBEKANNT : String(wert)
+}
+
+export type Merkmal = { feld: string; name: string; werte: { wert: string; text: string; anzahl: number }[] }
+
+/** Wonach sich diese Liste filtern lässt. Hat ein Merkmal nur einen Wert, hilft es niemandem und fehlt. */
+export function merkmale(liste: Kandidat[]): Merkmal[] {
+  const kategorie = liste[0]?.produkt.kategorie
+  if (!kategorie) return []
+  return [...(FELDER[kategorie] ?? []), ...ALLGEMEIN].flatMap(({ feld, name, text = (w) => w, reihenfolge }) => {
+    const gruppen = new Map<string, number>()
+    for (const { produkt } of liste) gruppen.set(wertVon(produkt, feld), (gruppen.get(wertVon(produkt, feld)) ?? 0) + 1)
+    if (gruppen.size < 2) return []
+    const rang = (w: string) => (w === UNBEKANNT ? Infinity : (reihenfolge?.indexOf(w) ?? 0))
+    const werte = [...gruppen.keys()]
+      .toSorted((x, y) => rang(x) - rang(y) || x.localeCompare(y, 'de', { numeric: true }))
+      .map((wert) => ({ wert, text: wert === UNBEKANNT ? 'Nicht angegeben' : text(wert), anzahl: gruppen.get(wert)! }))
+    return [{ feld, name, werte }]
+  })
+}
+
+export const SORTIERUNGEN = ['preis-auf', 'preis-ab', 'leistung', 'name'] as const
+export type Sortierung = (typeof SORTIERUNGEN)[number]
+export const sortierungen = (liste: Kandidat[]) => SORTIERUNGEN.filter((s) => s !== 'leistung' || liste.some((k) => k.leistung !== null))
+
+export type Filter = {
+  suche: string
+  nurPassendes: boolean
+  hoechstCent: number | null
+  /** Feld → gewünschter Wert, z. B. `{ sockel: 'AM5' }` */
+  merkmale: Record<string, string>
+  sortierung: Sortierung
+}
+export const leererFilter: Filter = { suche: '', nurPassendes: true, hoechstCent: null, merkmale: {}, sortierung: 'preis-auf' }
+
+/** "Größe" und "grosse" sollen dasselbe finden. */
+const einfach = (text: string) => text.toLowerCase().replaceAll('ß', 'ss').normalize('NFD').replace(/\p{M}/gu, '')
+
+const preis = (k: Kandidat) => k.produkt.preis?.cent ?? null
+const name = (k: Kandidat) => `${k.produkt.hersteller} ${k.produkt.modell}`
+/** Ordnet Zahlen, Unbekanntes kommt immer ans Ende. */
+const nach = (wert: (k: Kandidat) => number | null, richtung: 1 | -1) => (x: Kandidat, y: Kandidat) => {
+  const [a, b] = [wert(x), wert(y)]
+  return a === null || b === null ? Number(a === null) - Number(b === null) : (a - b) * richtung
+}
+const ORDNUNG: Record<Sortierung, (x: Kandidat, y: Kandidat) => number> = {
+  'preis-auf': nach(preis, 1), 'preis-ab': nach(preis, -1), leistung: nach((k) => k.leistung, -1), name: () => 0,
+}
+
+export function filtere(liste: Kandidat[], f: Filter): Kandidat[] {
+  const woerter = einfach(f.suche).split(/\s+/).filter(Boolean)
+  return liste
+    .filter((k) => !f.nurPassendes || k.urteil !== 'fehler')
+    .filter((k) => f.hoechstCent === null || (k.produkt.preis && k.produkt.preis.cent <= f.hoechstCent))
+    .filter((k) => Object.entries(f.merkmale).every(([feld, wert]) => wertVon(k.produkt, feld) === wert))
+    .filter((k) => {
+      const text = einfach([name(k), kurzdaten(k.produkt), k.produkt.farbe].join(' '))
+      return woerter.every((w) => text.includes(w))
+    })
+    .toSorted((x, y) => ORDNUNG[f.sortierung](x, y) || name(x).localeCompare(name(y), 'de', { numeric: true }))
+}

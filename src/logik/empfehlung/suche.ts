@@ -1,6 +1,7 @@
 import { leiteBedarfAb, type Bedarf, type Platz } from '../bedarf'
 import { pruefe, type Regel, type Teil } from '../kompatibilitaet'
-import type { Antworten, Kategorie, Produkt, ProduktVon } from '../modell'
+import type { Antworten, Kategorie, Position, Produkt, ProduktVon } from '../modell'
+import { gegebenAus, type FestesTeil } from './feste'
 import { PUNKTE_PRO_100_EURO, punkteEinzeln, punkteKern, punkteWunsch, type Modus } from './punkte'
 import type { Belegung, Welt } from './typen'
 
@@ -14,7 +15,9 @@ export const HUELLE = ['kuehler', 'gehaeuse', 'netzteil']
 export type Plan = {
   welt: Welt
   bedarf: Bedarf
-  vorhanden: Produkt[]
+  /** Teile, die schon feststehen. Sie zählen überall mit, werden aber nie getauscht. */
+  feste: Position[]
+  gegeben: FestesTeil[]
   /** Alle Produkte, die auf einem Platz erlaubt sind, das billigste zuerst */
   erlaubt: Record<string, (Produkt | null)[]>
 }
@@ -40,8 +43,11 @@ function erfuelltBedarf(p: Produkt, platz: Platz, b: Bedarf): boolean {
   }
 }
 
-export function machePlan(a: Antworten, welt: Welt): Plan {
-  const bedarf = leiteBedarfAb(a)
+/** Ohne `plaetze` ergeben sich die freien Plätze aus den Antworten, sonst gelten genau diese. */
+export function machePlan(a: Antworten, welt: Welt, feste: Position[], plaetze?: Platz[]): Plan {
+  const gegeben = gegebenAus(feste, welt)
+  const ausAntworten = leiteBedarfAb(a, gegeben)
+  const bedarf = plaetze ? { ...ausAntworten, plaetze } : ausAntworten
   const kaufbar = welt.katalog.filter((p) => p.preis && p.preis.lieferbar !== false)
   const erlaubt: Plan['erlaubt'] = {}
   for (const platz of bedarf.plaetze) {
@@ -51,9 +57,13 @@ export function machePlan(a: Antworten, welt: Welt): Plan {
       .toSorted((x, y) => preisVon(x) - preisVon(y) || x.id.localeCompare(y.id))
     erlaubt[platz.id] = platz.kategorie === 'kuehler' ? [null, ...liste] : liste
   }
-  return { welt, bedarf, vorhanden: a.vorhanden, erlaubt }
+  return { welt, bedarf, feste, gegeben, erlaubt }
 }
 
+/** Was die festen Teile kosten. Steckt nicht in `preisDer`. */
+export const festpreis = (plan: Plan) => plan.gegeben.reduce((s, g) => s + (g.kostet ? preisVon(g.produkt) * g.menge : 0), 0)
+
+/** Preis der Teile auf den freien Plätzen */
 export const preisDer = (plan: Plan, b: Belegung) =>
   plan.bedarf.plaetze.reduce((s, platz) => s + preisVon(b[platz.id] ?? null) * platz.menge, 0)
 
@@ -62,20 +72,23 @@ export function teileDer(plan: Plan, b: Belegung): Teil[] {
     const produkt = b[platz.id]
     return produkt ? [{ produkt, menge: platz.menge }] : []
   })
-  return [...neu, ...plan.vorhanden.map((produkt) => ({ produkt, menge: 1 }))]
+  return [...neu, ...plan.gegeben.map(({ produkt, menge }) => ({ produkt, menge }))]
 }
 
 /**
- * Neue Teile müssen untereinander fehlerfrei und voll prüfbar sein. Sobald ein vorhandenes Teil
+ * Neue Teile müssen untereinander fehlerfrei und voll prüfbar sein. Sobald ein festes Teil
  * mitspielt, sind Warnungen und "nicht prüfbar" erlaubt und werden angezeigt, Fehler nicht.
+ * Was nur feste Teile betrifft, kann die Suche nicht ändern, also hält es sie auch nicht auf.
  */
 export function passt(plan: Plan, b: Belegung, nurRegeln?: Regel[]): boolean {
-  const eigene = new Set<Kategorie>(plan.vorhanden.map((p) => p.kategorie))
+  const feste = new Set<Kategorie>(plan.gegeben.map((g) => g.produkt.kategorie))
+  const frei = new Set<Kategorie>(plan.bedarf.plaetze.map((p) => p.kategorie))
   return pruefe(teileDer(plan, b)).every(
     (p) =>
       p.ergebnis === 'ok' ||
       (nurRegeln && !nurRegeln.includes(p.regel)) ||
-      (p.ergebnis !== 'fehler' && p.betrifft.some((k) => eigene.has(k))),
+      !p.betrifft.some((k) => frei.has(k)) ||
+      (p.ergebnis !== 'fehler' && p.betrifft.some((k) => feste.has(k))),
   )
 }
 

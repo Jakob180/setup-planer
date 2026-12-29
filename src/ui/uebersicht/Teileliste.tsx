@@ -1,0 +1,138 @@
+import type { ReactNode } from 'react'
+import { kurzdaten } from '../../logik/auswahl'
+import { entferne, fehlt, fixiere, setzeMenge } from '../../logik/bauen'
+import { produktVon } from '../../logik/empfehlung'
+import type { Pruefung, Regel } from '../../logik/kompatibilitaet'
+import { KATEGORIE_NAMEN, MEHRFACH, PC_TEILE, euro, festeEinheiten, type Kategorie, type Position, type Produkt } from '../../logik/modell'
+import { preisVeraltet } from '../../logik/preise'
+import { Begriff } from '../Begriff'
+import { datum, heute, platzName, titelVon } from '../format'
+import { waehlen } from '../route'
+import { welt, type Art, type Zustand } from '../zustand'
+
+const GRUPPEN: { name: string; kategorien: Kategorie[] }[] = [
+  { name: 'PC', kategorien: PC_TEILE },
+  { name: 'Schreibtisch', kategorien: ['monitor', 'tastatur', 'maus', 'headset'] },
+  { name: 'Software', kategorien: ['betriebssystem'] },
+]
+/** Diese Regeln sprechen über ein Teil, das nicht da ist. Der Satz gehört auf dessen leeren Platz. */
+const AM_LEEREN_PLATZ: Partial<Record<Kategorie, Regel>> = { kuehler: 'kuehlung', grafikkarte: 'bildausgabe' }
+
+type Props = { zustand: Zustand; art: Art; pruefungen: Pruefung[]; zusatz?: (position: Position, produkt: Produkt) => ReactNode }
+
+/** Alle Plätze auf einen Blick, besetzt oder leer. Jeder lässt sich direkt wählen, tauschen und leeren. */
+export function Teileliste({ zustand, art, pruefungen, zusatz }: Props) {
+  const setup = zustand[art]
+  const basis = art === 'bestand' ? 'jetzt' : ''
+  const unentbehrlich = fehlt(setup)
+
+  return (
+    <div className="teile">
+      {GRUPPEN.map(({ name, kategorien }) => (
+        <section key={name}>
+          <h2>{name}</h2>
+          <ol>
+            {kategorien.map((k) => {
+              const hier = setup.positionen.filter((p) => p.kategorie === k)
+              const regel = hier.length === 0 && pruefungen.find((p) => p.regel === AM_LEEREN_PLATZ[k])
+              if (hier.length === 0) {
+                return (
+                  <li key={k} className="frei" data-platz={`leer-${k}`} tabIndex={-1}>
+                    <a className="nr" href={waehlen(basis, k)} aria-hidden="true" tabIndex={-1}>+</a>
+                    <div>
+                      <p className="art"><Begriff name={k} /></p>
+                      {regel && (regel.ergebnis === 'ok' ? <p className="leise">{regel.erklaerung}</p> : <p className={`meldung ${regel.ergebnis}`}>{regel.erklaerung}</p>)}
+                      {unentbehrlich.includes(k) && <p className="leise">Fehlt noch, ohne läuft der PC nicht.</p>}
+                    </div>
+                    <a className="knopf klein" href={waehlen(basis, k)} aria-label={`${KATEGORIE_NAMEN[k]} ${art === 'plan' ? 'auswählen' : 'eintragen'}`}>{art === 'plan' ? 'Auswählen' : 'Eintragen'}</a>
+                  </li>
+                )
+              }
+              return hier.map((position, i) => (
+                <Zeile
+                  key={`${position.id} ${produktVon(position, welt)?.id}`}
+                  zustand={zustand} art={art} position={position} zusatz={zusatz} letzte={i === hier.length - 1}
+                  hinweise={pruefungen.filter((p) => p.ergebnis !== 'ok' && p.betrifft[0] === k && !Object.entries(AM_LEEREN_PLATZ).some(([kat, r]) => r === p.regel && !setup.positionen.some((x) => x.kategorie === kat)))}
+                />
+              ))
+            })}
+          </ol>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function Zeile({ zustand, art, position, hinweise, letzte, zusatz }: {
+  zustand: Zustand; art: Art; position: Position; hinweise: Pruefung[]; letzte: boolean; zusatz: Props['zusatz']
+}) {
+  const setup = zustand[art]
+  const basis = art === 'bestand' ? 'jetzt' : ''
+  const produkt = produktVon(position, welt)
+  const name = platzName(position, setup)
+  const nr = setup.positionen.indexOf(position) + 1
+  const text = position.begruendung ?? (produkt && kurzdaten(produkt))
+  const mehrfach = MEHRFACH.includes(position.kategorie)
+  const neu = zustand.meldung?.geaendert?.includes(position.id)
+  const nachbar = setup.positionen.find((p) => p.kategorie === position.kategorie && p !== position)
+  const menge = (m: number) => zustand.aendere(art, setzeMenge(setup, position.id, m, welt))
+
+  return (
+    <li data-platz={position.id} tabIndex={-1} className={neu ? 'neu' : undefined}>
+      <span className="nr" aria-hidden="true">{nr}</span>
+      <div>
+        <p className="art"><Begriff name={position.kategorie}>{name}</Begriff></p>
+        <h3>{position.menge > 1 && `${position.menge} × `}{produkt ? titelVon(produkt) : 'Dieses Teil ist nicht mehr im Katalog'}</h3>
+        {text && <p>{festeEinheiten(text)}</p>}
+        {hinweise.map((p) => <p key={p.regel} className={`meldung ${p.ergebnis}`}>{festeEinheiten(p.erklaerung)}</p>)}
+        {art === 'plan' && position.status !== 'habe' && produkt?.preis && <Shop produkt={produkt} />}
+        {produkt && zusatz?.(position, produkt)}
+        <div className="handgriffe">
+          <a href={waehlen(basis, position.kategorie, position.id)} aria-label={`${name} ${art === 'plan' ? 'tauschen' : 'ändern'}`}>{art === 'plan' ? 'Tauschen' : 'Ändern'}</a>
+          <button
+            type="button" className="schlicht" aria-label={`${name} entfernen`}
+            onClick={() => zustand.aendere(art, entferne(setup, position.id, welt), { text: `${name} entfernt.`, fokus: nachbar?.id ?? `leer-${position.kategorie}` })}
+          >Entfernen</button>
+          {art === 'plan' && setup.antworten && position.status !== 'habe' && (
+            <button
+              type="button" className="schlicht" aria-pressed={position.fixiert} aria-label={`${name} ${position.fixiert ? 'festgelegt' : 'festlegen'}`}
+              onClick={() => zustand.aendere(art, fixiere(setup, position.id, !position.fixiert, welt))}
+            >{position.fixiert ? 'Festgelegt' : 'Festlegen'}</button>
+          )}
+          {mehrfach && (
+            <span className="menge" role="group" aria-label={`Anzahl ${name}`}>
+              <button type="button" disabled={position.menge === 1} aria-label="Eins weniger" onClick={() => menge(position.menge - 1)}>−</button>
+              <span aria-live="polite">{position.menge}</span>
+              <button type="button" aria-label="Eins mehr" onClick={() => menge(position.menge + 1)}>+</button>
+            </span>
+          )}
+          {mehrfach && letzte && <a href={waehlen(basis, position.kategorie)} aria-label={`${KATEGORIE_NAMEN[position.kategorie]}: Anderes dazu`}>Anderes dazu</a>}
+        </div>
+      </div>
+      {art === 'plan' && <Betrag position={position} produkt={produkt} />}
+    </li>
+  )
+}
+
+function Shop({ produkt: { preis } }: { produkt: Produkt }) {
+  if (!preis) return null
+  return (
+    <>
+      <p className="leise">
+        {preis.url ? <a href={preis.url} target="_blank" rel="noreferrer">Bei {preis.haendler ?? 'deinem Shop'} ansehen</a> : 'Dein eingetragener Preis'}, {preis.url ? 'Preis vom' : 'vom'} {datum(preis.datum)}
+      </p>
+      {preisVeraltet(preis, heute()) && <p className="meldung warnung">Der Preis ist älter als 30 Tage. Schau vor dem Kauf im Shop nach.</p>}
+    </>
+  )
+}
+
+function Betrag({ position: { status, menge }, produkt }: { position: Position; produkt: Produkt | null }) {
+  const cent = produkt?.preis?.cent
+  if (status === 'habe') return <p className="betrag">vorhanden</p>
+  return (
+    <p className="betrag">
+      {cent ? euro(cent * menge) : 'ohne Preis'}
+      {menge > 1 && cent && <small>{euro(cent)} pro Stück</small>}
+    </p>
+  )
+}

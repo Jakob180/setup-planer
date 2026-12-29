@@ -1,24 +1,21 @@
 import type { Setup } from '../modell'
-import { HUELLE, kombinationen, leistung, machePlan, passt, preisDer, wunschPunkte, type Plan } from './suche'
-import { alsSetup, belegungAus } from './setup'
+import { HUELLE, KERN, kombinationen, leistung, passt, preisDer, wunschPunkte, type Plan } from './suche'
+import { alsSetup, planVon } from './setup'
 import type { Belegung, Schritt, Welt } from './typen'
 
-/** Was in einem Schritt gemeinsam getauscht werden darf */
-const GRUPPEN = [
-  ['grafikkarte'], ['cpu'], ['ram'], ['cpu', 'mainboard', 'ram'], ['mainboard'], ['kuehler'], ['gehaeuse'], ['netzteil'],
-  ['ssd'], ['monitor'], ['monitor-neben'], ['tastatur'], ['maus'], ['headset'], ['betriebssystem'],
-]
+/** Neben jedem einzelnen Teil darf auch die ganze Plattform auf einmal wechseln, weil Sockel und RAM-Typ zusammenhängen. */
+const PLATTFORM = KERN.filter((id) => id !== 'grafikkarte')
 /** Kleinere Unterschiede merkt niemand, dafür lohnt kein Tausch. */
 const MINDESTGEWINN = 0.5
 const SPIELRAUM = { spielraum: true }
 
 type Variante = { belegung: Belegung; preis: number; leistung: number; wunsch: number }
 
-function* varianten(plan: Plan, jetzt: Belegung, fest: Set<string>): Generator<Belegung> {
+function* varianten(plan: Plan, jetzt: Belegung): Generator<Belegung> {
   const optionen = (id: string) => plan.erlaubt[id] ?? []
-  const freieHuelle = HUELLE.filter((id) => id in jetzt && !fest.has(id))
-  for (const gruppe of GRUPPEN) {
-    if (gruppe.some((id) => !(id in jetzt) || fest.has(id))) continue
+  const freieHuelle = HUELLE.filter((id) => id in jetzt)
+  const plattform = PLATTFORM.filter((id) => id in jetzt)
+  for (const gruppe of [...Object.keys(jetzt).map((id) => [id]), ...(plattform.length > 1 ? [plattform] : [])]) {
     for (const tausch of kombinationen(gruppe, optionen)) {
       if (gruppe.every((id) => tausch[id]?.id === jetzt[id]?.id)) continue
       const neu = { ...jetzt, ...tausch }
@@ -37,16 +34,14 @@ function* varianten(plan: Plan, jetzt: Belegung, fest: Set<string>): Generator<B
 
 function schritt(setup: Setup, welt: Welt, note: (neu: Variante, alt: Variante) => number | null): Schritt | null {
   if (!setup.antworten) return null
-  const plan = machePlan(setup.antworten, welt)
-  const jetzt = belegungAus(setup, plan)
-  const fest = new Set(setup.positionen.filter((p) => p.fixiert).map((p) => p.id))
+  const { plan, belegung: jetzt } = planVon(setup, setup.antworten, welt)
   const bewerte = (belegung: Belegung): Variante => ({
     belegung, preis: preisDer(plan, belegung), leistung: leistung(plan, belegung, SPIELRAUM), wunsch: wunschPunkte(plan, belegung),
   })
   const alt = bewerte(jetzt)
 
   let sieger: { variante: Variante; note: number } | null = null
-  for (const belegung of varianten(plan, jetzt, fest)) {
+  for (const belegung of varianten(plan, jetzt)) {
     const variante = bewerte(belegung)
     const n = note(variante, alt)
     if (n !== null && (!sieger || n > sieger.note)) sieger = { variante, note: n }

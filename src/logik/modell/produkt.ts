@@ -9,9 +9,9 @@ const datum = z.iso.date()
 const text = z.string().trim().min(1)
 const ganzzahl = z.number().int().positive()
 const anzahl = z.number().int().nonnegative()
-const webadresse = z.url({ protocol: /^https$/ })
+export const webadresse = z.url({ protocol: /^https$/ })
 
-export const RAM_TYPEN = ['DDR4', 'DDR5'] as const
+export const RAM_TYPEN = ['DDR3', 'DDR4', 'DDR5'] as const
 /** Von klein nach groß. Ein Gehäuse nimmt sein größtes Format und alle kleineren. */
 export const MAINBOARD_FORMATE = ['ITX', 'µATX', 'ATX', 'E-ATX'] as const
 export const NETZTEIL_FORMATE = ['ATX', 'SFX'] as const
@@ -88,13 +88,18 @@ const felder = {
 
 export type Kategorie = keyof typeof felder
 export const KATEGORIEN = Object.keys(felder) as Kategorie[]
+/** Kategorien, die zum PC selbst gehören */
+export const PC_TEILE: Kategorie[] = ['cpu', 'kuehler', 'mainboard', 'ram', 'grafikkarte', 'ssd', 'netzteil', 'gehaeuse']
+/** Davon darf ein Setup mehrere verschiedene haben. Von allem anderen gibt es genau eines. */
+export const MEHRFACH: Kategorie[] = ['ram', 'ssd', 'monitor']
 export const kategorieSchema = z.enum(KATEGORIEN as [Kategorie, ...Kategorie[]])
 
 export const preisSchema = z.strictObject({
   cent: ganzzahl,
   datum,
-  haendler: text,
-  url: webadresse,
+  /** Nur bei selbst eingetragenen Preisen leer. Im Katalog sind Händler und Link Pflicht (tests/daten.test.ts). */
+  haendler: text.nullable(),
+  url: webadresse.nullable(),
   lieferbar: z.boolean().nullable(),
 })
 export type Preis = z.infer<typeof preisSchema>

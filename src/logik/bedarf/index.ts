@@ -1,4 +1,4 @@
-import type { Antworten, Aufloesung, Kategorie } from '../modell'
+import { PC_TEILE, freieId, type Antworten, type Aufloesung, type Kategorie, type Produkt } from '../modell'
 
 /** Was das Setup können muss (min) und was gut wäre (ziel). Begründet in docs/regeln.md. */
 export type Bedarf = {
@@ -31,17 +31,21 @@ export type MonitorBedarf = {
   hoehenverstellbar: boolean
 }
 
-const PC_TEILE: Kategorie[] = ['cpu', 'kuehler', 'mainboard', 'ram', 'grafikkarte', 'ssd', 'netzteil', 'gehaeuse']
+/** Ein Teil, das schon feststeht, weil es vorhanden oder selbst gewählt ist. Es belegt seinen Platz. */
+export type Gegeben = { id: string; menge: number; produkt: Produkt }
+
+export const NEBENMONITOR = 'monitor-neben'
+
 const VRAM: Record<Aufloesung, number> = { fhd: 6, wqhd: 8, uhd: 12 }
 const OFFICE_HZ = 60
 
-export function leiteBedarfAb(a: Antworten): Bedarf {
+export function leiteBedarfAb(a: Antworten, gegeben: Gegeben[] = a.vorhanden.map((produkt, i) => ({ id: `habe-${i}`, menge: 1, produkt }))): Bedarf {
   const gaming = a.zwecke.includes('gaming') ? a.gaming : null
   const office = a.zwecke.includes('office') ? a.office : null
   const anspruchsvoll = office?.programme.some((p) => p === 'grosse-tabellen' || p === 'viele-gleichzeitig') ?? false
 
   return {
-    plaetze: plaetze(a, gaming, office),
+    plaetze: plaetze(a, gegeben),
     gaming,
     grafikkarteNoetig: gaming !== null,
     minVramGb: gaming ? VRAM[gaming.aufloesung] : 0,
@@ -57,33 +61,46 @@ export function leiteBedarfAb(a: Antworten): Bedarf {
   }
 }
 
-function plaetze(a: Antworten, gaming: Bedarf['gaming'], office: Antworten['office']): Platz[] {
-  const da = (k: Kategorie) => a.vorhanden.filter((p) => p.kategorie === k).length
+/** Was ein Monitor können soll. Gespielt wird nur am ersten, alle weiteren sind Nebenmonitore. */
+export function monitorBedarf(a: Antworten, id: string): MonitorBedarf {
+  const stunden = a.zwecke.includes('office') ? (a.office?.stundenProTag ?? 0) : 0
+  const fuerOffice: MonitorBedarf = {
+    aufloesung: null,
+    zielAufloesung: stunden >= 6 ? 'wqhd' : 'fhd',
+    zielHz: OFFICE_HZ,
+    hoehenverstellbar: stunden >= 4,
+  }
+  const gaming = a.zwecke.includes('gaming') ? a.gaming : null
+  return gaming && id === 'monitor'
+    ? { ...fuerOffice, aufloesung: gaming.aufloesung, zielAufloesung: gaming.aufloesung, zielHz: gaming.zielFps }
+    : fuerOffice
+}
+
+function plaetze(a: Antworten, gegeben: Gegeben[]): Platz[] {
+  const gaming = a.zwecke.includes('gaming')
+  const da = (k: Kategorie) => gegeben.reduce((s, g) => s + (g.produkt.kategorie === k ? g.menge : 0), 0)
+  // Ein Prozessor ohne Grafikeinheit braucht auch im Büro eine Grafikkarte, sonst bleibt der Bildschirm schwarz.
+  const karteNoetig = gaming || gegeben.some(({ produkt: p }) => p.kategorie === 'cpu' && p.daten.grafik === false)
   const liste: Platz[] = []
 
   if (a.umfang.includes('pc')) {
     for (const kategorie of PC_TEILE) {
-      if (da(kategorie) > 0 || (kategorie === 'grafikkarte' && !gaming)) continue
+      if (da(kategorie) > 0 || (kategorie === 'grafikkarte' && !karteNoetig)) continue
       liste.push({ id: kategorie, kategorie, menge: 1 })
     }
   }
 
   if (a.umfang.includes('monitor')) {
-    const stunden = office?.stundenProTag ?? 0
-    const fuerOffice: MonitorBedarf = {
-      aufloesung: null,
-      zielAufloesung: stunden >= 6 ? 'wqhd' : 'fhd',
-      zielHz: OFFICE_HZ,
-      hoehenverstellbar: stunden >= 4,
-    }
-    const fehlen = Math.max(0, (office?.monitore ?? 1) - da('monitor'))
-    const spielMonitorFehlt = gaming !== null && da('monitor') === 0
-    if (spielMonitorFehlt) {
-      const monitor = { ...fuerOffice, aufloesung: gaming.aufloesung, zielAufloesung: gaming.aufloesung, zielHz: gaming.zielFps }
-      liste.push({ id: 'monitor', kategorie: 'monitor', menge: 1, monitor })
-      if (fehlen > 1) liste.push({ id: 'monitor-neben', kategorie: 'monitor', menge: fehlen - 1, monitor: fuerOffice })
+    const monitor = (id: string, menge: number) => liste.push({ id, kategorie: 'monitor', menge, monitor: monitorBedarf(a, id) })
+    const fehlen = Math.max(0, (a.zwecke.includes('office') ? (a.office?.monitore ?? 1) : 1) - da('monitor'))
+    const spielMonitorDa = gegeben.some((g) => g.produkt.kategorie === 'monitor' && g.id !== NEBENMONITOR)
+    if (gaming && !spielMonitorDa) {
+      monitor('monitor', 1)
+      if (fehlen > 1) monitor(NEBENMONITOR, fehlen - 1)
     } else if (fehlen > 0) {
-      liste.push({ id: 'monitor', kategorie: 'monitor', menge: fehlen, monitor: fuerOffice })
+      // Ist der Spielemonitor schon da, bekommt der zweite nie dessen Namen, sonst würde er wie einer geplant.
+      const id = freieId('monitor', [...gegeben.map((g) => g.id), ...(gaming ? ['monitor'] : [])])
+      monitor(id, fehlen)
     }
   }
 

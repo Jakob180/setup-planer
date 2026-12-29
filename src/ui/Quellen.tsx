@@ -25,7 +25,7 @@ export function Quellen() {
               return (
                 <li key={p.id}>
                   <strong>{titelVon(p)}</strong>
-                  <span>{p.preis ? <>{euro(p.preis.cent)} am {datum(p.preis.datum)} bei <a href={p.preis.url} target="_blank" rel="noreferrer">{p.preis.haendler}</a></> : 'Kein belegter Preis'}</span>
+                  <span>{p.preis ? <>{euro(p.preis.cent)} am {datum(p.preis.datum)} bei <a href={p.preis.url ?? undefined} target="_blank" rel="noreferrer">{p.preis.haendler}</a></> : 'Kein belegter Preis'}</span>
                   {leer.length > 0 && <span className="leise">Nicht angegeben: {leer.join(', ')}</span>}
                 </li>
               )

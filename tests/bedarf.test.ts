@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { leiteBedarfAb } from '../src/logik/bedarf'
-import { leeresProdukt, type Antworten, type Aufloesung } from '../src/logik/modell'
+import { leeresProdukt, type Antworten, type Aufloesung, type Kategorie } from '../src/logik/modell'
 import { gamingAntworten, officeAntworten } from './hilfen'
 
 const mitOffice = (o: Partial<NonNullable<Antworten['office']>>) =>
@@ -87,4 +87,33 @@ describe('Umfang und vorhandene Teile', () => {
 test('WLAN ist eine harte Bedingung, die übrigen Vorlieben sind Wünsche', () => {
   const vorlieben = { ...gamingAntworten.vorlieben, wlan: true, leise: true }
   expect(leiteBedarfAb({ ...gamingAntworten, vorlieben })).toMatchObject({ wlan: true, wuensche: { leise: true } })
+})
+
+describe('Gegebene Teile: vorhanden oder selbst gewählt', () => {
+  const gegeben = (id: string, menge = 1, daten = {}) => {
+    const kategorie = id.replace(/^habe-|-(neben|\d+)$/g, '') as Kategorie
+    return { id, menge, produkt: leeresProdukt(kategorie, id, daten) }
+  }
+  const beides: Antworten = { ...gamingAntworten, umfang: ['monitor'], zwecke: ['gaming', 'office'], office: { ...officeAntworten.office!, monitore: 2 } }
+  const monitore = (...g: ReturnType<typeof gegeben>[]) => leiteBedarfAb(beides, g).plaetze.map((p) => [p.id, p.menge, p.monitor?.aufloesung])
+
+  test('sie belegen ihren Platz', () => {
+    expect(leiteBedarfAb(gamingAntworten, [gegeben('cpu')]).plaetze.map((p) => p.kategorie)).not.toContain('cpu')
+  })
+
+  test('ein selbst gewählter Hauptmonitor lässt den zweiten Platz offen, ohne dessen Namen doppelt zu vergeben', () => {
+    expect(monitore(gegeben('monitor'))).toEqual([['monitor-2', 1, null]])
+    expect(monitore(gegeben('monitor', 2))).toEqual([])
+  })
+
+  test('ein selbst gewählter Zweitmonitor ersetzt nicht den zum Spielen', () => {
+    expect(monitore(gegeben('monitor-neben'))).toEqual([['monitor', 1, 'fhd']])
+  })
+
+  test('hat der vorhandene Prozessor keine Grafikeinheit, braucht auch ein Office-PC eine Grafikkarte', () => {
+    const kategorien = (grafik: boolean | null) => leiteBedarfAb(officeAntworten, [gegeben('cpu', 1, { grafik })]).plaetze.map((p) => p.kategorie)
+    expect(kategorien(false)).toContain('grafikkarte')
+    expect(kategorien(true)).not.toContain('grafikkarte')
+    expect(kategorien(null)).not.toContain('grafikkarte')
+  })
 })

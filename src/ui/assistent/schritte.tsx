@@ -1,12 +1,15 @@
 import type { ComponentType } from 'react'
 import { fpsTabellen } from '../../fps-daten'
-import { ECKDATEN, type Eckdatum, type Entwurf, type SchrittName, type VorhandenesTeil } from '../../logik/assistent'
-import { KATEGORIEN, KATEGORIE_NAMEN, type Kategorie, type UmfangTeil } from '../../logik/modell'
+import type { Entwurf, SchrittName } from '../../logik/assistent'
+import { festeAus, produktVon } from '../../logik/empfehlung'
+import { KATEGORIEN, KATEGORIE_NAMEN, MEHRFACH, type UmfangTeil } from '../../logik/modell'
 import { Begriff } from '../Begriff'
-import { PC_TEILE } from '../format'
+import { platzName, titelVon } from '../format'
+import { waehlen } from '../route'
+import { welt, type Zustand } from '../zustand'
 import { Einfach, Mehrfach } from './Wahl'
 
-type Props = { entwurf: Entwurf; aendere: (teil: Partial<Entwurf>) => void }
+type Props = { entwurf: Entwurf; aendere: (teil: Partial<Entwurf>) => void; zustand: Zustand }
 
 function Budget({ entwurf, aendere }: Props) {
   return (
@@ -34,57 +37,36 @@ function Budget({ entwurf, aendere }: Props) {
   )
 }
 
-function Vorhanden({ entwurf, aendere }: Props) {
-  const passend = KATEGORIEN.filter((k) => entwurf.umfang.includes((PC_TEILE.includes(k) ? 'pc' : k) as UmfangTeil))
-  const gruppen = [
-    { frage: 'Rund um den PC', teile: passend.filter((k) => !PC_TEILE.includes(k)) },
-    { frage: 'Teile im PC', teile: passend.filter((k) => PC_TEILE.includes(k)) },
-  ].filter((g) => g.teile.length > 0)
-  const setze = (kategorie: Kategorie, neu: Partial<VorhandenesTeil>) =>
-    aendere({ vorhanden: entwurf.vorhanden.map((v) => (v.kategorie === kategorie ? { ...v, ...neu } : v)) })
+function Vorhanden({ entwurf, aendere, zustand: { plan, bestand } }: Props) {
+  const gewaehlt = festeAus(plan).filter((p) => p.status !== 'habe')
+  const namen = gewaehlt.map((p) => produktVon(p, welt)).filter((p) => p !== null).map(titelVon)
+  const offen = KATEGORIEN.filter((k) => MEHRFACH.includes(k) || !bestand.positionen.some((p) => p.kategorie === k))
   return (
     <>
-      <p>Hake an, was du weiterverwenden willst. Diese Teile kosten nichts und werden nicht eingeplant. Hast du noch nichts, geh einfach weiter.</p>
-      {gruppen.map((g) => (
-        <Mehrfach<Kategorie>
-          key={g.frage}
-          frage={g.frage}
-          gewaehlt={entwurf.vorhanden.map((v) => v.kategorie)}
-          onChange={(liste) => aendere({ vorhanden: liste.map((kategorie) => entwurf.vorhanden.find((v) => v.kategorie === kategorie) ?? { kategorie, name: '', eckdaten: {} }) })}
-          optionen={g.teile.map((k) => ({ wert: k, titel: KATEGORIE_NAMEN[k] }))}
+      {bestand.positionen.length > 0 && (
+        <Mehrfach
+          frage="Was willst du weiterverwenden?" hilfe="Diese Teile kosten nichts, und alles andere wird passend dazu ausgesucht."
+          gewaehlt={entwurf.vorhanden} onChange={(vorhanden) => aendere({ vorhanden })}
+          optionen={bestand.positionen.flatMap((p) => {
+            const teil = produktVon(p, welt)
+            return teil ? [{ wert: p.id, titel: titelVon(teil), text: platzName(p, bestand) }] : []
+          })}
         />
-      ))}
-      {entwurf.vorhanden.length > 0 && <p>Die Angaben zu deinen Teilen sind freiwillig. Was du leer lässt, können wir nicht prüfen, das Ergebnis zeigt dir dann, wo.</p>}
-      {entwurf.vorhanden.filter((v) => passend.includes(v.kategorie)).map((v) => (
-        <fieldset key={v.kategorie} className="eckdaten">
-          <legend>{KATEGORIE_NAMEN[v.kategorie]}</legend>
-          <label className="feld">
-            <span>Bezeichnung</span>
-            <input value={v.name} maxLength={80} placeholder="Zum Beispiel der Modellname" onChange={(e) => setze(v.kategorie, { name: e.target.value })} />
-          </label>
-          {ECKDATEN[v.kategorie]?.map((frage) => (
-            <EckdatenFeld key={frage.feld} frage={frage} wert={v.eckdaten[frage.feld] ?? ''} onChange={(wert) => setze(v.kategorie, { eckdaten: { ...v.eckdaten, [frage.feld]: wert } })} />
-          ))}
-        </fieldset>
-      ))}
-    </>
-  )
-}
-
-function EckdatenFeld({ frage, wert, onChange }: { frage: Eckdatum; wert: string; onChange: (wert: string) => void }) {
-  return (
-    <label className="feld">
-      <span>{frage.frage}</span>
-      {frage.optionen ? (
-        <select value={wert} onChange={(e) => onChange(e.target.value)}>
-          <option value="">{frage.feld === 'chip' ? 'Anderes Modell oder weiß ich nicht' : 'Weiß ich nicht'}</option>
-          {frage.optionen.map((o) => <option key={o.wert} value={o.wert}>{o.text}</option>)}
-        </select>
-      ) : (
-        <span className="mit-einheit"><input inputMode="numeric" value={wert} onChange={(e) => onChange(e.target.value)} /> {frage.einheit}</span>
       )}
-      {frage.hilfe && <small>{frage.hilfe}</small>}
-    </label>
+      <fieldset>
+        <legend>{bestand.positionen.length > 0 ? 'Noch etwas eintragen' : 'Teil eintragen'}</legend>
+        <p className="leise">{bestand.positionen.length > 0 ? 'Es steht danach auch in deinem jetzigen Setup.' : 'Hast du noch nichts, geh einfach weiter.'}</p>
+        <div className="knoepfe">
+          {offen.map((k) => <a key={k} className="knopf klein" href={waehlen('assistent/vorhanden', k)}>{KATEGORIE_NAMEN[k]}</a>)}
+        </div>
+      </fieldset>
+      {namen.length > 0 && (
+        <Mehrfach
+          frage="Teile, die du im Plan selbst gewählt hast" gewaehlt={entwurf.behalten ? ['behalten'] : []} onChange={(liste) => aendere({ behalten: liste.length > 0 })}
+          optionen={[{ wert: 'behalten', titel: 'Stehen lassen', text: namen.join(', ') }]}
+        />
+      )}
+    </>
   )
 }
 

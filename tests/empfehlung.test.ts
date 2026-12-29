@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'vitest'
 import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
-import { bewerte, empfehle, guenstiger, staerker, type Empfehlung, type Welt } from '../src/logik/empfehlung'
-import { AUFLOESUNGEN, SPIELE, leeresProdukt, type Antworten, type Kategorie, type Produkt, type Setup } from '../src/logik/modell'
+import { bewerte, empfehle, festeAus, guenstiger, staerker, type Empfehlung, type Welt } from '../src/logik/empfehlung'
+import { AUFLOESUNGEN, SPIELE, leeresProdukt, type Antworten, type Kategorie, type Position, type Produkt, type Setup } from '../src/logik/modell'
 import { gamingAntworten, officeAntworten } from './hilfen'
 
 const welt: Welt = { katalog, fps: fpsTabellen }
 
-function ok(a: Antworten, w = welt): Extract<Empfehlung, { art: 'ok' }> {
-  const e = empfehle(a, w)
+function ok(a: Antworten, w = welt, feste?: Position[]): Extract<Empfehlung, { art: 'ok' }> {
+  const e = empfehle(a, w, feste)
   if (e.art !== 'ok') throw new Error(`erwartet: ok, bekommen: ${JSON.stringify(e).slice(0, 300)}`)
   return e
 }
@@ -127,6 +127,127 @@ describe('Vorhandene Teile', () => {
   test('unbekannte Eckdaten führen zu "nicht prüfbar", nicht zu "passt"', () => {
     const { setup } = ok({ ...gamingAntworten, vorhanden: [leeresProdukt('gehaeuse', 'Mein Gehäuse')] })
     expect(bewerte(setup, welt).pruefungen.find((p) => p.regel === 'kartenlaenge')?.ergebnis).toBe('nicht-pruefbar')
+  })
+})
+
+const gewaehlt = (kategorie: Kategorie, produktId: string, id: string = kategorie): Position => ({
+  id, kategorie, menge: 1, teil: { art: 'katalog', produktId }, status: 'will', fixiert: true, begruendung: null,
+})
+const irgendeins = (kategorie: Kategorie, wahl: (p: Produkt) => boolean = () => true) => katalog.find((p) => p.kategorie === kategorie && p.preis && wahl(p))!
+
+describe('Selbst gewählte Teile', () => {
+  const teuer = katalog.filter((p) => p.kategorie === 'grafikkarte' && p.preis).toSorted((x, y) => y.preis!.cent - x.preis!.cent)[0]!
+  const a = { ...gamingAntworten, budgetCent: euro(3500) }
+
+  test('bleiben stehen, zählen beim Preis mit, und der Rest passt dazu', () => {
+    const { setup } = ok(a, welt, [gewaehlt('grafikkarte', teuer.id)])
+    expect(setup.positionen.filter((p) => p.kategorie === 'grafikkarte')).toEqual([gewaehlt('grafikkarte', teuer.id)])
+    const b = bewerte(setup, welt)
+    expect(b.preisCent).toBeGreaterThan(teuer.preis!.cent)
+    expect(b.preisCent).toBeLessThanOrEqual(a.budgetCent)
+    expect(b.pruefungen.filter((p) => p.ergebnis === 'fehler')).toEqual([])
+  })
+
+  test('sind sie allein schon zu teuer, stimmt der Fehlbetrag', () => {
+    const arm = { ...a, budgetCent: euro(500) }
+    const e = empfehle(arm, welt, [gewaehlt('grafikkarte', teuer.id)])
+    if (e.art !== 'zu-teuer') throw new Error(e.art)
+    expect(bewerte(e.guenstigstes, welt).preisCent).toBe(arm.budgetCent + e.fehltCent)
+  })
+
+  test.each([1300, 1500, 1700, 1900, 2200, 2600].map(euro))('zusammen mit ihnen bleibt alles im Budget von %i Cent, oder der Fehlbetrag stimmt', (budgetCent) => {
+    const e = empfehle({ ...a, budgetCent, gaming: { spiele: ['cyberpunk'], aufloesung: 'uhd', zielFps: 144, grafik: 'hoch' } }, welt, [gewaehlt('grafikkarte', teuer.id)])
+    if (e.art === 'unmoeglich') throw new Error(e.erklaerung)
+    if (e.art === 'ok') expect(bewerte(e.setup, welt).preisCent).toBeLessThanOrEqual(budgetCent)
+    else expect(bewerte(e.guenstigstes, welt).preisCent).toBe(budgetCent + e.fehltCent)
+  })
+
+  test('auch außerhalb des Umfangs bleiben sie dabei', () => {
+    const headset = irgendeins('headset')
+    const { setup } = ok({ ...a, umfang: ['pc'] }, welt, [gewaehlt('headset', headset.id)])
+    expect(produkt(setup, 'headset')?.id).toBe(headset.id)
+  })
+
+  test('ein begonnener PC blockiert keine Empfehlung für etwas anderes', () => {
+    const cpu = irgendeins('cpu', (p) => p.kategorie === 'cpu' && p.daten.kuehlerDabei === false)
+    const { setup } = ok({ ...a, umfang: ['maus'] }, welt, [gewaehlt('cpu', cpu.id)])
+    expect(setup.positionen.map((p) => p.kategorie)).toEqual(['cpu', 'maus'])
+  })
+
+  test('gibt es nichts Passendes dazu, wird das Teil beim Namen genannt', () => {
+    const exot = leeresProdukt('mainboard', 'Uraltes Board', { sockel: 'LGA775', ramTyp: 'DDR4' })
+    const e = empfehle(a, welt, [{ ...gewaehlt('mainboard', ''), teil: { art: 'eigen', produkt: exot } }])
+    expect(e.art === 'unmoeglich' && e.erklaerung).toContain('Uraltes Board')
+  })
+
+  test('die Antworten kennen genau die vorhandenen Teile, nicht die selbst gewählten', () => {
+    const maus = irgendeins('maus')
+    const feste = [gewaehlt('grafikkarte', teuer.id), { ...gewaehlt('maus', maus.id, 'habe-maus'), status: 'habe' as const }]
+    const { setup } = ok({ ...a, umfang: ['pc', 'maus'] }, welt, feste)
+    expect(setup.antworten?.vorhanden.map((p) => p.id)).toEqual([maus.id])
+    expect(setup.positionen.filter((p) => p.kategorie === 'maus')).toEqual([feste[1]])
+  })
+
+  test('festeAus findet Festgelegtes, Vorhandenes und alles, was schon bestellt ist', () => {
+    const { setup } = ok(a)
+    expect(festeAus(setup)).toEqual([])
+    const positionen = setup.positionen.map((p) => (p.id === 'cpu' ? { ...p, status: 'bestellt' as const } : p.id === 'ram' ? { ...p, fixiert: true } : p))
+    expect(festeAus({ ...setup, positionen }).map((p) => p.id)).toEqual(['cpu', 'ram'])
+  })
+})
+
+describe('Umgebaute Setups', () => {
+  const start = ok({ ...gamingAntworten, budgetCent: euro(2000), umfang: ['pc', 'monitor', 'maus'] }).setup
+  const alleSchritte = (setup: Setup) => [guenstiger, staerker].flatMap((richtung) => {
+    const liste: Setup[] = []
+    for (let s = richtung(setup, welt); s; s = richtung(s.setup, welt)) liste.push(s.setup)
+    return liste
+  })
+
+  test('was entfernt wurde, kommt nicht zurück', () => {
+    const ohne = { ...start, positionen: start.positionen.filter((p) => p.id !== 'maus') }
+    const danach = alleSchritte(ohne)
+    expect(danach.length).toBeGreaterThan(0)
+    for (const s of danach) expect(s.positionen.map((p) => p.kategorie)).not.toContain('maus')
+  })
+
+  test('was dazukam, bleibt, und Mengen bleiben gleich', () => {
+    const ssd = irgendeins('ssd')
+    const mehr = { ...start, positionen: [...start.positionen.map((p) => (p.id === 'monitor' ? { ...p, menge: 2 } : p)), gewaehlt('ssd', ssd.id, 'ssd-2')] }
+    const danach = alleSchritte(mehr)
+    expect(danach.length).toBeGreaterThan(0)
+    for (const s of danach) {
+      expect(s.positionen.find((p) => p.id === 'ssd-2')).toEqual(gewaehlt('ssd', ssd.id, 'ssd-2'))
+      expect(s.positionen.find((p) => p.id === 'monitor')?.menge).toBe(2)
+    }
+  })
+
+  test('ein vorhandenes Teil aus dem Katalog kostet nichts und zählt nicht bei den Wünschen', () => {
+    const weiss = { ...gamingAntworten.vorlieben, farbe: 'weiß' as const }
+    const schwarz = irgendeins('monitor', (p) => p.farbe === 'schwarz')
+    const feste = [{ ...gewaehlt('monitor', schwarz.id, 'habe-monitor'), status: 'habe' as const }]
+    const { setup } = ok({ ...gamingAntworten, umfang: ['monitor'], vorlieben: weiss }, welt, feste)
+    expect(bewerte(setup, welt)).toMatchObject({ preisCent: 0, wuensche: [] })
+  })
+})
+
+describe('Setups ohne Assistent', () => {
+  const karte = irgendeins('grafikkarte', (p) => p.kategorie === 'grafikkarte' && p.daten.chip === 'rtx-5060')
+  const cpu = irgendeins('cpu')
+  const leer: Setup = { version: 1, id: 'plan', name: 'Mein Plan', budgetCent: null, gaming: null, antworten: null, positionen: [gewaehlt('cpu', cpu.id), gewaehlt('grafikkarte', karte.id)] }
+
+  test('ohne Budget gibt es keinen Rest', () => {
+    expect(bewerte(leer, welt)).toMatchObject({ preisCent: cpu.preis!.cent + karte.preis!.cent, restCent: null, fps: [], wuensche: [] })
+  })
+
+  test('mit gewählten Spielen gibt es trotzdem eine FPS-Schätzung', () => {
+    const { fps } = bewerte({ ...leer, gaming: gamingAntworten.gaming }, welt)
+    expect(fps).toHaveLength(1)
+    expect(fps[0]!.schaetzung.art).not.toBe('keine')
+  })
+
+  test('ohne Antworten gibt es kein günstiger oder stärker', () => {
+    expect([guenstiger(leer, welt), staerker(leer, welt)]).toEqual([null, null])
   })
 })
 

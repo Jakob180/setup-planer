@@ -35,7 +35,8 @@ export type Wunsch = { text: string; erfuellt: boolean }
 
 export type Bewertung = {
   preisCent: number
-  restCent: number
+  /** `null`, solange kein Budget feststeht */
+  restCent: number | null
   /** Teile ohne bekannten Preis. Sie fehlen in der Summe. */
   ohnePreis: string[]
   pruefungen: Pruefung[]

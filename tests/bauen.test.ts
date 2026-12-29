@@ -1,0 +1,168 @@
+import { describe, expect, test } from 'vitest'
+import { fpsTabellen } from '../src/fps-daten'
+import { katalog } from '../src/katalog'
+import {
+  bearbeite, bestandswert, entferne, fehlt, festeFuerPlan, fixiere, gleicheAb, leeresSetup, marktplaetze, setze, setzeBudget, setzeGaming, setzeMenge,
+  setzeWert, uebernimm,
+} from '../src/logik/bauen'
+import { bewerte, empfehle, type Welt } from '../src/logik/empfehlung'
+import { leeresProdukt, setupSchema, type Kategorie, type Produkt, type Setup } from '../src/logik/modell'
+import { gamingAntworten } from './hilfen'
+
+const welt: Welt = { katalog, fps: fpsTabellen }
+const alle = (k: Kategorie) => katalog.filter((p) => p.kategorie === k && p.preis).toSorted((x, y) => x.preis!.cent - y.preis!.cent)
+const ausKatalog = (p: Produkt) => ({ kategorie: p.kategorie, teil: { art: 'katalog' as const, produktId: p.id } })
+const eigen = (produkt: Produkt) => ({ kategorie: produkt.kategorie, teil: { art: 'eigen' as const, produkt } })
+const ids = (s: Setup) => s.positionen.map((p) => p.id)
+const position = (s: Setup, id: string) => s.positionen.find((p) => p.id === id)
+
+const leer = leeresSetup('plan', 'Mein Plan')
+const empfohlen = (() => {
+  const e = empfehle({ ...gamingAntworten, budgetCent: 200000 }, welt)
+  if (e.art !== 'ok') throw new Error(e.art)
+  return e.setup
+})()
+
+describe('Teile setzen', () => {
+  test('ein neues Teil bekommt einen eigenen Platz und gilt als selbst gewählt', () => {
+    const s = setze(leer, ausKatalog(alle('ssd')[0]!), welt)
+    expect(s.positionen).toEqual([{ id: 'ssd', ...ausKatalog(alle('ssd')[0]!), menge: 1, status: 'will', fixiert: true, begruendung: null }])
+  })
+
+  test('SSDs, Monitore und Arbeitsspeicher darf es mehrfach geben, alles andere ersetzt das alte', () => {
+    const [ssd1, ssd2] = alle('ssd')
+    expect(ids(setze(setze(leer, ausKatalog(ssd1!), welt), ausKatalog(ssd2!), welt))).toEqual(['ssd', 'ssd-2'])
+    const [karte1, karte2] = alle('grafikkarte')
+    const s = setze(setze(leer, ausKatalog(karte1!), welt), ausKatalog(karte2!), welt)
+    expect(s.positionen).toMatchObject([{ id: 'grafikkarte', teil: { produktId: karte2!.id } }])
+  })
+
+  test('beim Tauschen bleiben Platz und Menge', () => {
+    const [a, b] = alle('monitor')
+    const s = setzeMenge(setze(leer, ausKatalog(a!), welt), 'monitor', 2, welt)
+    expect(setze(s, { ...ausKatalog(b!), statt: 'monitor' }, welt).positionen).toMatchObject([{ id: 'monitor', menge: 2, teil: { produktId: b!.id } }])
+  })
+
+  test('die Reihenfolge ist immer gleich', () => {
+    const s = (['maus', 'grafikkarte', 'cpu'] as const).reduce((x, k) => setze(x, ausKatalog(alle(k)[0]!), welt), leer)
+    expect(ids(s)).toEqual(['cpu', 'grafikkarte', 'maus'])
+  })
+
+  test('jedes Ergebnis lässt sich speichern und wieder laden', () => {
+    const s = setze(empfohlen, eigen(leeresProdukt('headset', 'Mein Headset')), welt)
+    expect(setupSchema.parse(JSON.parse(JSON.stringify(s)))).toEqual(s)
+  })
+})
+
+describe('Ein empfohlenes Setup umbauen', () => {
+  test('nach dem Tausch stimmen die Begründungen der anderen Teile wieder', () => {
+    const alt = position(empfohlen, 'netzteil')!.begruendung
+    const stark = alle('grafikkarte').at(-1)!
+    const s = setze(empfohlen, ausKatalog(stark), welt)
+    expect(position(s, 'grafikkarte')).toMatchObject({ fixiert: true, begruendung: null })
+    expect(position(s, 'netzteil')!.begruendung).not.toBe(alt)
+  })
+
+  test('freigegeben ist ein Teil wieder eine normale Empfehlung mit Begründung', () => {
+    const s = fixiere(setze(empfohlen, ausKatalog(alle('grafikkarte')[0]!), welt), 'grafikkarte', false, welt)
+    expect(position(s, 'grafikkarte')).toMatchObject({ fixiert: false, begruendung: expect.any(String) })
+  })
+
+  test('festlegen ändert nur das Schloss', () => {
+    const s = fixiere(empfohlen, 'cpu', true, welt)
+    expect(position(s, 'cpu')).toEqual({ ...position(empfohlen, 'cpu'), fixiert: true })
+  })
+
+  test('Budget und Spiele gelten auch für die nächste Empfehlung', () => {
+    const g = { ...gamingAntworten.gaming!, zielFps: 60 }
+    const s = setzeGaming(setzeBudget(empfohlen, 99900), g)
+    expect(s).toMatchObject({ budgetCent: 99900, gaming: g, antworten: { budgetCent: 99900, gaming: g } })
+  })
+
+  test('Budget und Spiele darf man weglassen, die Antworten bleiben gültig', () => {
+    const s = setzeGaming(setzeBudget(empfohlen, null), null)
+    expect(s).toMatchObject({ budgetCent: null, gaming: null, antworten: empfohlen.antworten })
+    expect(setupSchema.safeParse(s).success).toBe(true)
+  })
+
+  test('entfernen und Menge: Preis folgt sofort', () => {
+    const preis = (s: Setup) => bewerte(s, welt).preisCent
+    const monitor = katalog.find((p) => p.id === (position(empfohlen, 'monitor')!.teil as { produktId: string }).produktId)!.preis!.cent
+    expect(preis(entferne(empfohlen, 'monitor', welt))).toBe(preis(empfohlen) - monitor)
+    expect(preis(setzeMenge(empfohlen, 'monitor', 3, welt))).toBe(preis(empfohlen) + 2 * monitor)
+    expect(position(setzeMenge(empfohlen, 'monitor', 0, welt), 'monitor')?.menge).toBe(1)
+  })
+})
+
+describe('Jetziges Setup', () => {
+  const habe = { status: 'habe' as const }
+  const alteCpu = leeresProdukt('cpu', 'Alter i5', { kerne: 4 })
+  const bestand = setze(setze(leeresSetup('bestand', 'Jetziges Setup'), { ...eigen(alteCpu), ...habe }, welt), { ...ausKatalog(alle('maus')[0]!), ...habe }, welt)
+
+  test('Teile kosten nichts', () => {
+    expect(bewerte(bestand, welt).preisCent).toBe(0)
+    expect(bestand.positionen.every((p) => p.status === 'habe')).toBe(true)
+  })
+
+  test('der Wert ist die Summe der eigenen Angaben, daneben steht der heutige Neupreis', () => {
+    const maus = alle('maus')[0]!.preis!.cent
+    expect(bestandswert(bestand, welt)).toEqual({ wertCent: 0, ohneWert: 2, neuCent: maus, neuAnzahl: 1 })
+    expect(bestandswert(setzeWert(bestand, 'cpu', 3500), welt)).toEqual({ wertCent: 3500, ohneWert: 1, neuCent: maus, neuAnzahl: 1 })
+  })
+
+  test('Angaben berichtigen lässt den eingetragenen Wert stehen, ein anderes Teil löscht ihn', () => {
+    const s = setzeWert(bestand, 'cpu', 3500)
+    const richtig = leeresProdukt('cpu', 'Alter i7', { kerne: 4 })
+    expect(position(bearbeite(s, 'cpu', richtig, welt), 'cpu')).toMatchObject({ teil: { produkt: richtig }, privat: { wertCent: 3500 } })
+    expect(position(setze(s, { ...eigen(richtig), ...habe, statt: 'cpu' }, welt), 'cpu')!.privat).toBeUndefined()
+  })
+
+  test('ein Teil in den Plan übernehmen: es ersetzt das geplante, kostet nichts und nimmt nichts Privates mit', () => {
+    const s = uebernimm(empfohlen, position(setzeWert(bestand, 'cpu', 3500), 'cpu')!, welt)
+    expect(s.positionen.filter((p) => p.kategorie === 'cpu')).toMatchObject([{ id: 'habe-cpu', status: 'habe', fixiert: true }])
+    expect(position(s, 'habe-cpu')).not.toHaveProperty('privat')
+    expect(s.antworten!.vorhanden).toEqual([alteCpu])
+  })
+
+  test('wird es im Plan wieder getauscht, gehört es nicht mehr zu den vorhandenen', () => {
+    const s = setze(uebernimm(empfohlen, position(bestand, 'cpu')!, welt), ausKatalog(alle('cpu')[0]!), welt)
+    expect(s.positionen.filter((p) => p.kategorie === 'cpu')).toMatchObject([{ id: 'cpu', status: 'will' }])
+    expect(s.antworten!.vorhanden).toEqual([])
+  })
+
+  test('der Plan folgt, wenn sich das jetzige Setup ändert', () => {
+    const plan = uebernimm(leer, position(bestand, 'cpu')!, welt)
+    const richtig = leeresProdukt('cpu', 'Alter i7', { kerne: 4 })
+    expect(gleicheAb(plan, bearbeite(bestand, 'cpu', richtig, welt), welt).positionen).toMatchObject([{ id: 'habe-cpu', teil: { produkt: richtig } }])
+    expect(gleicheAb(plan, entferne(bestand, 'cpu', welt), welt).positionen).toEqual([])
+    expect(gleicheAb(plan, setzeWert(bestand, 'cpu', 100), welt)).toEqual(plan)
+  })
+
+  test('Vorgaben für den Assistenten: Angehaktes aus dem Bestand und auf Wunsch die selbst gewählten Teile', () => {
+    const plan = [alle('cpu')[0]!, alle('grafikkarte')[0]!].reduce((s, p) => setze(s, ausKatalog(p), welt), empfohlen)
+    const vorgaben = (behalten: boolean) => festeFuerPlan(plan, bestand, ['cpu', 'gibt-es-nicht'], behalten).map((p) => p.id)
+    // Der vorhandene Prozessor schlägt den selbst gewählten, einen zweiten braucht niemand.
+    expect(vorgaben(true)).toEqual(['habe-cpu', 'grafikkarte'])
+    expect(vorgaben(false)).toEqual(['habe-cpu'])
+  })
+
+  test('Suchlinks enthalten den Namen und sonst nichts', () => {
+    const links = marktplaetze(leeresProdukt('grafikkarte', 'GTX 1060 & Co'))
+    expect(links.length).toBeGreaterThan(1)
+    for (const { url } of links) {
+      expect(url).toMatch(/^https:/)
+      expect(url).toContain('GTX%201060%20%26%20Co')
+    }
+  })
+})
+
+describe('Was noch fehlt', () => {
+  test('ein begonnener PC nennt die Teile, ohne die er nicht läuft', () => {
+    expect(fehlt(setze(leer, ausKatalog(alle('cpu')[0]!), welt))).toEqual(['mainboard', 'ram', 'ssd', 'netzteil', 'gehaeuse'])
+  })
+
+  test('ohne PC-Teile und beim fertigen PC fehlt nichts', () => {
+    expect(fehlt(setze(leer, ausKatalog(alle('maus')[0]!), welt))).toEqual([])
+    expect(fehlt(empfohlen)).toEqual([])
+  })
+})

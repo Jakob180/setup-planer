@@ -1,0 +1,89 @@
+import { describe, expect, test } from 'vitest'
+import { fpsTabellen } from '../src/fps-daten'
+import { katalog } from '../src/katalog'
+import { ECKDATEN, alsEingabe, eigenesProdukt, leereEingabe, type EigeneEingabe } from '../src/logik/eigen'
+import { pruefe } from '../src/logik/kompatibilitaet'
+import { KATEGORIEN, produktSchema } from '../src/logik/modell'
+
+const HEUTE = '2026-12-29'
+const mache = (e: Partial<EigeneEingabe> & Pick<EigeneEingabe, 'kategorie'>) => eigenesProdukt({ ...leereEingabe(e.kategorie), ...e }, katalog, HEUTE)
+const produkt = (e: Parameters<typeof mache>[0]) => {
+  const x = mache(e)
+  if ('fehler' in x) throw new Error(JSON.stringify(x.fehler))
+  return x.produkt
+}
+
+describe('Name, Preis und Link', () => {
+  test('alle drei landen im Produkt, der Preis mit dem heutigen Datum', () => {
+    const p = produkt({ kategorie: 'maus', name: ' Meine Maus ', preis: '49,90', link: 'https://shop.at/maus' })
+    expect(p).toMatchObject({ modell: 'Meine Maus', preis: { cent: 4990, datum: HEUTE, haendler: 'shop.at', url: 'https://shop.at/maus' } })
+  })
+
+  test('Preis und Link dürfen fehlen', () => {
+    expect(produkt({ kategorie: 'maus', name: 'M' }).preis).toBeNull()
+    expect(produkt({ kategorie: 'maus', name: 'M', preis: '20' }).preis).toMatchObject({ cent: 2000, url: null, haendler: null })
+  })
+
+  test('ein Link ohne https:// wird ergänzt', () => {
+    expect(produkt({ kategorie: 'maus', name: 'M', preis: '20', link: 'www.shop.at/x' }).preis).toMatchObject({ url: 'https://www.shop.at/x', haendler: 'shop.at' })
+  })
+
+  test.each([
+    ['name', { name: '' }], ['preis', { preis: 'viel' }], ['preis', { preis: '-5' }],
+    ['link', { link: 'javascript:alert(1)', preis: '5' }], ['link', { link: 'kein link', preis: '5' }],
+    ['preis', { link: 'https://shop.at', preis: '' }],
+  ])('Fehler beim Feld %s: %o', (feld, eingabe) => {
+    const x = mache({ kategorie: 'maus', name: 'M', ...eingabe })
+    expect('fehler' in x && Object.keys(x.fehler)).toEqual([feld])
+  })
+})
+
+describe('Eckdaten', () => {
+  test('Angaben werden übernommen, der Rest bleibt unbekannt', () => {
+    expect(produkt({ kategorie: 'cpu', name: 'Alt', eckdaten: { sockel: 'AM4', kerne: '6' } })).toMatchObject({ daten: { sockel: 'AM4', kerne: 6, tdpW: null } })
+  })
+
+  test('ein bekannter Chip bringt Name und Daten mit, aber keinen Preis und keine Verpackungsdaten', () => {
+    expect(produkt({ kategorie: 'cpu', eckdaten: { chip: 'ryzen-5-5600' } })).toMatchObject({
+      modell: 'AMD Ryzen 5 5600', preis: null, daten: { sockel: 'AM4', kerne: 6, tdpW: 65, kuehlerDabei: null },
+    })
+  })
+
+  test('Unsinn in einem Zahlenfeld wird gemeldet', () => {
+    const x = mache({ kategorie: 'netzteil', name: 'Altes', eckdaten: { watt: 'viel' } })
+    expect('fehler' in x && x.fehler.watt).toMatch(/Zahl/)
+  })
+
+  test('jede angebotene Antwort ergibt ein gültiges Produkt und lässt sich wieder bearbeiten', () => {
+    for (const kategorie of KATEGORIEN) {
+      for (const frage of ECKDATEN[kategorie] ?? []) {
+        for (const wert of frage.optionen?.map((o) => o.wert) ?? ['100']) {
+          const p = produkt({ kategorie, name: 'X', eckdaten: { [frage.feld]: wert } })
+          expect(produktSchema.safeParse(p).success).toBe(true)
+          expect(alsEingabe(p).eckdaten[frage.feld], `${kategorie}.${frage.feld}`).toBe(wert)
+        }
+      }
+    }
+  })
+
+  test('ältere PCs lassen sich eintragen, die zwei Fassungen von LGA1151 gelten als verschieden', () => {
+    const sockel = ECKDATEN.cpu!.find((f) => f.feld === 'sockel')!.optionen!.map((o) => o.wert)
+    expect(sockel).toEqual(expect.arrayContaining(['LGA1150', 'LGA1200']))
+    const [alt, neu] = sockel.filter((s) => s.startsWith('LGA1151'))
+    const cpu = produkt({ kategorie: 'cpu', name: 'CPU', eckdaten: { sockel: alt! } })
+    const board = (s: string) => produkt({ kategorie: 'mainboard', name: 'Board', eckdaten: { sockel: s, ramTyp: 'DDR3' } })
+    const urteil = (s: string) => pruefe([{ produkt: cpu, menge: 1 }, { produkt: board(s), menge: 1 }]).find((p) => p.regel === 'sockel')?.ergebnis
+    expect([urteil(alt!), urteil(neu!)]).toEqual(['ok', 'fehler'])
+  })
+
+  test('Bearbeiten und Speichern ohne Änderung ändert nichts', () => {
+    const p = produkt({ kategorie: 'grafikkarte', name: 'Alte Karte', preis: '120,50', link: 'https://shop.at/k', eckdaten: { chip: 'rtx-3060', laengeMm: '240' } })
+    expect(eigenesProdukt(alsEingabe(p), katalog, HEUTE)).toEqual({ produkt: p })
+  })
+
+  test('zu jedem auswählbaren Prozessor und jeder Grafikkarte gibt es Messdaten', () => {
+    const chips = (k: 'cpu' | 'grafikkarte') => ECKDATEN[k]!.find((f) => f.feld === 'chip')!.optionen!.map((o) => o.wert)
+    expect(chips('cpu').toSorted()).toEqual(fpsTabellen.prozessoren.map((p) => p.chip).toSorted())
+    expect(chips('grafikkarte').toSorted()).toEqual(fpsTabellen.karten.map((p) => p.chip).toSorted())
+  })
+})

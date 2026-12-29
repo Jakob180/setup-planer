@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { festeEinheiten, type Kategorie } from '../logik/modell'
+import { KATEGORIE_NAMEN, festeEinheiten, type Position, type Setup } from '../logik/modell'
 
 export const datum = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' })
 export const heute = () => new Date().toLocaleDateString('sv-SE')
+
+/** Für Eingabefelder: 1.700 oder 49,90, ohne Eurozeichen */
+export const alsBetrag = (cent: number | null) => (cent === null ? '' : (cent / 100).toLocaleString('de-DE', { minimumFractionDigits: cent % 100 ? 2 : 0 }))
 
 export const titelVon = (p: { hersteller: string; modell: string }) => festeEinheiten(`${p.hersteller} ${p.modell}`.trim())
 
@@ -39,5 +42,8 @@ export const FELD_NAMEN: Record<string, string> = {
   panel: 'Panel', hoehenverstellbar: 'Höhenverstellbar', verbindung: 'Verbindung', layout: 'Layout', dpi: 'dpi', mikrofon: 'Mikrofon', sprache: 'Sprache',
 }
 
-/** Kategorien, die zum PC selbst gehören */
-export const PC_TEILE: Kategorie[] = ['cpu', 'kuehler', 'mainboard', 'ram', 'grafikkarte', 'ssd', 'netzteil', 'gehaeuse']
+/** "Monitor", und wenn es mehrere gibt "Monitor 2" */
+export function platzName(position: Position, setup: Setup): string {
+  const n = setup.positionen.filter((p) => p.kategorie === position.kategorie).indexOf(position)
+  return KATEGORIE_NAMEN[position.kategorie] + (n > 0 ? ` ${n + 1}` : '')
+}

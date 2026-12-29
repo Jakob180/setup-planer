@@ -1,19 +1,22 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { Assistent } from './assistent/Assistent'
-import { Ergebnis } from './ergebnis/Ergebnis'
+import { Auswahl } from './auswahl/Auswahl'
+import { Melder } from './Meldung'
 import { Offenlegung } from './Offenlegung'
 import { Quellen } from './Quellen'
-import { useRoute } from './route'
-import { Start } from './Start'
+import { useRoute, zerlege } from './route'
+import { Bestand } from './uebersicht/Bestand'
+import { Plan } from './uebersicht/Plan'
 import { THEMEN, useZustand, type Zustand } from './zustand'
 
 const REPO = 'https://github.com/Jakob180/setup-planer'
 
 export function App() {
   const zustand = useZustand()
-  const [seite = '', ...rest] = useRoute()
+  const { basis, auswahl } = zerlege(useRoute())
+  const [seite = '', ...rest] = basis
   const inhalt = useRef<HTMLElement>(null)
-  const adresse = [seite, ...rest].join('/')
+  const adresse = basis.join('/')
   const erste = useRef(true)
 
   // Beim Seitenwechsel nach oben und die Überschrift ansagen, wie es ein normaler Seitenaufruf täte.
@@ -28,10 +31,13 @@ export function App() {
     h1?.focus({ preventScroll: true })
   }, [adresse, seite])
 
+  const plan = () => <Plan zustand={zustand} />
   const seiten: Record<string, () => ReactNode> = {
-    '': () => <Start zustand={zustand} />,
+    '': plan,
+    // So hieß die Seite früher, gespeicherte Links sollen weiter gehen.
+    ergebnis: plan,
+    jetzt: () => <Bestand zustand={zustand} />,
     assistent: () => <Assistent zustand={zustand} schritt={rest[0]} />,
-    ergebnis: () => <Ergebnis zustand={zustand} />,
     quellen: () => <Quellen />,
     offenlegung: () => <Offenlegung repo={REPO} />,
   }
@@ -39,7 +45,7 @@ export function App() {
   return (
     <>
       <a className="sprung" href="#inhalt" onClick={(e) => { e.preventDefault(); inhalt.current?.focus() }}>Zum Inhalt springen</a>
-      <Kopf zustand={zustand} />
+      <Kopf zustand={zustand} seite={seite} />
       <main id="inhalt" ref={inhalt} tabIndex={-1}>{(seiten[seite] ?? NichtGefunden)()}</main>
       <footer>
         <p>Preise sind Momentaufnahmen, es gilt der Preis im Shop. Keine Werbung, keine bezahlten Links.</p>
@@ -49,18 +55,21 @@ export function App() {
           <a href={REPO}>Quellcode</a>
         </nav>
       </footer>
+      {seite !== 'assistent' && <Melder zustand={zustand} />}
+      {auswahl && <Auswahl key={`${adresse} ${auswahl.kategorie} ${auswahl.platz}`} zustand={zustand} basis={basis} {...auswahl} />}
     </>
   )
 }
 
-function Kopf({ zustand }: { zustand: Zustand }) {
+const MENUE = [['', 'Mein Plan'], ['jetzt', 'Jetziges Setup'], ['assistent', 'Assistent']] as const
+
+function Kopf({ zustand, seite }: { zustand: Zustand; seite: string }) {
   const namen = { auto: 'Auto', hell: 'Hell', dunkel: 'Dunkel' }
   return (
     <header>
       <a className="marke" href="#/">Setup-Planer</a>
       <nav aria-label="Hauptmenü">
-        <a href="#/assistent">Planen</a>
-        {zustand.setup && <a href="#/ergebnis">Mein Setup</a>}
+        {MENUE.map(([pfad, name]) => <a key={pfad} href={`#/${pfad}`} aria-current={pfad === seite ? 'page' : undefined}>{name}</a>)}
       </nav>
       <label className="thema">
         <span className="nur-vorlesen">Farbschema</span>
@@ -75,6 +84,6 @@ function Kopf({ zustand }: { zustand: Zustand }) {
 const NichtGefunden = () => (
   <section className="text">
     <h1 tabIndex={-1}>Diese Seite gibt es nicht</h1>
-    <p><a href="#/">Zur Startseite</a></p>
+    <p><a href="#/">Zu deinem Plan</a></p>
   </section>
 )

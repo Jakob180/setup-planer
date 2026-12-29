@@ -42,6 +42,6 @@ export function monitoranschluss({ eins, alle }: Auswahl): Urteil {
   if (monitore.some((m) => !m.anschluesse)) return unbekannt('welche Anschlüsse der Monitor hat,')
   const eingaenge = monitore.map((m) => [...new Set(einzeln(m.anschluesse!))])
   return verteile(eingaenge, frei)
-    ? ['ok', `${monitore.length === 1 ? 'Der Monitor lässt' : `Alle ${monitore.length} Monitore lassen`} sich direkt anschließen (${namen(frei)}).`]
+    ? ['ok', `${monitore.length === 1 ? 'Der Monitor lässt' : monitore.length === 2 ? 'Beide Monitore lassen' : `Alle ${monitore.length} Monitore lassen`} sich direkt anschließen (${namen(frei)}).`]
     : ['warnung', `Nur mit Adapter: ${namen(frei)} am PC und ${namen(eingaenge.flat())} am Monitor passen nicht direkt zusammen.`]
 }

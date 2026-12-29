@@ -83,7 +83,7 @@ test('private Kaufdaten stehen getrennt von den übrigen Angaben einer Position'
         status: 'will',
         fixiert: false,
         begruendung: 'Reicht mit Reserve.',
-        privat: { bezahltCent: 5000, kaufdatum: null, haendler: null, garantieEnde: null, notiz: 'geheim' },
+        privat: { bezahltCent: 5000, kaufdatum: null, haendler: null, garantieEnde: null, notiz: 'geheim', wertCent: null },
       },
     ],
   })
@@ -102,5 +102,25 @@ describe('Beträge und Einheiten brechen nicht um', () => {
     expect(festeEinheiten('höchstens rund 308 W, dieses Netzteil liefert 550 W und mehr')).toBe('höchstens rund 308 W, dieses Netzteil liefert 550 W und mehr')
     expect(festeEinheiten('32 GB DDR5-6000 (2 × 16 GB)')).toBe('32 GB DDR5-6000 (2 × 16 GB)')
     expect(festeEinheiten('2 Plätze, 6 Kerne, 24 Watt')).toBe('2 Plätze, 6 Kerne, 24 Watt')
+  })
+})
+
+describe('Setups ohne Assistent', () => {
+  const setup = { version: 1, id: 'plan', name: 'Mein Plan', budgetCent: null, gaming: null, antworten: null, positionen: [] }
+
+  test('ein leeres Setup ohne Budget ist gültig', () => {
+    expect(setupSchema.safeParse(setup).error).toBeUndefined()
+  })
+
+  test('ein Setup aus Phase 1 ohne Spiele-Angabe lässt sich weiter laden', () => {
+    const { gaming: _, ...alt } = setup
+    expect(setupSchema.parse({ ...alt, budgetCent: 150000 })).toMatchObject({ gaming: null, budgetCent: 150000 })
+  })
+
+  test('ein eigener Preis braucht weder Händler noch Link, ein Link muss aber https sein', () => {
+    const mitPreis = (url: string | null) => produktSchema.safeParse({ ...netzteil, preis: { cent: 5000, datum: '2026-12-29', haendler: null, url, lieferbar: null } }).success
+    expect(mitPreis(null)).toBe(true)
+    expect(mitPreis('https://example.com')).toBe(true)
+    expect(mitPreis('javascript:alert(1)')).toBe(false)
   })
 })

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { AUFLOESUNGEN, kategorieSchema, produktSchema } from './produkt'
+import { AUFLOESUNGEN, kategorieSchema, produktSchema, type Kategorie } from './produkt'
 
 export const ZWECKE = ['gaming', 'office'] as const
 export type Zweck = (typeof ZWECKE)[number]
@@ -59,12 +59,14 @@ export const antwortenSchema = z
 export type Antworten = z.infer<typeof antwortenSchema>
 
 /** Bleibt auf dem Gerät. Beim Teilen per Link wird genau dieser Block weggelassen. */
-const kaufdatenSchema = z.strictObject({
+const privatSchema = z.strictObject({
   bezahltCent: cent.nullable(),
   kaufdatum: z.iso.date().nullable(),
   haendler: text.nullable(),
   garantieEnde: z.iso.date().nullable(),
   notiz: z.string().nullable(),
+  /** Was das Teil nach eigener Einschätzung gebraucht noch wert ist */
+  wertCent: cent.nullable(),
 })
 
 export const positionSchema = z.strictObject({
@@ -79,17 +81,31 @@ export const positionSchema = z.strictObject({
   /** Vom Nutzer festgelegt: "günstiger" und "stärker" lassen dieses Teil in Ruhe. */
   fixiert: z.boolean(),
   begruendung: text.nullable(),
-  privat: kaufdatenSchema.optional(),
+  privat: privatSchema.optional(),
 })
 export type Position = z.infer<typeof positionSchema>
+
+/** `ssd`, `ssd-2`, `ssd-3` … die erste, die noch frei ist */
+export function freieId(kategorie: Kategorie, vergeben: Iterable<string>): string {
+  const belegt = new Set(vergeben)
+  for (let n = 1; ; n++) {
+    const id = n === 1 ? kategorie : `${kategorie}-${n}`
+    if (!belegt.has(id)) return id
+  }
+}
 
 export const setupSchema = z.strictObject({
   version: z.literal(1),
   id: text,
   name: text,
-  budgetCent: z.number().int().positive(),
+  budgetCent: z.number().int().positive().nullable(),
+  /** Spiele und Ziel für die FPS-Schätzung. `null`: Es soll nichts geschätzt werden. */
+  gaming: gamingSchema.nullable().default(null),
   /** `null`, wenn das Setup ohne Assistent zusammengestellt wurde */
   antworten: antwortenSchema.nullable(),
   positionen: z.array(positionSchema),
 })
 export type Setup = z.infer<typeof setupSchema>
+export type Gaming = z.infer<typeof gamingSchema>
+export type Privat = z.infer<typeof privatSchema>
+export const leereNotizen: Privat = { bezahltCent: null, kaufdatum: null, haendler: null, garantieEnde: null, notiz: null, wertCent: null }

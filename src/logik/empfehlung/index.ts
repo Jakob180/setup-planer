@@ -1,19 +1,24 @@
-import { KATEGORIE_NAMEN, type Antworten, type UmfangTeil } from '../modell'
-import { bestes, machePlan, preisDer, type Plan } from './suche'
+import { KATEGORIE_NAMEN, type Antworten, type Position, type UmfangTeil } from '../modell'
+import { alsHabe, produktVon, vorhandeneAus } from './feste'
+import { bestes, festpreis, machePlan, preisDer, type Plan } from './suche'
 import { alsSetup } from './setup'
 import type { Empfehlung, Streichung, Welt } from './typen'
 
-export { bewerte, produktVon } from './setup'
+export { bewerte, frischeBegruendungen, geordnet } from './setup'
+export { festeAus, HABE_GRUND, produktVon, vorhandeneAus } from './feste'
 export { guenstiger, staerker } from './schritte'
 export type * from './typen'
 
 /**
  * Sucht das Setup mit dem meisten Nutzen im Budget. Geld, das keinen spürbaren Nutzen mehr bringt,
  * bleibt übrig. Die Regeln stehen in docs/regeln.md.
+ *
+ * `feste` sind Teile, die nicht zur Wahl stehen: vorhandene und selbst gewählte. Der Rest entsteht um sie herum.
  */
-export function empfehle(a: Antworten, welt: Welt): Empfehlung {
-  const plan = machePlan(a, welt)
-  const belegung = bestes(plan, a.budgetCent)
+export function empfehle(antworten: Antworten, welt: Welt, feste: Position[] = alsHabe(antworten.vorhanden)): Empfehlung {
+  const a = { ...antworten, vorhanden: vorhandeneAus(feste, welt) }
+  const plan = machePlan(a, welt, feste)
+  const belegung = bestes(plan, a.budgetCent - festpreis(plan))
   if (belegung) return { art: 'ok', setup: alsSetup(plan, belegung, a) }
 
   const billigste = guenstigstes(plan)
@@ -23,13 +28,13 @@ export function empfehle(a: Antworten, welt: Welt): Empfehlung {
     art: 'zu-teuer',
     fehltCent,
     guenstigstes: alsSetup(plan, billigste.belegung, a),
-    streichungen: streichungen(a, welt, billigste.preis, fehltCent),
+    streichungen: streichungen(a, welt, feste, billigste.preis, fehltCent),
   }
 }
 
 function guenstigstes(plan: Plan) {
   const belegung = bestes(plan, Infinity, true)
-  return belegung && { belegung, preis: preisDer(plan, belegung) }
+  return belegung && { belegung, preis: preisDer(plan, belegung) + festpreis(plan) }
 }
 
 const STREICHBAR: Partial<Record<UmfangTeil, string>> = {
@@ -40,7 +45,7 @@ const STREICHBAR: Partial<Record<UmfangTeil, string>> = {
   betriebssystem: 'Windows nicht neu kaufen, zum Beispiel weil du schon eine Lizenz hast oder Linux nimmst',
 }
 
-function streichungen(a: Antworten, welt: Welt, preis: number, fehltCent: number): Streichung[] {
+function streichungen(a: Antworten, welt: Welt, feste: Position[], preis: number, fehltCent: number): Streichung[] {
   const ideen: { text: string; antworten: Antworten }[] = []
   for (const [teil, text] of Object.entries(STREICHBAR)) {
     const umfang = a.umfang.filter((u) => u !== teil)
@@ -57,7 +62,7 @@ function streichungen(a: Antworten, welt: Welt, preis: number, fehltCent: number
 
   return ideen
     .flatMap(({ text, antworten }) => {
-      const neu = guenstigstes(machePlan(antworten, welt))
+      const neu = guenstigstes(machePlan(antworten, welt, feste))
       const ersparnisCent = neu ? preis - neu.preis : 0
       return ersparnisCent > 0 ? [{ text, antworten, ersparnisCent, reicht: ersparnisCent >= fehltCent }] : []
     })
@@ -65,11 +70,13 @@ function streichungen(a: Antworten, welt: Welt, preis: number, fehltCent: number
 }
 
 function warumUnmoeglich(a: Antworten, plan: Plan, welt: Welt): string {
-  for (const teil of a.vorhanden) {
-    const ohne = { ...a, vorhanden: a.vorhanden.filter((p) => p !== teil) }
-    if (guenstigstes(machePlan(ohne, welt))) {
-      return `Zu deinem Teil „${teil.modell}“ gibt es im Katalog nichts Passendes. Nimm es aus der Liste der vorhandenen Teile, dann planen wir ein neues ein.`
-    }
+  for (const teil of plan.feste) {
+    const ohne = plan.feste.filter((p) => p !== teil)
+    if (!guenstigstes(machePlan(a, welt, ohne))) continue
+    const name = produktVon(teil, welt)?.modell ?? KATEGORIE_NAMEN[teil.kategorie]
+    return `Zu deinem Teil „${name}“ gibt es im Katalog nichts Passendes. ${teil.status === 'habe'
+      ? 'Nimm es aus der Liste der vorhandenen Teile, dann planen wir ein neues ein.'
+      : 'Du hast es selbst gewählt. Tausch es oder gib es frei, dann suchen wir etwas, das zusammenpasst.'}`
   }
   const leer = plan.bedarf.plaetze.find((p) => (plan.erlaubt[p.id] ?? []).length === 0)
   return leer

@@ -3,7 +3,7 @@ import type { z } from 'zod'
 /** Der Teil von localStorage, den wir brauchen. So lässt sich der Speicher ohne Browser testen. */
 export type Ablage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
-export type Schluessel = 'setup' | 'entwurf' | 'thema'
+export type Schluessel = 'setup' | 'bestand' | 'entwurf' | 'thema'
 
 /** Die Versionsnummer steckt im Namen: Ändert sich das Format, bleibt Altes einfach liegen. */
 const name = (s: Schluessel) => `setup-planer:v1:${s}`

@@ -1,8 +1,6 @@
 import { describe, expect, test } from 'vitest'
-import { alsAntworten, ECKDATEN, entwurfSchema, leererEntwurf, leseEuro, mitAntworten, pruefeSchritt, schritte, type Entwurf } from '../src/logik/assistent'
-import { fpsTabellen } from '../src/fps-daten'
-import { katalog } from '../src/katalog'
-import { antwortenSchema, KATEGORIEN, produktSchema } from '../src/logik/modell'
+import { alsAntworten, entwurfSchema, leererEntwurf, mitAntworten, pruefeSchritt, schritte, type Entwurf } from '../src/logik/assistent'
+import { antwortenSchema, leeresProdukt, leseEuro } from '../src/logik/modell'
 
 describe('Budget lesen', () => {
   test.each([
@@ -48,43 +46,14 @@ describe('Antworten', () => {
     expect(alsAntworten(leererEntwurf)).toBeNull()
   })
 
-  test('vorhandene Teile übernehmen bekannte Eckdaten, der Rest bleibt unbekannt', () => {
-    const a = alsAntworten({ ...gaming(), vorhanden: [{ kategorie: 'cpu', name: '', eckdaten: { sockel: 'AM4', kerne: '6' } }] })!
-    expect(a.vorhanden[0]).toMatchObject({ modell: 'Prozessor (vorhanden)', daten: { sockel: 'AM4', kerne: 6, tdpW: null } })
+  test('vorhandene Teile kommen fertig aus dem jetzigen Setup', () => {
+    const maus = leeresProdukt('maus', 'Meine Maus')
+    expect(alsAntworten({ ...gaming(), vorhanden: ['maus'] }, [maus])!.vorhanden).toEqual([maus])
   })
-
-  test('ein bekannter Prozessor bringt seine Daten aus dem Katalog mit', () => {
-    const a = alsAntworten({ ...gaming(), vorhanden: [{ kategorie: 'cpu', name: '', eckdaten: { chip: 'ryzen-5-5600' } }] }, katalog)!
-    // Ob ein Kühler da ist, weiß nur der Nutzer.
-    expect(a.vorhanden[0]).toMatchObject({ preis: null, daten: { sockel: 'AM4', kerne: 6, tdpW: 65, kuehlerDabei: null } })
-  })
-
-  test('Unsinn in einem Zahlenfeld gilt als unbekannt', () => {
-    const a = alsAntworten({ ...gaming(), vorhanden: [{ kategorie: 'netzteil', name: 'Altes', eckdaten: { watt: 'viel' } }] })!
-    expect(a.vorhanden[0]).toMatchObject({ modell: 'Altes', daten: { watt: null } })
-  })
-})
-
-test('jede angebotene Eckdaten-Antwort ergibt ein gültiges Produkt', () => {
-  for (const kategorie of KATEGORIEN) {
-    for (const frage of ECKDATEN[kategorie] ?? []) {
-      for (const wert of frage.optionen?.map((o) => o.wert) ?? ['100']) {
-        const a = alsAntworten({ ...gaming(), vorhanden: [{ kategorie, name: '', eckdaten: { [frage.feld]: wert } }] })!
-        expect(produktSchema.safeParse(a.vorhanden[0]).success).toBe(true)
-        expect((a.vorhanden[0]!.daten as Record<string, unknown>)[frage.feld], `${kategorie}.${frage.feld} = ${wert}`).not.toBeNull()
-      }
-    }
-  }
 })
 
 test('ein Entwurf übersteht das Speichern', () => {
   expect(entwurfSchema.parse(JSON.parse(JSON.stringify(gaming())))).toEqual(gaming())
-})
-
-test('zu jedem auswählbaren Prozessor und jeder Grafikkarte gibt es Messdaten', () => {
-  const chips = (k: 'cpu' | 'grafikkarte') => ECKDATEN[k]!.find((f) => f.feld === 'chip')!.optionen!.map((o) => o.wert)
-  expect(chips('cpu').toSorted()).toEqual(fpsTabellen.prozessoren.map((p) => p.chip).toSorted())
-  expect(chips('grafikkarte').toSorted()).toEqual(fpsTabellen.karten.map((p) => p.chip).toSorted())
 })
 
 test('eine übernommene Streichung landet auch im Assistenten, der Rest bleibt stehen', () => {

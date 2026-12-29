@@ -36,6 +36,11 @@ test.each(katalog)('$id: jede Angabe nennt ihre Quelle', (p) => {
   expect(ohneQuelle).toEqual([])
 })
 
+test.each(katalog)('$id: der Preis nennt Händler und Link', (p) => {
+  expect(p.preis?.haendler).toBeTruthy()
+  expect(p.preis?.url).toMatch(/^https:/)
+})
+
 test('kein Preis stammt von einer Preisvergleichsseite', () => {
   const vergleicher = /geizhals|idealo|billiger|guenstiger|check24|pcpartpicker/
   expect(katalog.filter((p) => vergleicher.test(p.preis?.url ?? ''))).toEqual([])

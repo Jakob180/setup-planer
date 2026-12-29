@@ -33,7 +33,7 @@ export function Assistent({ zustand, schritt: ausAdresse }: { zustand: Zustand; 
       setzeVersucht(offen)
       return geheZu(`assistent/${offen}`)
     }
-    if (zustand.planeEntwurf()) geheZu('ergebnis')
+    if (zustand.planeEntwurf()) geheZu('')
   }
 
   return (
@@ -43,11 +43,17 @@ export function Assistent({ zustand, schritt: ausAdresse }: { zustand: Zustand; 
         <progress max={liste.length} value={nr + 1} aria-hidden="true" />
       </div>
       <h1 tabIndex={-1}>{TITEL[schritt]}</h1>
-      <Inhalt entwurf={entwurf} aendere={zustand.aendere} />
+      <Inhalt entwurf={entwurf} aendere={zustand.aendereEntwurf} zustand={zustand} />
+      {letzter && zustand.unmoeglich && (
+        <div className="meldung fehler" role="alert">
+          <p>{zustand.unmoeglich}</p>
+          <p><a href="#/assistent/vorhanden">Vorhandene und selbst gewählte Teile ändern</a></p>
+        </div>
+      )}
       <p className="hinweis-fehlt" role="alert">{versucht === schritt && hinweis}</p>
       <div className="knoepfe unten">
         {nr > 0 && <a className="knopf" href={`#/assistent/${liste[nr - 1]}`}>Zurück</a>}
-        <button type="submit" className="haupt">{letzter ? 'Setup berechnen' : 'Weiter'}</button>
+        <button type="submit" className="haupt">{letzter ? 'Plan erstellen' : 'Weiter'}</button>
       </div>
     </form>
   )

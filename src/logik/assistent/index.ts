@@ -1,31 +1,28 @@
 import { z } from 'zod'
 import {
-  KATEGORIE_NAMEN, UMFANG, ZWECKE, antwortenSchema, gamingSchema, kategorieSchema, leeresProdukt, officeSchema, vorliebenSchema,
-  type Antworten, type Kategorie, type Produkt,
+  UMFANG, ZWECKE, antwortenSchema, gamingSchema, leseEuro, officeSchema, vorliebenSchema, type Antworten, type Produkt,
 } from '../modell'
-import { leseEuro } from './budget'
-import { ECKDATEN } from './eckdaten'
-
-export { leseEuro } from './budget'
-export { ECKDATEN, type Eckdatum } from './eckdaten'
 
 /** Was im Assistenten gerade ausgefüllt ist. Darf unvollständig sein, anders als `Antworten`. */
 export const entwurfSchema = z.strictObject({
   budget: z.string(),
   umfang: z.array(z.enum(UMFANG)),
-  vorhanden: z.array(z.strictObject({ kategorie: kategorieSchema, name: z.string(), eckdaten: z.record(z.string(), z.string()) })),
+  /** Teile aus dem jetzigen Setup, die weiterverwendet werden, als Positions-Ids */
+  vorhanden: z.array(z.string()),
+  /** Teile, die im Plan selbst gewählt wurden, beim Neuplanen stehen lassen */
+  behalten: z.boolean(),
   zwecke: z.array(z.enum(ZWECKE)),
   gaming: z.strictObject({ ...gamingSchema.shape, spiele: z.array(gamingSchema.shape.spiele.element) }),
   office: z.strictObject({ ...officeSchema.shape, programme: z.array(officeSchema.shape.programme.element) }),
   vorlieben: vorliebenSchema,
 })
 export type Entwurf = z.infer<typeof entwurfSchema>
-export type VorhandenesTeil = Entwurf['vorhanden'][number]
 
 export const leererEntwurf: Entwurf = {
   budget: '',
   umfang: ['pc', 'monitor', 'tastatur', 'maus', 'betriebssystem'],
   vorhanden: [],
+  behalten: true,
   zwecke: [],
   gaming: { spiele: [], aufloesung: 'fhd', zielFps: 144, grafik: 'mittel' },
   office: { programme: ['browser', 'office'], monitore: 1, stundenProTag: 4 },
@@ -56,29 +53,13 @@ export function pruefeSchritt(schritt: SchrittName, e: Entwurf): string | null {
   }
 }
 
-/** Vom Chip hängen diese Werte ab, nicht vom Hersteller der Karte oder der Verpackung. */
-const VOM_CHIP: Partial<Record<Kategorie, string[]>> = {
-  cpu: ['sockel', 'ramTypen', 'tdpW', 'maxW', 'kerne', 'grafik'],
-  grafikkarte: ['vramGb', 'verbrauchW'],
-}
-
-function alsProdukt({ kategorie, name, eckdaten }: VorhandenesTeil, katalog: Produkt[]): Produkt {
-  const eingaben = (ECKDATEN[kategorie] ?? []).flatMap(({ feld, lies }) => {
-    const text = eckdaten[feld]?.trim()
-    return text ? [[feld, lies(text)] as const] : []
-  })
-  const gleicherChip = katalog.find((p) => p.kategorie === kategorie && 'chip' in p.daten && p.daten.chip === eckdaten.chip)
-  const vomChip = Object.entries(gleicherChip?.daten ?? {}).filter(([feld]) => VOM_CHIP[kategorie]?.includes(feld))
-  return leeresProdukt(kategorie, name.trim() || `${KATEGORIE_NAMEN[kategorie]} (vorhanden)`, Object.fromEntries([...vomChip, ...eingaben]))
-}
-
 /** Macht aus dem Entwurf geprüfte Antworten. `null`, solange noch etwas fehlt. */
-export function alsAntworten(e: Entwurf, katalog: Produkt[] = []): Antworten | null {
+export function alsAntworten(e: Entwurf, vorhanden: Produkt[] = []): Antworten | null {
   if (schritte(e).some((s) => pruefeSchritt(s, e))) return null
   return antwortenSchema.safeParse({
     budgetCent: leseEuro(e.budget),
     umfang: e.umfang,
-    vorhanden: e.vorhanden.map((v) => alsProdukt(v, katalog)),
+    vorhanden,
     zwecke: e.zwecke,
     gaming: e.zwecke.includes('gaming') ? e.gaming : null,
     office: e.zwecke.includes('office') ? e.office : null,
