@@ -11,9 +11,10 @@
     "dev:netz": "vite --host",
     "test": "vitest run",
     "typen": "tsc -p tsconfig.logik.json && tsc -p tsconfig.json",
-    "lint": "oxlint src tests",
+    "lint": "oxlint src tests werkzeuge",
     "build": "npm run typen && vite build",
     "preview": "vite preview",
+    "teile": "node --experimental-strip-types werkzeuge/opendb/hole.ts",
     "pruefen": "npm run lint && npm test && npm run build"
   },
   "dependencies": {

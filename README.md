@@ -7,12 +7,14 @@ Preisen in Euro für Österreich.
 
 Stand: Phase 2 von 4.
 
-- **Mein Plan:** jedes Teil selbst wählen, tauschen oder eintragen. Preis, Kompatibilität und FPS rechnen sofort mit
+- **Mein Plan:** jedes Teil selbst wählen oder tauschen. Preis, Kompatibilität und FPS rechnen sofort mit
 - **Jetziges Setup:** eintragen, was du hast, und sehen, ob es passt, was es kann und was es wert ist
+- **Teilesuche:** rund 39.000 PC-Teile, Monitore und Eingabegeräte mit technischen Daten, durchsuchbar nach Name
 - **Assistent:** ein paar Fragen beantworten, dann füllt er den Plan passend zum Budget (Gaming und Office)
 
-Der Katalog hat erst 30 Produkte, alles andere lässt sich selbst eintragen. Mehrere Setups, Status, Teilen und weitere
-Zwecke folgen.
+30 Produkte haben wir selbst geprüft, mit Preis und Quelle. Nur aus ihnen wählt der Assistent. Alle anderen stammen aus
+der freien Datenbank [BuildCores OpenDB](https://github.com/buildcores/buildcores-open-db) und haben keinen Preis, den
+trägt man selbst ein. Mehrere Setups, Status, Teilen und weitere Zwecke folgen.
 
 ## Auf dem eigenen Rechner
 Braucht [Node.js](https://nodejs.org) ab 22.12. Die Befehle gehen unter Windows, macOS und Linux gleich.
@@ -30,12 +32,15 @@ npm run dev
 | `npm run dev:netz` | dasselbe, auch vom Handy im selben Netz erreichbar |
 | `npm test` | alle Tests |
 | `npm run pruefen` | Lint, Tests, Typen und Build, wie auf GitHub |
+| `npm run teile` | die große Teileliste neu holen, siehe [Daten pflegen](docs/daten-pflegen.md) |
 
 Jeder Push auf `main` wird geprüft und danach veröffentlicht.
 
 ## Aufbau
 ```
 daten/            Produkte und FPS-Messwerte als JSON, jede Angabe mit Quelle
+daten/opendb/     große Teileliste aus BuildCores OpenDB, eigene Lizenz
+werkzeuge/        holt und übersetzt diese Teileliste
 src/logik/        Regeln, Prüfungen, Empfehlung. Kennt weder React noch Browser
 src/speicher/     localStorage
 src/ui/           Oberfläche
@@ -48,3 +53,9 @@ docs/             Regelwerk, FPS-Schätzung, Daten pflegen
 - [Daten pflegen](docs/daten-pflegen.md)
 
 Kein Server, kein Login, keine Cookies, keine bezahlten Links. Preise sind Momentaufnahmen.
+
+## Lizenz der Teileliste
+Data from BuildCores OpenDB (https://github.com/buildcores/buildcores-open-db), licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Die Dateien in `daten/opendb/` sind eine bearbeitete
+Fassung unter derselben Lizenz, Einzelheiten in [LIZENZ.md](daten/opendb/LIZENZ.md). Solange sie dabei sind, darf die Seite
+kein Geld verdienen.

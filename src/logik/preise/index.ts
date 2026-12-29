@@ -1,3 +1,4 @@
+import { suchname } from '../datenbank'
 import type { Preis, Produkt } from '../modell'
 
 /**
@@ -41,3 +42,6 @@ export function preisAlterTage(preis: Preis, heute: string): number {
 export function preisVeraltet(preis: Preis, heute: string): boolean {
   return preisAlterTage(preis, heute) > PREIS_GILT_TAGE
 }
+
+/** Suche bei einem Preisvergleich. Nur ein Link: Wir rufen dort nichts ab, das ist nicht erlaubt. */
+export const preissuche = (p: Produkt) => `https://geizhals.at/?fs=${encodeURIComponent(suchname(p))}`

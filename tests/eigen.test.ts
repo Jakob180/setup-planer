@@ -3,7 +3,7 @@ import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
 import { ECKDATEN, alsEingabe, eigenesProdukt, leereEingabe, type EigeneEingabe } from '../src/logik/eigen'
 import { pruefe } from '../src/logik/kompatibilitaet'
-import { KATEGORIEN, produktSchema } from '../src/logik/modell'
+import { KATEGORIEN, leeresProdukt, produktSchema, type Produkt } from '../src/logik/modell'
 
 const HEUTE = '2026-12-29'
 const mache = (e: Partial<EigeneEingabe> & Pick<EigeneEingabe, 'kategorie'>) => eigenesProdukt({ ...leereEingabe(e.kategorie), ...e }, katalog, HEUTE)
@@ -79,6 +79,40 @@ describe('Eckdaten', () => {
   test('Bearbeiten und Speichern ohne Änderung ändert nichts', () => {
     const p = produkt({ kategorie: 'grafikkarte', name: 'Alte Karte', preis: '120,50', link: 'https://shop.at/k', eckdaten: { chip: 'rtx-3060', laengeMm: '240' } })
     expect(eigenesProdukt(alsEingabe(p), katalog, HEUTE)).toEqual({ produkt: p })
+  })
+
+  describe('ein Teil aus der Datenbank bearbeiten', () => {
+    const quelle = (felder: string[]) => ({ url: 'https://example.org', abgerufen: HEUTE, felder })
+    const kuehler = { ...leeresProdukt('kuehler', 'NH-D15', { sockel: ['AM4', 'AM5'], hoeheMm: 165 }), id: 'opendb-1', hersteller: 'Noctua', farbe: 'braun', quellen: [quelle(['sockel', 'hoeheMm', 'farbe'])] }
+    const speichere = (p: Produkt, neu: Partial<EigeneEingabe>) => {
+      const e = alsEingabe(p)
+      const x = eigenesProdukt({ ...e, ...neu, eckdaten: { ...e.eckdaten, ...neu.eckdaten } }, katalog, '2027-01-05', p)
+      if ('fehler' in x) throw new Error(JSON.stringify(x.fehler))
+      return x.produkt
+    }
+
+    test('ohne Änderung bleibt alles, auch was das Formular nicht zeigen kann', () => {
+      expect(speichere(kuehler, {})).toEqual(kuehler)
+      const mitPreis = { ...kuehler, preis: { cent: 9990, datum: HEUTE, haendler: null, url: null, lieferbar: null } }
+      expect(speichere(mitPreis, {})).toEqual(mitPreis)
+    })
+
+    test('geändert wird nur das eine Feld, und es zählt nicht mehr als Angabe der Datenbank', () => {
+      expect(speichere(kuehler, { preis: '80', eckdaten: { hoeheMm: '168' } })).toMatchObject({
+        id: 'opendb-1', hersteller: 'Noctua', preis: { cent: 8000, datum: '2027-01-05' }, daten: { sockel: ['AM4', 'AM5'], hoeheMm: 168 }, quellen: [quelle(['sockel', 'farbe'])],
+      })
+    })
+
+    test('geleerte Felder werden unbekannt, ein neuer Sockel ersetzt den alten', () => {
+      expect(speichere(kuehler, { eckdaten: { hoeheMm: '', sockel: 'LGA1700' } }).daten).toMatchObject({ hoeheMm: null, sockel: ['LGA1700'] })
+    })
+
+    test('ein anderes Modell bringt seine eigenen Daten mit und erbt nichts vom alten', () => {
+      const cpu = leeresProdukt('cpu', 'Ryzen 5 5600', { chip: 'ryzen-5-5600', sockel: 'AM4', kerne: 6 })
+      expect(speichere(cpu, { eckdaten: { chip: 'ryzen-7-7800x3d' } }).daten).toMatchObject({ sockel: 'AM5', kerne: 8 })
+      // Dieser steht nicht im Katalog. Dann ist sein Sockel unbekannt, aber sicher nicht AM4.
+      expect(speichere(cpu, { eckdaten: { chip: 'ryzen-7-9800x3d' } }).daten).toMatchObject({ chip: 'ryzen-7-9800x3d', sockel: null, kerne: null })
+    })
   })
 
   test('zu jedem auswählbaren Prozessor und jeder Grafikkarte gibt es Messdaten', () => {

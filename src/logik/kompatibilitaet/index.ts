@@ -24,10 +24,10 @@ const REGELN: Record<Regel, { pruefe: (a: Auswahl) => Urteil; betrifft: Kategori
   monitoranschluss: { pruefe: monitoranschluss, betrifft: ['monitor', 'grafikkarte', 'mainboard'] },
 }
 
-/** Prüft alle Teile gegeneinander. Regeln, die auf diese Teile nicht zutreffen, fehlen im Ergebnis. */
-export function pruefe(teile: Teil[]): Pruefung[] {
+/** Prüft alle Teile gegeneinander. Regeln, die auf diese Teile nicht zutreffen, fehlen im Ergebnis. Mit `nur` zählen allein die Regeln zu dieser Kategorie. */
+export function pruefe(teile: Teil[], nur?: Kategorie): Pruefung[] {
   const a = auswahl(teile)
-  return (Object.keys(REGELN) as Regel[]).flatMap((regel) => {
+  return (Object.keys(REGELN) as Regel[]).filter((regel) => !nur || REGELN[regel].betrifft.includes(nur)).flatMap((regel) => {
     const urteil = REGELN[regel].pruefe(a)
     if (!urteil) return []
     const [ergebnis, erklaerung] = urteil

@@ -1,6 +1,7 @@
 import { fpsTabellen } from '../fps-daten'
 import { katalog } from '../katalog'
-import { AUFLOESUNG_NAMEN, KATEGORIEN, KATEGORIE_NAMEN, euro } from '../logik/modell'
+import { OPENDB } from '../logik/datenbank'
+import { AUFLOESUNG_NAMEN, KATEGORIEN, KATEGORIE_NAMEN, euro, zahl } from '../logik/modell'
 import { FELD_NAMEN, datum, titelVon } from './format'
 
 const seite = (url: string) => new URL(url).hostname.replace('www.', '')
@@ -11,11 +12,12 @@ export function Quellen() {
   return (
     <div className="quellen">
       <h1 tabIndex={-1}>Daten und Quellen</h1>
-      <p>
-        Der Katalog hat {katalog.length} Produkte. Preise und technische Daten stammen von der Produktseite im jeweiligen Shop und tragen das Datum, an dem wir sie abgelesen haben. Was dort nicht stand, bleibt leer und gilt bei der Prüfung als „nicht prüfbar“.
-      </p>
+      <p>Teile kommen aus zwei Quellen: aus unserem kleinen Katalog, den wir selbst geprüft haben, und aus einer großen freien Datenbank.</p>
 
-      <h2>Produkte</h2>
+      <h2>Unser Katalog</h2>
+      <p>
+        {katalog.length} Produkte, aus denen auch der Assistent auswählt. Preise und technische Daten stammen von der Produktseite im jeweiligen Shop und tragen das Datum, an dem wir sie abgelesen haben. Was dort nicht stand, bleibt leer und gilt bei der Prüfung als „nicht prüfbar“.
+      </p>
       {KATEGORIEN.map((k) => (
         <details key={k}>
           <summary>{KATEGORIE_NAMEN[k]} ({katalog.filter((p) => p.kategorie === k).length})</summary>
@@ -33,6 +35,14 @@ export function Quellen() {
           </ul>
         </details>
       ))}
+
+      <h2>Die große Teileliste</h2>
+      <p>
+        Rund {zahl(OPENDB.rundTeile)} weitere Teile in der Suche stammen aus <a href={OPENDB.url} target="_blank" rel="noreferrer">{OPENDB.name}</a>, Stand {datum(OPENDB.abgerufen)}. Diese Angaben haben wir nicht einzeln geprüft, und Preise sind keine dabei. Den Preis trägst du selbst ein.
+      </p>
+      <p>
+        Die Daten stehen unter der Lizenz <a href={OPENDB.lizenz} target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>. Wir haben sie bearbeitet: ausgewählt, auf Deutsch umbenannt, doppelte Einträge zusammengelegt und Angaben weggelassen, die oft nicht stimmen. <a href="https://github.com/Jakob180/setup-planer/tree/main/daten/opendb" target="_blank" rel="noreferrer">Unsere Fassung</a> steht unter derselben Lizenz. {OPENDB.name} unterstützt oder prüft diese Seite nicht.
+      </p>
 
       <h2>So schätzen wir die FPS</h2>
       <p>Die langsamste Stelle bestimmt, wie flüssig ein Spiel läuft. Deshalb rechnen wir drei Grenzen aus und nehmen die kleinste:</p>

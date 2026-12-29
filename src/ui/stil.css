@@ -121,6 +121,7 @@ summary { padding-block: 0.625rem; font-weight: 600; cursor: pointer; }
 details > :not(summary) { margin-bottom: 1rem; }
 
 .meldung { padding: 0.5rem 0.75rem; border-left: 4px solid; }
+.meldung:is(div) { display: grid; gap: 0.625rem; padding-block: 0.75rem; }
 .meldung:is(button) { justify-content: start; justify-self: start; border-width: 0 0 0 4px; border-radius: 0; text-decoration: underline; text-underline-offset: 0.2em; }
 .meldung:is(button):hover { text-decoration-thickness: 2px; }
 .meldung.fehler { background: var(--fehler-grund); color: var(--fehler); }
@@ -326,7 +327,7 @@ td:nth-child(2), td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
   .zeichnung svg { flex: none; width: 100%; }
   .zeichnung svg + svg { max-width: 26rem; margin-inline: auto; }
   .kandidaten li { grid-template-columns: minmax(0, 1fr) auto; }
-  .kandidaten li > div { grid-column: 1 / -1; }
+  .kandidaten li > div, .kandidaten li > div + button { grid-column: 1 / -1; }
   .kandidaten .betrag { text-align: left; }
 }
 @media (max-width: 59.99rem) {

@@ -21,7 +21,7 @@ export function Bestand({ zustand }: { zustand: Zustand }) {
       zustand={zustand} art="bestand" titel={leer ? 'Trag ein, was du schon hast' : 'Dein jetziges Setup'}
       kopf={() => (leer ? (
         <div className="einstieg">
-          <p>Tipp auf ein Plus und trag das Teil ein. Danach siehst du, ob alles zusammenpasst, wie gut Spiele darauf laufen und was es zusammen wert ist.</p>
+          <p>Tipp auf ein Plus und such dein Teil. Danach siehst du, ob alles zusammenpasst, wie gut Spiele darauf laufen und was es zusammen wert ist.</p>
           <p className="leise">Welche Teile in deinem PC stecken, zeigt Windows im Task-Manager unter „Leistung“. Alles bleibt auf deinem Gerät.</p>
         </div>
       ) : (

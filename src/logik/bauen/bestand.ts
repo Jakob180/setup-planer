@@ -1,3 +1,4 @@
+import { suchname } from '../datenbank'
 import { produktVon, type Welt } from '../empfehlung'
 import type { Produkt, Setup } from '../modell'
 
@@ -28,7 +29,7 @@ export function bestandswert(setup: Setup, welt: Welt): Bestandswert {
 
 /** Fertige Suchen auf Gebrauchtmärkten. Wir rufen dort nichts ab, der Nutzer schaut selbst nach. */
 export function marktplaetze(p: Produkt): { name: string; url: string }[] {
-  const suche = encodeURIComponent(`${p.hersteller} ${p.modell}`.trim())
+  const suche = encodeURIComponent(suchname(p))
   return [
     { name: 'willhaben', url: `https://www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz?keyword=${suche}` },
     { name: 'eBay, verkaufte Artikel', url: `https://www.ebay.at/sch/i.html?_nkw=${suche}&LH_Sold=1&LH_Complete=1` },

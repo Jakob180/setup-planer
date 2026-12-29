@@ -3,7 +3,7 @@ import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
 import {
   bearbeite, bestandswert, entferne, fehlt, festeFuerPlan, fixiere, gleicheAb, leeresSetup, marktplaetze, setze, setzeBudget, setzeGaming, setzeMenge,
-  setzeWert, uebernimm,
+  setzePreis, setzeWert, uebernimm,
 } from '../src/logik/bauen'
 import { bewerte, empfehle, type Welt } from '../src/logik/empfehlung'
 import { leeresProdukt, setupSchema, type Kategorie, type Produkt, type Setup } from '../src/logik/modell'
@@ -46,6 +46,14 @@ describe('Teile setzen', () => {
   test('die Reihenfolge ist immer gleich', () => {
     const s = (['maus', 'grafikkarte', 'cpu'] as const).reduce((x, k) => setze(x, ausKatalog(alle(k)[0]!), welt), leer)
     expect(ids(s)).toEqual(['cpu', 'grafikkarte', 'maus'])
+  })
+
+  test('bei einem eigenen Teil lässt sich der Preis eintragen und wieder löschen', () => {
+    const eigen = setze(leeresSetup('plan', 'Plan'), { kategorie: 'maus', teil: { art: 'eigen', produkt: leeresProdukt('maus', 'Maus') } }, welt)
+    const preis = (s: Setup) => (s.positionen[0]!.teil as { produkt: Produkt }).produkt.preis
+    const mit = setzePreis(eigen, 'maus', 4990, '2027-01-05', welt)
+    expect(preis(mit)).toEqual({ cent: 4990, datum: '2027-01-05', haendler: null, url: null, lieferbar: null })
+    expect(preis(setzePreis(mit, 'maus', null, '2027-01-06', welt))).toBeNull()
   })
 
   test('jedes Ergebnis lässt sich speichern und wieder laden', () => {

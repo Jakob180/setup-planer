@@ -43,7 +43,7 @@ export function Uebersicht({ zustand, art, titel, kopf, hinweis, zusatz, rand }:
       <div className="spalten">
         <Teileliste zustand={zustand} art={art} pruefungen={bewertung.pruefungen} zusatz={zusatz} />
         <aside>
-          <Pruefungen pruefungen={bewertung.pruefungen} planeRest={art === 'plan' && setup.antworten ? zustand.planeRest : null} />
+          <Pruefungen pruefungen={bewertung.pruefungen} art={art} planeRest={art === 'plan' && setup.antworten ? zustand.planeRest : null} />
           {hatPc && <Fps ergebnisse={bewertung.fps} gaming={setup.gaming} onChange={(g) => zustand.aendere(art, setzeGaming(setup, g))} />}
           {rand?.(bewertung)}
         </aside>

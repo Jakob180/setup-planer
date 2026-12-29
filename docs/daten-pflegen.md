@@ -22,6 +22,34 @@ Nach 30 Tagen zeigt die Seite beim Produkt einen Hinweis.
 
 Keine Preise von Preisvergleichsseiten. Der Test lehnt bekannte Adressen ab.
 
+## Große Teileliste aktualisieren
+`daten/opendb/` nie von Hand ändern, der nächste Lauf überschreibt es.
+
+1. Auf https://github.com/buildcores/buildcores-open-db die Kennung des neuesten Commits kopieren (40 Zeichen)
+2. `VERSION` und `ABGERUFEN` in `werkzeuge/opendb/hole.ts` ändern, dieselben Werte bei `OPENDB` in
+   `src/logik/datenbank/index.ts` und in `daten/opendb/LIZENZ.md`
+3. `npm run teile` lädt rund 17 MB und schreibt alle Dateien neu
+4. `npm run pruefen`. Ein Test merkt, wenn die Angaben nicht zusammenpassen oder ein Teil dem Schema widerspricht
+
+### Was wir aus der Datenbank nicht übernehmen
+Verglichen mit unseren geprüften Produkten stimmen Sockel, Maße, Watt und Speicher fast immer. Der Rest nicht, und eine
+falsche Angabe ist schlimmer als keine. Deshalb bleibt leer:
+
+| Teil | Leer, weil unzuverlässig oder nicht vorhanden |
+|---|---|
+| Prozessor | Grafikeinheit außer bei eindeutigen Fällen, Kühler dabei außer bei Tray-Ware |
+| Kühler | Kühlleistung. Bei Wasserkühlern auch die Höhe |
+| Mainboard | M.2-Plätze, Bildausgänge. WLAN steht nur da, wenn es im Namen vorkommt |
+| Grafikkarte | Netzteil-Empfehlung. Anschlüsse nur ab drei Stück, Verbrauch nicht bei mehr als 35 % Abstand zum mittleren Wert desselben Chips |
+| SSD | Lesetempo |
+| Gehäuse | Volumen, Platz für das Netzteil |
+| Monitor | Höhenverstellung |
+| Tastatur | Layout |
+
+Unmögliche Maße, `0` und „None“ gelten als unbekannt. Widersprechen sich zwei Einträge mit demselben Namen, bleibt das Feld
+leer. Ganz draußen bleiben Festplatten, Notebook- und Server-RAM, Server-Windows und alles vor DDR3. Die Regeln stehen in
+`werkzeuge/opendb/uebersetze.ts`, die Beispiele dazu in `tests/opendb.test.ts`.
+
 ## Später: automatische Preise
 Alle Preise laufen über die Schnittstelle `Preisquelle` in `src/logik/preise`. Eine offizielle Shop-API kommt als
 zweite Umsetzung dazu. Weil die Seite keinen Server hat, soll eine geplante GitHub Action die Preise holen und die

@@ -1,13 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { kurzdaten } from '../../logik/auswahl'
 import { bearbeite, setze, uebernimm } from '../../logik/bauen'
+import { ausDatenbank } from '../../logik/datenbank'
 import { produktVon } from '../../logik/empfehlung'
 import { KATEGORIE_NAMEN, festeEinheiten, type Kategorie, type Position, type Produkt, type Setup } from '../../logik/modell'
 import { titelVon } from '../format'
 import { schliesseAuswahl } from '../route'
 import { welt, type Zustand } from '../zustand'
 import { EigenesTeil } from './EigenesTeil'
-import { Katalogliste } from './Katalogliste'
+import { Suchliste } from './Suchliste'
 
 type Props = { zustand: Zustand; basis: string[]; kategorie: Kategorie; platz: string | undefined }
 
@@ -19,8 +20,9 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
   const position = setup.positionen.find((p) => p.id === platz)
   const produkt = position && produktVon(position, welt)
   const selbstEingetragen = position?.teil.art === 'eigen' ? position.teil.produkt : null
-  const [weg, setzeWeg] = useState<'katalog' | 'eigen'>(selbstEingetragen || (art === 'bestand' && !position) ? 'eigen' : 'katalog')
+  const [weg, setzeWeg] = useState<'suche' | 'eigen'>(selbstEingetragen && !ausDatenbank(selbstEingetragen) ? 'eigen' : 'suche')
   const fenster = useRef<HTMLDialogElement>(null)
+  const umschalter = useRef<HTMLFieldSetElement>(null)
   const abgebaut = useRef(false)
   const zu = () => fenster.current?.close()
 
@@ -48,6 +50,12 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
   const eigenes = (p: Produkt) => (selbstEingetragen && platz
     ? fertig(bearbeite(setup, platz, p, welt), titelVon(p))
     : nimm({ art: 'eigen', produkt: p }, p))
+
+  function selbstEintragen() {
+    setzeWeg('eigen')
+    // Der Knopf verschwindet mit der Liste, deshalb geht der Fokus auf den Umschalter.
+    umschalter.current?.querySelector<HTMLElement>('input[value="eigen"]')?.focus()
+  }
 
   const vorhandene = art === 'plan' ? zustand.bestand.positionen.filter((p) => p.kategorie === kategorie && `habe-${p.id}` !== platz) : []
   const name = KATEGORIE_NAMEN[kategorie]
@@ -82,13 +90,13 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
           </section>
         )}
 
-        <fieldset className="umschalter">
+        <fieldset ref={umschalter} className="umschalter">
           <legend className="nur-vorlesen">Woher kommt das Teil?</legend>
-          <label><input type="radio" name="weg" checked={weg === 'katalog'} onChange={() => setzeWeg('katalog')} /><span>Aus dem Katalog</span></label>
-          <label><input type="radio" name="weg" checked={weg === 'eigen'} onChange={() => setzeWeg('eigen')} /><span>Selbst eintragen</span></label>
+          <label><input type="radio" name="weg" value="suche" checked={weg === 'suche'} onChange={() => setzeWeg('suche')} /><span>Teil suchen</span></label>
+          <label><input type="radio" name="weg" value="eigen" checked={weg === 'eigen'} onChange={() => setzeWeg('eigen')} /><span>{selbstEingetragen ? 'Angaben bearbeiten' : 'Selbst eintragen'}</span></label>
         </fieldset>
-        {weg === 'katalog'
-          ? <Katalogliste setup={setup} kategorie={kategorie} platz={platz} art={art} onWahl={(p) => nimm({ art: 'katalog', produktId: p.id }, p)} />
+        {weg === 'suche'
+          ? <Suchliste setup={setup} kategorie={kategorie} platz={platz} art={art} onSelbst={selbstEintragen} onWahl={(p) => nimm(ausDatenbank(p) ? { art: 'eigen', produkt: p } : { art: 'katalog', produktId: p.id }, p)} />
           : <EigenesTeil kategorie={kategorie} mitPreis={art === 'plan'} vorher={selbstEingetragen} onFertig={eigenes} />}
       </div>
     </dialog>

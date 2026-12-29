@@ -36,7 +36,7 @@ export function auswahl(teile: Teil[]): Auswahl {
 
 export const unbekannt = (was: string): Urteil => [
   'nicht-pruefbar',
-  `Nicht prüfbar: ${was} ist nicht bekannt. Schau vor dem Kauf beim Hersteller nach.`,
+  `Nicht prüfbar: ${was} ist nicht bekannt.`,
 ]
 
 /** Addiert und gibt `null` zurück, sobald ein Wert unbekannt ist. */

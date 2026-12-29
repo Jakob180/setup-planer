@@ -2,6 +2,7 @@ import { produktVon, type Welt } from '../empfehlung'
 import { pruefe, type Ergebnis, type Pruefung, type Regel, type Teil } from '../kompatibilitaet'
 import { AUFLOESUNGEN, AUFLOESUNG_NAMEN, speicherGroesse, zahl, type Kategorie, type Produkt, type Setup } from '../modell'
 import { SSD_BAUFORM, kurzdaten } from './kurzdaten'
+import { suchwoerter, suchziel, treffer, type Suchziel } from './suche'
 
 export { kurzdaten } from './kurzdaten'
 
@@ -15,6 +16,7 @@ export type Kandidat = {
   unterschiedCent: number | null
   gewaehlt: boolean
   leistung: number | null
+  suchziel: Suchziel
 }
 
 const SCHWERE: Ergebnis[] = ['ok', 'nicht-pruefbar', 'warnung', 'fehler']
@@ -22,8 +24,11 @@ const SCHWERE: Ergebnis[] = ['ok', 'nicht-pruefbar', 'warnung', 'fehler']
 /** Diese Regeln melden beim Prozessor nur, dass noch etwas fehlt. Beim Aussuchen ist das kein Gegenargument. */
 const NOCH_OFFEN: { regel: Regel; fehlt: Kategorie }[] = [{ regel: 'kuehlung', fehlt: 'kuehler' }, { regel: 'bildausgabe', fehlt: 'grafikkarte' }]
 
-/** Alle Produkte einer Kategorie, jedes so geprüft, als säße es schon im Setup. `platz` ist die Position, die es ersetzen würde. */
-export function kandidaten(setup: Setup, welt: Welt, kategorie: Kategorie, platz?: string): Kandidat[] {
+/**
+ * Alle Produkte einer Kategorie, jedes so geprüft, als säße es schon im Setup. `platz` ist die Position, die es
+ * ersetzen würde. `weitere` sind Teile, die nicht im Katalog stehen, zum Beispiel aus der Datenbank.
+ */
+export function kandidaten(setup: Setup, welt: Welt, kategorie: Kategorie, platz?: string, weitere: Produkt[] = []): Kandidat[] {
   const jetzt = setup.positionen.find((p) => p.id === platz)
   const jetztProdukt = jetzt && produktVon(jetzt, welt)
   const menge = jetzt?.menge ?? 1
@@ -34,8 +39,8 @@ export function kandidaten(setup: Setup, welt: Welt, kategorie: Kategorie, platz
   })
   const egal = new Set(NOCH_OFFEN.filter((x) => kategorie === 'cpu' && !andere.some((t) => t.produkt.kategorie === x.fehlt)).map((x) => x.regel))
 
-  return welt.katalog.filter((p) => p.kategorie === kategorie).map((produkt) => {
-    const pruefungen = pruefe([...andere, { produkt, menge }]).filter((p) => p.betrifft.includes(kategorie) && !egal.has(p.regel))
+  return [...welt.katalog.filter((p) => p.kategorie === kategorie), ...weitere].map((produkt) => {
+    const pruefungen = pruefe([...andere, { produkt, menge }], kategorie).filter((p) => !egal.has(p.regel))
     const hinweise = pruefungen.filter((p) => p.ergebnis !== 'ok').toSorted((x, y) => SCHWERE.indexOf(y.ergebnis) - SCHWERE.indexOf(x.ergebnis))
     return {
       produkt,
@@ -44,6 +49,7 @@ export function kandidaten(setup: Setup, welt: Welt, kategorie: Kategorie, platz
       unterschiedCent: produkt.preis ? produkt.preis.cent * menge - jetztCent : null,
       gewaehlt: jetztProdukt?.id === produkt.id,
       leistung: leistung(produkt, setup, welt),
+      suchziel: suchziel(`${produkt.hersteller} ${produkt.modell} ${kurzdaten(produkt)} ${produkt.farbe ?? ''}`),
     }
   })
 }
@@ -122,10 +128,9 @@ export type Filter = {
 }
 export const leererFilter: Filter = { suche: '', nurPassendes: true, hoechstCent: null, merkmale: {}, sortierung: 'preis-auf' }
 
-/** "Größe" und "grosse" sollen dasselbe finden. */
-const einfach = (text: string) => text.toLowerCase().replaceAll('ß', 'ss').normalize('NFD').replace(/\p{M}/gu, '')
-
 const preis = (k: Kandidat) => k.produkt.preis?.cent ?? null
+/** Einmal angelegt, sonst dauert das Ordnen bei Tausenden Namen spürbar. */
+const alphabet = new Intl.Collator('de', { numeric: true })
 const name = (k: Kandidat) => `${k.produkt.hersteller} ${k.produkt.modell}`
 /** Ordnet Zahlen, Unbekanntes kommt immer ans Ende. */
 const nach = (wert: (k: Kandidat) => number | null, richtung: 1 | -1) => (x: Kandidat, y: Kandidat) => {
@@ -137,14 +142,12 @@ const ORDNUNG: Record<Sortierung, (x: Kandidat, y: Kandidat) => number> = {
 }
 
 export function filtere(liste: Kandidat[], f: Filter): Kandidat[] {
-  const woerter = einfach(f.suche).split(/\s+/).filter(Boolean)
+  const woerter = suchwoerter(f.suche)
+  const genau = new Map(liste.map((k) => [k, treffer(woerter, k.suchziel)]))
   return liste
+    .filter((k) => genau.get(k) !== null)
     .filter((k) => !f.nurPassendes || k.urteil !== 'fehler')
     .filter((k) => f.hoechstCent === null || (k.produkt.preis && k.produkt.preis.cent <= f.hoechstCent))
     .filter((k) => Object.entries(f.merkmale).every(([feld, wert]) => wertVon(k.produkt, feld) === wert))
-    .filter((k) => {
-      const text = einfach([name(k), kurzdaten(k.produkt), k.produkt.farbe].join(' '))
-      return woerter.every((w) => text.includes(w))
-    })
-    .toSorted((x, y) => ORDNUNG[f.sortierung](x, y) || name(x).localeCompare(name(y), 'de', { numeric: true }))
+    .toSorted((x, y) => ORDNUNG[f.sortierung](x, y) || genau.get(y)! - genau.get(x)! || alphabet.compare(name(x), name(y)))
 }

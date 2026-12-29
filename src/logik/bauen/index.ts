@@ -55,6 +55,12 @@ export const setzeWert = (setup: Setup, id: string, wertCent: number | null): Se
   ...setup, positionen: aendere(setup, id, (p) => ({ ...p, privat: { ...(p.privat ?? leereNotizen), wertCent } })),
 })
 
+/** Trägt bei einem eigenen Teil den Preis nach. `heute` ist das Datum, an dem er gilt. */
+export const setzePreis = (setup: Setup, id: string, cent: number | null, heute: string, welt: Welt) =>
+  mit(setup, aendere(setup, id, (p) => (p.teil.art !== 'eigen' ? p : {
+    ...p, teil: { art: 'eigen', produkt: { ...p.teil.produkt, preis: cent === null ? null : { ...(p.teil.produkt.preis ?? { haendler: null, url: null }), cent, datum: heute, lieferbar: null } } },
+  })), welt)
+
 export const setzeBudget = (setup: Setup, budgetCent: number | null): Setup => ({
   ...setup, budgetCent, antworten: setup.antworten && budgetCent !== null ? { ...setup.antworten, budgetCent } : setup.antworten,
 })

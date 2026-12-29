@@ -4,7 +4,7 @@
     "lib": ["ES2024", "DOM", "DOM.Iterable"], "jsx": "react-jsx",
     "types": ["vite/client", "node"], "resolveJsonModule": true,
     "strict": true, "noUncheckedIndexedAccess": true, "noUnusedLocals": true, "noUnusedParameters": true,
-    "verbatimModuleSyntax": true, "skipLibCheck": true, "noEmit": true
+    "verbatimModuleSyntax": true, "allowImportingTsExtensions": true, "skipLibCheck": true, "noEmit": true
   },
-  "include": ["src", "tests", "daten", "vite.config.ts"]
+  "include": ["src", "tests", "daten", "werkzeuge", "vite.config.ts"]
 }

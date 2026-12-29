@@ -116,6 +116,10 @@ test('jede Prüfung wird in einem ganzen Satz erklärt', () => {
   }
 })
 
+test('was nicht prüfbar ist, steht in einem kurzen Satz da, der auch für vorhandene Teile stimmt', () => {
+  expect(erklaerung('sockel', teil('cpu', { sockel: 'AM5' }), teil('mainboard'))).toBe('Nicht prüfbar: der Sockel des Mainboards ist nicht bekannt.')
+})
+
 test('die Erklärung nennt die Zahlen, um die es geht', () => {
   const satz = erklaerung('kartenlaenge', teil('grafikkarte', { laengeMm: 325 }), teil('gehaeuse', { grafikkarteMaxMm: 317 }))
   expect(satz).toContain('325 mm')
@@ -126,4 +130,11 @@ test('die Last rechnet mit dem Höchstwert der CPU, sonst mit TDP mal 1,35', () 
   expect(schaetzeLast([teil('cpu', { tdpW: 60, maxW: 110 })])).toEqual({ watt: 110 + 75, vollstaendig: true })
   expect(schaetzeLast([teil('cpu', { tdpW: 120 }), teil('grafikkarte', { verbrauchW: 304 })])).toEqual({ watt: 162 + 304 + 75, vollstaendig: true })
   expect(schaetzeLast([teil('cpu', { tdpW: 120 }), teil('grafikkarte')])).toEqual({ watt: 162 + 75, vollstaendig: false })
+})
+
+test('auf Wunsch nur die Regeln, die eine Kategorie betreffen', () => {
+  const teile = [teil('cpu', { sockel: 'AM5', grafik: true }), teil('mainboard', { sockel: 'AM4', format: 'ATX' }), teil('gehaeuse', { mainboardFormat: 'ITX' })]
+  expect(pruefe(teile, 'gehaeuse').map((p) => p.regel)).toEqual(['mainboard-format'])
+  expect(pruefe(teile, 'gehaeuse')).toEqual(pruefe(teile).filter((p) => p.betrifft.includes('gehaeuse')))
+  expect(pruefe(teile, 'maus')).toEqual([])
 })

@@ -1,14 +1,17 @@
 import type { ReactNode } from 'react'
 import { kurzdaten } from '../../logik/auswahl'
-import { entferne, fehlt, fixiere, setzeMenge } from '../../logik/bauen'
+import { entferne, fehlt, fixiere, setzeMenge, setzePreis } from '../../logik/bauen'
+import { OPENDB, ausDatenbank } from '../../logik/datenbank'
 import { produktVon } from '../../logik/empfehlung'
 import type { Pruefung, Regel } from '../../logik/kompatibilitaet'
 import { KATEGORIE_NAMEN, MEHRFACH, PC_TEILE, euro, festeEinheiten, type Kategorie, type Position, type Produkt } from '../../logik/modell'
-import { preisVeraltet } from '../../logik/preise'
+import { preissuche, preisVeraltet } from '../../logik/preise'
 import { Begriff } from '../Begriff'
+import { BetragFeld } from '../BetragFeld'
 import { datum, heute, platzName, titelVon } from '../format'
 import { waehlen } from '../route'
 import { welt, type Art, type Zustand } from '../zustand'
+import { Hinweis } from './Pruefungen'
 
 const GRUPPEN: { name: string; kategorien: Kategorie[] }[] = [
   { name: 'PC', kategorien: PC_TEILE },
@@ -41,7 +44,7 @@ export function Teileliste({ zustand, art, pruefungen, zusatz }: Props) {
                     <a className="nr" href={waehlen(basis, k)} aria-hidden="true" tabIndex={-1}>+</a>
                     <div>
                       <p className="art"><Begriff name={k} /></p>
-                      {regel && (regel.ergebnis === 'ok' ? <p className="leise">{regel.erklaerung}</p> : <p className={`meldung ${regel.ergebnis}`}>{regel.erklaerung}</p>)}
+                      {regel && (regel.ergebnis === 'ok' ? <p className="leise">{regel.erklaerung}</p> : <Hinweis pruefung={regel} />)}
                       {unentbehrlich.includes(k) && <p className="leise">Fehlt noch, ohne läuft der PC nicht.</p>}
                     </div>
                     <a className="knopf klein" href={waehlen(basis, k)} aria-label={`${KATEGORIE_NAMEN[k]} ${art === 'plan' ? 'auswählen' : 'eintragen'}`}>{art === 'plan' ? 'Auswählen' : 'Eintragen'}</a>
@@ -84,8 +87,15 @@ function Zeile({ zustand, art, position, hinweise, letzte, zusatz }: {
         <p className="art"><Begriff name={position.kategorie}>{name}</Begriff></p>
         <h3>{position.menge > 1 && `${position.menge} × `}{produkt ? titelVon(produkt) : 'Dieses Teil ist nicht mehr im Katalog'}</h3>
         {text && <p>{festeEinheiten(text)}</p>}
-        {hinweise.map((p) => <p key={p.regel} className={`meldung ${p.ergebnis}`}>{festeEinheiten(p.erklaerung)}</p>)}
+        {hinweise.map((p) => <Hinweis key={p.regel} pruefung={p} />)}
+        {produkt && ausDatenbank(produkt) && <p className="leise">Ungeprüfte Angaben aus <a href={OPENDB.url} target="_blank" rel="noreferrer">{OPENDB.name}</a></p>}
         {art === 'plan' && position.status !== 'habe' && produkt?.preis && <Shop produkt={produkt} />}
+        {art === 'plan' && position.status !== 'habe' && position.teil.art === 'eigen' && produkt && (
+          <div className="teilwert">
+            <BetragFeld label={position.menge > 1 ? 'Preis pro Stück' : 'Preis'} wert={produkt.preis?.cent ?? null} onChange={(cent) => zustand.aendere('plan', setzePreis(setup, position.id, cent, heute(), welt))} />
+            <p className="leise">Nachschauen bei <a href={preissuche(produkt)} target="_blank" rel="noreferrer">Geizhals</a></p>
+          </div>
+        )}
         {produkt && zusatz?.(position, produkt)}
         <div className="handgriffe">
           <a href={waehlen(basis, position.kategorie, position.id)} aria-label={`${name} ${art === 'plan' ? 'tauschen' : 'ändern'}`}>{art === 'plan' ? 'Tauschen' : 'Ändern'}</a>

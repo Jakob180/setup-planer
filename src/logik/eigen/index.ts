@@ -23,8 +23,12 @@ function leseLink(eingabe: string): { url: string; haendler: string } | null {
   return rechner && webadresse.safeParse(url).success ? { url, haendler: rechner.toLowerCase().replace(/^www\./, '') } : null
 }
 
-/** Prüft die Eingabe und macht ein Produkt daraus. Was leer bleibt, gilt als unbekannt. */
-export function eigenesProdukt(e: EigeneEingabe, katalog: Produkt[], heute: string): { produkt: Produkt } | { fehler: Eingabefehler } {
+/**
+ * Prüft die Eingabe und macht ein Produkt daraus. Was leer bleibt, gilt als unbekannt.
+ * Wird ein vorhandenes Teil bearbeitet, bleibt alles stehen, was im Formular gleich geblieben ist.
+ */
+export function eigenesProdukt(e: EigeneEingabe, katalog: Produkt[], heute: string, vorher: Produkt | null = null): { produkt: Produkt } | { fehler: Eingabefehler } {
+  const alt = vorher && alsEingabe(vorher)
   const fehler: Eingabefehler = {}
   const fragen = ECKDATEN[e.kategorie] ?? []
   const chip = e.eckdaten.chip?.trim()
@@ -37,23 +41,34 @@ export function eigenesProdukt(e: EigeneEingabe, katalog: Produkt[], heute: stri
   const link = e.link.trim() ? leseLink(e.link) : null
   if (e.link.trim() && !link) fehler.link = 'Das ist keine gültige Adresse. Sie muss mit https:// beginnen.'
   if (link && !e.preis.trim()) fehler.preis = 'Trag zum Link auch den Preis ein.'
-  const preis: Preis | null = cent === null ? null : {
+  const preis: Preis | null = alt && alt.preis === e.preis && alt.link === e.link ? vorher.preis : cent === null ? null : {
     cent, datum: heute, haendler: link?.haendler ?? null, url: link?.url ?? null, lieferbar: null,
   }
 
   const angaben: [string, unknown][] = []
   for (const { feld, lies } of fragen) {
-    const text = e.eckdaten[feld]?.trim()
-    if (!text) continue
+    const text = e.eckdaten[feld]?.trim() ?? ''
+    if (alt && text === (alt.eckdaten[feld] ?? '')) continue
+    if (!text) {
+      if (alt) angaben.push([feld, null])
+      continue
+    }
     const wert = lies(text)
     if (wert === null) fehler[feld] = 'Trag eine ganze Zahl ein oder lass das Feld leer.'
     else angaben.push([feld, wert])
   }
   if (Object.keys(fehler).length > 0) return { fehler }
 
-  const gleicherChip = katalog.find((p) => p.kategorie === e.kategorie && 'chip' in p.daten && p.daten.chip === chip)
-  const vomChip = Object.entries(gleicherChip?.daten ?? {}).filter(([feld]) => VOM_CHIP[e.kategorie]?.includes(feld))
-  return { produkt: produktSchema.parse({ ...leeresProdukt(e.kategorie, name, Object.fromEntries([...vomChip, ...angaben])), preis }) }
+  const neuerChip = alt && chip === (alt.eckdaten.chip ?? '') ? undefined : chip
+  const gleicherChip = katalog.find((p) => p.kategorie === e.kategorie && 'chip' in p.daten && p.daten.chip === neuerChip)?.daten as Record<string, unknown> | undefined
+  const vomChip = (neuerChip === undefined ? [] : (VOM_CHIP[e.kategorie] ?? [])).map((feld) => [feld, gleicherChip?.[feld] ?? null])
+  const neu = Object.fromEntries([...vomChip, ...angaben])
+  if (!vorher) return { produkt: produktSchema.parse({ ...leeresProdukt(e.kategorie, name, neu), preis }) }
+
+  // Was der Nutzer selbst geändert hat, stammt nicht mehr aus der Quelle.
+  const quellen = vorher.quellen.map((q) => ({ ...q, felder: q.felder.filter((f) => !(f in neu)) })).filter((q) => q.felder.length > 0)
+  const benennung = name === alt!.name ? {} : { hersteller: '', modell: name }
+  return { produkt: produktSchema.parse({ ...vorher, ...benennung, preis, quellen, daten: { ...vorher.daten, ...neu } }) }
 }
 
 /** Zurück ins Formular, zum Bearbeiten */
