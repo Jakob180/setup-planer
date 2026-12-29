@@ -1,5 +1,6 @@
 import { HABE_GRUND, festeAus, frischeBegruendungen, geordnet, vorhandeneAus, type Welt } from '../empfehlung'
-import { MEHRFACH, PC_TEILE, freieId, leereNotizen, type Gaming, type Kategorie, type Position, type Produkt, type Setup } from '../modell'
+import { istGekauft } from '../kauf/kosten'
+import { MEHRFACH, PC_TEILE, freieId, leereNotizen, type Gaming, type Kategorie, type Position, type Privat, type Produkt, type Setup } from '../modell'
 
 export { bestandswert, marktplaetze } from './bestand'
 
@@ -28,15 +29,18 @@ export type Wahl = {
   /** Id der Position, die ersetzt wird. Ohne kommt bei SSD, Monitor und RAM ein weiteres Teil dazu. */
   statt?: string
   status?: 'will' | 'habe'
+  /** Ohne Angabe bleibt die Menge des ersetzten Teils. */
+  menge?: number
+  privat?: Privat
 }
 
 /** Setzt ein Teil ein. Selbst Gewähltes gilt als festgelegt, bis man es wieder freigibt. */
-export function setze(setup: Setup, { kategorie, teil, statt, status = 'will' }: Wahl, welt: Welt): Setup {
+export function setze(setup: Setup, { kategorie, teil, statt, status = 'will', menge, privat }: Wahl, welt: Welt): Setup {
   const alt = ersetztes(setup, kategorie, statt)
   const andere = setup.positionen.filter((p) => p !== alt)
   // Ein Teil aus dem jetzigen Setup gibt seinen Platz auf, die Id zeigt ja auf das alte Teil.
   const id = alt?.status === status ? alt.id : freieId(kategorie, andere.map((p) => p.id))
-  return mit(setup, [...andere, { id, kategorie, menge: alt?.menge ?? 1, teil, status, fixiert: true, begruendung: null }], welt)
+  return mit(setup, [...andere, { id, kategorie, menge: menge ?? alt?.menge ?? 1, teil, status, fixiert: true, begruendung: null, ...(privat && { privat }) }], welt)
 }
 
 export const entferne = (setup: Setup, id: string, welt: Welt) => mit(setup, setup.positionen.filter((p) => p.id !== id), welt)
@@ -51,8 +55,19 @@ export const fixiere = (setup: Setup, id: string, fixiert: boolean, welt: Welt) 
 export const bearbeite = (setup: Setup, id: string, produkt: Produkt, welt: Welt) =>
   mit(setup, aendere(setup, id, (p) => ({ ...p, teil: { art: 'eigen', produkt } })), welt)
 
-export const setzeWert = (setup: Setup, id: string, wertCent: number | null): Setup => ({
-  ...setup, positionen: aendere(setup, id, (p) => ({ ...p, privat: { ...(p.privat ?? leereNotizen), wertCent } })),
+/** „Habe ich“ kostet nichts mehr. Kaufdaten bleiben bei jedem Wechsel gemerkt. */
+export const setzeStatus = (setup: Setup, id: string, status: Position['status'], welt: Welt) =>
+  mit(setup, aendere(setup, id, (p) => ({
+    ...p, status, begruendung: status === 'habe' ? HABE_GRUND : p.begruendung === HABE_GRUND ? null : p.begruendung,
+  })), welt)
+
+/** Bezahlter Betrag, Kaufdatum, Notiz und was sonst nur den Nutzer angeht. Ist alles leer, verschwindet der Block. */
+export const setzePrivat = (setup: Setup, id: string, angaben: Partial<Privat>): Setup => ({
+  ...setup,
+  positionen: aendere(setup, id, ({ privat, ...p }) => {
+    const neu = { ...leereNotizen, ...privat, ...angaben }
+    return Object.values(neu).every((w) => w === null) ? p : { ...p, privat: neu }
+  }),
 })
 
 /** Trägt bei einem eigenen Teil den Preis nach. `heute` ist das Datum, an dem er gilt. */
@@ -73,6 +88,9 @@ export const setzeGaming = (setup: Setup, gaming: Gaming | null): Setup => ({
 
 const HABE = 'habe-'
 
+/** Steht im Plan, gehört aber zum jetzigen Setup. Ändern lässt es sich nur dort. */
+export const folgtBestand = (p: Position) => p.id.startsWith(HABE)
+
 /** So steht ein Teil aus dem jetzigen Setup im Plan. Eingetragene Werte und Notizen bleiben beim Bestand. */
 function alsVorhanden({ id, kategorie, menge, teil }: Position): Position {
   return { id: HABE + id, kategorie, menge, teil, status: 'habe', fixiert: true, begruendung: HABE_GRUND }
@@ -85,23 +103,45 @@ export function uebernimm(plan: Setup, vonBestand: Position, welt: Welt, statt?:
   return mit(plan, [...plan.positionen.filter((p) => p !== alt && p.id !== neu.id), neu], welt)
 }
 
+/** Trägt ein gekauftes Teil beim jetzigen Setup ein, samt Kaufdaten. Was es gebraucht wert ist, weiß noch niemand. */
+export const ausKauf = (bestand: Setup, { kategorie, teil, menge, privat }: Position, welt: Welt, statt?: string): Setup =>
+  setze(bestand, { kategorie, teil, statt, menge, status: 'habe', ...(privat && { privat: { ...privat, wertCent: null } }) }, welt)
+
 /** Übernimmt Änderungen am jetzigen Setup in den Plan. Was es dort nicht mehr gibt, fällt auch hier weg. */
 export function gleicheAb(plan: Setup, bestand: Setup, welt: Welt): Setup {
-  if (!plan.positionen.some((p) => p.id.startsWith(HABE))) return plan
+  if (!plan.positionen.some(folgtBestand)) return plan
   const positionen = plan.positionen.flatMap((p) => {
-    if (!p.id.startsWith(HABE)) return [p]
+    if (!folgtBestand(p)) return [p]
     const quelle = bestand.positionen.find((b) => HABE + b.id === p.id)
     return quelle ? [alsVorhanden(quelle)] : []
   })
   return mit(plan, positionen, welt)
 }
 
-/** Was der Assistent nicht anrührt: angehakte Teile aus dem Bestand und auf Wunsch alles, was im Plan festgelegt ist. */
+/** Löst einen Plan von dem jetzigen Setup, zu dem er gehört hat. Vorhandenes bleibt vorhanden, folgt aber niemandem mehr. */
+export function trenne(plan: Setup): Setup {
+  const vergeben = plan.positionen.map((p) => p.id)
+  return {
+    ...plan,
+    positionen: plan.positionen.map((p) => {
+      if (!folgtBestand(p)) return p
+      const id = freieId(p.kategorie, vergeben)
+      vergeben.push(id)
+      return { ...p, id }
+    }),
+  }
+}
+
+/**
+ * Was der Assistent nicht anrührt: Bestelltes und Gekauftes immer, dazu angehakte Teile aus dem Bestand und auf Wunsch
+ * alles, was im Plan festgelegt ist.
+ */
 export function festeFuerPlan(plan: Setup, bestand: Setup, vorhanden: string[], behalten: boolean): Position[] {
-  const habe = bestand.positionen.filter((p) => vorhanden.includes(p.id)).map(alsVorhanden)
-  const doppelt = (p: Position) => !MEHRFACH.includes(p.kategorie) && habe.some((h) => h.kategorie === p.kategorie)
-  const gewaehlt = behalten ? festeAus(plan).filter((p) => p.status !== 'habe' && !doppelt(p)) : []
-  return [...habe, ...gewaehlt]
+  const ohneDoppelte = (neue: Position[], da: Position[]) => neue.filter((p) => MEHRFACH.includes(p.kategorie) || !da.some((d) => d.kategorie === p.kategorie))
+  const gekauft = plan.positionen.filter(istGekauft)
+  const habe = ohneDoppelte(bestand.positionen.filter((p) => vorhanden.includes(p.id)).map(alsVorhanden), gekauft)
+  const gewaehlt = behalten ? ohneDoppelte(festeAus(plan).filter((p) => p.status === 'will'), habe) : []
+  return [...habe, ...gekauft, ...gewaehlt]
 }
 
 /* ---------- Vollständigkeit ---------- */

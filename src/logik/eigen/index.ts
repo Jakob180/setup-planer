@@ -16,7 +16,7 @@ const VOM_CHIP: Partial<Record<Kategorie, string[]>> = {
   grafikkarte: ['vramGb', 'verbrauchW'],
 }
 
-function leseLink(eingabe: string): { url: string; haendler: string } | null {
+export function leseLink(eingabe: string): { url: string; haendler: string } | null {
   const text = eingabe.trim()
   const url = /^[a-z][a-z0-9+.-]*:/i.test(text) ? text : `https://${text}`
   const rechner = /^https:\/\/([^/?#:@\s]+\.[^/?#:@\s.]+)(?=[/?#:]|$)/i.exec(url)?.[1]

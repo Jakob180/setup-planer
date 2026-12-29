@@ -1,8 +1,9 @@
 import type { ComponentType } from 'react'
 import { fpsTabellen } from '../../fps-daten'
 import type { Entwurf, SchrittName } from '../../logik/assistent'
-import { festeAus, produktVon } from '../../logik/empfehlung'
-import { KATEGORIEN, KATEGORIE_NAMEN, MEHRFACH, type UmfangTeil } from '../../logik/modell'
+import { produktVon } from '../../logik/empfehlung'
+import { istGekauft } from '../../logik/kauf'
+import { KATEGORIEN, KATEGORIE_NAMEN, MEHRFACH, type Position, type UmfangTeil } from '../../logik/modell'
 import { Begriff } from '../Begriff'
 import { platzName, titelVon } from '../format'
 import { waehlen } from '../route'
@@ -11,9 +12,18 @@ import { Einfach, Mehrfach } from './Wahl'
 
 type Props = { entwurf: Entwurf; aendere: (teil: Partial<Entwurf>) => void; zustand: Zustand }
 
-function Budget({ entwurf, aendere }: Props) {
+function Budget({ entwurf, aendere, zustand: { plan } }: Props) {
   return (
     <>
+      {plan.positionen.length > 0 && (
+        <Einfach<'offen' | 'neu'>
+          name="ziel" frage="Welches Setup soll entstehen?" gewaehlt={entwurf.neu ? 'neu' : 'offen'} onChange={(wahl) => aendere({ neu: wahl === 'neu' })}
+          optionen={[
+            { wert: 'offen', titel: `„${plan.name}“ neu planen`, text: 'Der alte Stand lässt sich danach zurückholen' },
+            { wert: 'neu', titel: 'Ein neues Setup anlegen', text: `„${plan.name}“ bleibt, wie es ist` },
+          ]}
+        />
+      )}
       <label className="feld">
         <span>Gesamtbudget in Euro</span>
         <input className="gross" inputMode="decimal" autoComplete="off" placeholder="1.500" value={entwurf.budget} onChange={(e) => aendere({ budget: e.target.value })} />
@@ -38,8 +48,9 @@ function Budget({ entwurf, aendere }: Props) {
 }
 
 function Vorhanden({ entwurf, aendere, zustand: { plan, bestand } }: Props) {
-  const gewaehlt = festeAus(plan).filter((p) => p.status !== 'habe')
-  const namen = gewaehlt.map((p) => produktVon(p, welt)).filter((p) => p !== null).map(titelVon)
+  const namenVon = (positionen: Position[]) => positionen.map((p) => produktVon(p, welt)).filter((p) => p !== null).map(titelVon)
+  const namen = entwurf.neu ? [] : namenVon(plan.positionen.filter((p) => p.status === 'will' && p.fixiert))
+  const gekauft = entwurf.neu ? [] : namenVon(plan.positionen.filter(istGekauft))
   const offen = KATEGORIEN.filter((k) => MEHRFACH.includes(k) || !bestand.positionen.some((p) => p.kategorie === k))
   return (
     <>
@@ -60,6 +71,7 @@ function Vorhanden({ entwurf, aendere, zustand: { plan, bestand } }: Props) {
           {offen.map((k) => <a key={k} className="knopf klein" href={waehlen('assistent/vorhanden', k)}>{KATEGORIE_NAMEN[k]}</a>)}
         </div>
       </fieldset>
+      {gekauft.length > 0 && <p>Schon bestellt oder gekauft und deshalb fix im Plan: {gekauft.join(', ')}.</p>}
       {namen.length > 0 && (
         <Mehrfach
           frage="Teile, die du im Plan selbst gewählt hast" gewaehlt={entwurf.behalten ? ['behalten'] : []} onChange={(liste) => aendere({ behalten: liste.length > 0 })}

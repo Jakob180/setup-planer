@@ -75,6 +75,19 @@ Fest sind Teile, die du selbst gewählt oder festgelegt hast, und Teile, die du 
 „Stärker“ und „Rest passend neu planen“ lassen sie stehen und suchen nur für die übrigen Plätze. Ihr Preis zählt zum
 Budget, vorhandene Teile kosten nichts. Passt ein festes Teil zu nichts im Katalog, sagt die Seite, welches es ist.
 
+Bestelltes und Gekauftes ist immer fest, auch wenn du beim Neuplanen deine übrigen Teile freigibst.
+
+### Was ein Teil kostet
+Quelle im Code: `src/logik/kauf/kosten.ts`
+
+| Status | Zählt mit |
+|---|---|
+| Will ich | Preis mal Menge |
+| Bestellt, Gekauft | bezahlter Betrag für alle Stück. Ist keiner eingetragen, vorerst der Preis |
+| Habe ich | nichts |
+
+Damit rechnen Gesamtpreis, Restbudget, „Günstiger“, „Stärker“ und der Assistent gleich.
+
 ## 5. Budget reicht nicht
 Die Seite zeigt das günstigste Setup, das alle Anforderungen erfüllt, den Fehlbetrag und für jede mögliche
 Streichung, wie viel sie spart und ob das allein reicht.
@@ -85,3 +98,13 @@ Quelle im Code: `src/logik/bauen/bestand.ts`
 Die Seite schätzt keine Gebrauchtpreise, dafür fehlt eine belegbare Quelle. Die Summe besteht aus den Beträgen, die du
 selbst einträgst. Zum Nachschauen führt je ein Link zur Suche bei willhaben und zu verkauften Artikeln bei eBay. Steht
 das Teil im Katalog, siehst du daneben den heutigen Neupreis.
+
+## 7. Was in einem geteilten Link steht
+Quelle im Code: `src/logik/teilen`
+
+Name, Teile mit Menge und Preis, die gewählten Spiele und ob ein Teil schon vorhanden ist. Bei selbst eingetragenen
+Teilen auch die technischen Daten und der Link zum Shop. Das Format zählt auf, was hinein darf. Budget, Antworten aus
+dem Assistenten, Kaufstatus, Kaufdaten, Notizen und Gebrauchtwerte kommen darin nicht vor.
+
+Beim Öffnen wird alles geprüft. Stimmt etwas nicht, zeigt die Seite nichts davon an. Den Namen eines Shops nimmt sie aus
+der Adresse, nicht aus dem Link.

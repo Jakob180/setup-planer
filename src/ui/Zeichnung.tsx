@@ -20,9 +20,10 @@ const suche = <K extends Kategorie>(p: Position[], k: K) =>
 /** Zeichnet sich neu, sobald ein anderes Produkt an dieser Stelle steht. */
 const Teil = ({ p, children }: { p: Position | undefined; children: ReactNode }) => <g key={p?.produkt.id ?? 'leer'} className={p ? 'strich' : 'leer'}>{children}</g>
 
-function Nummer({ p, k, bei: [x, y], r = 30, onWahl }: { p: Position | undefined; k: Kategorie; bei: Punkt; r?: number; onWahl: BeiWahl }) {
+function Nummer({ p, k, bei: [x, y], r = 30, onWahl }: { p: Position | undefined; k: Kategorie; bei: Punkt; r?: number; onWahl: BeiWahl | undefined }) {
+  if (!p && !onWahl) return null
   return (
-    <g className={p ? 'nummer' : 'nummer plus'} onClick={() => onWahl(k, p?.id)}>
+    <g className={p ? 'nummer' : 'nummer plus'} onClick={onWahl && (() => onWahl(k, p?.id))}>
       <circle cx={x} cy={y} r={r} />
       {p
         ? <text x={x} y={y} fontSize={r * 1.15} textAnchor="middle" dominantBaseline="central">{p.nr}</text>
@@ -31,10 +32,11 @@ function Nummer({ p, k, bei: [x, y], r = 30, onWahl }: { p: Position | undefined
   )
 }
 
-export function Zeichnung({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl }) {
+/** Ohne `onWahl` nur zum Ansehen, dann fehlen auch die Plus auf leeren Plätzen. */
+export function Zeichnung({ positionen, onWahl }: { positionen: Position[]; onWahl?: BeiWahl }) {
   const namen = positionen.map((p) => `${p.nr} ${p.produkt.modell}`).join(', ')
   return (
-    <div className="zeichnung" role="img" aria-label={namen ? `Aufbauzeichnung mit Positionsnummern: ${namen}` : 'Leere Aufbauzeichnung mit Schreibtisch und PC'}>
+    <div className={onWahl ? 'zeichnung' : 'zeichnung fest'} role="img" aria-label={namen ? `Aufbauzeichnung mit Positionsnummern: ${namen}` : 'Leere Aufbauzeichnung mit Schreibtisch und PC'}>
       <Tisch positionen={positionen} onWahl={onWahl} />
       <Gehaeuse positionen={positionen} onWahl={onWahl} />
     </div>
@@ -47,7 +49,7 @@ const ZOLL_MM = 25.4
 const FUSS = 120
 const TIEFE = 190
 
-function Tisch({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl }) {
+function Tisch({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl | undefined }) {
   const da = positionen.filter((p) => p.produkt.kategorie === 'monitor')
   const monitore: (Position | undefined)[] = da.length ? da : [undefined]
   const [tastatur, maus, headset, system] = [suche(positionen, 'tastatur'), suche(positionen, 'maus'), suche(positionen, 'headset'), suche(positionen, 'betriebssystem')]
@@ -111,7 +113,7 @@ function Tisch({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl
 
 /* ---------- PC, Blick durch die offene Seite ---------- */
 
-function Gehaeuse({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl }) {
+function Gehaeuse({ positionen, onWahl }: { positionen: Position[]; onWahl: BeiWahl | undefined }) {
   const t = {
     gehaeuse: suche(positionen, 'gehaeuse'), board: suche(positionen, 'mainboard'), cpu: suche(positionen, 'cpu'),
     kuehler: suche(positionen, 'kuehler'), ram: suche(positionen, 'ram'), karte: suche(positionen, 'grafikkarte'),

@@ -3,7 +3,7 @@ import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
 import {
   bearbeite, bestandswert, entferne, fehlt, festeFuerPlan, fixiere, gleicheAb, leeresSetup, marktplaetze, setze, setzeBudget, setzeGaming, setzeMenge,
-  setzePreis, setzeWert, uebernimm,
+  setzePreis, setzePrivat, uebernimm,
 } from '../src/logik/bauen'
 import { bewerte, empfehle, type Welt } from '../src/logik/empfehlung'
 import { leeresProdukt, setupSchema, type Kategorie, type Produkt, type Setup } from '../src/logik/modell'
@@ -115,18 +115,18 @@ describe('Jetziges Setup', () => {
   test('der Wert ist die Summe der eigenen Angaben, daneben steht der heutige Neupreis', () => {
     const maus = alle('maus')[0]!.preis!.cent
     expect(bestandswert(bestand, welt)).toEqual({ wertCent: 0, ohneWert: 2, neuCent: maus, neuAnzahl: 1 })
-    expect(bestandswert(setzeWert(bestand, 'cpu', 3500), welt)).toEqual({ wertCent: 3500, ohneWert: 1, neuCent: maus, neuAnzahl: 1 })
+    expect(bestandswert(setzePrivat(bestand, 'cpu', { wertCent: 3500 }), welt)).toEqual({ wertCent: 3500, ohneWert: 1, neuCent: maus, neuAnzahl: 1 })
   })
 
   test('Angaben berichtigen lässt den eingetragenen Wert stehen, ein anderes Teil löscht ihn', () => {
-    const s = setzeWert(bestand, 'cpu', 3500)
+    const s = setzePrivat(bestand, 'cpu', { wertCent: 3500 })
     const richtig = leeresProdukt('cpu', 'Alter i7', { kerne: 4 })
     expect(position(bearbeite(s, 'cpu', richtig, welt), 'cpu')).toMatchObject({ teil: { produkt: richtig }, privat: { wertCent: 3500 } })
     expect(position(setze(s, { ...eigen(richtig), ...habe, statt: 'cpu' }, welt), 'cpu')!.privat).toBeUndefined()
   })
 
   test('ein Teil in den Plan übernehmen: es ersetzt das geplante, kostet nichts und nimmt nichts Privates mit', () => {
-    const s = uebernimm(empfohlen, position(setzeWert(bestand, 'cpu', 3500), 'cpu')!, welt)
+    const s = uebernimm(empfohlen, position(setzePrivat(bestand, 'cpu', { wertCent: 3500 }), 'cpu')!, welt)
     expect(s.positionen.filter((p) => p.kategorie === 'cpu')).toMatchObject([{ id: 'habe-cpu', status: 'habe', fixiert: true }])
     expect(position(s, 'habe-cpu')).not.toHaveProperty('privat')
     expect(s.antworten!.vorhanden).toEqual([alteCpu])
@@ -143,7 +143,7 @@ describe('Jetziges Setup', () => {
     const richtig = leeresProdukt('cpu', 'Alter i7', { kerne: 4 })
     expect(gleicheAb(plan, bearbeite(bestand, 'cpu', richtig, welt), welt).positionen).toMatchObject([{ id: 'habe-cpu', teil: { produkt: richtig } }])
     expect(gleicheAb(plan, entferne(bestand, 'cpu', welt), welt).positionen).toEqual([])
-    expect(gleicheAb(plan, setzeWert(bestand, 'cpu', 100), welt)).toEqual(plan)
+    expect(gleicheAb(plan, setzePrivat(bestand, 'cpu', { wertCent: 100 }), welt)).toEqual(plan)
   })
 
   test('Vorgaben für den Assistenten: Angehaktes aus dem Bestand und auf Wunsch die selbst gewählten Teile', () => {

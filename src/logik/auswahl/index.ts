@@ -1,4 +1,5 @@
 import { produktVon, type Welt } from '../empfehlung'
+import { kostenVon } from '../kauf/kosten'
 import { pruefe, type Ergebnis, type Pruefung, type Regel, type Teil } from '../kompatibilitaet'
 import { AUFLOESUNGEN, AUFLOESUNG_NAMEN, speicherGroesse, zahl, type Kategorie, type Produkt, type Setup } from '../modell'
 import { SSD_BAUFORM, kurzdaten } from './kurzdaten'
@@ -32,7 +33,7 @@ export function kandidaten(setup: Setup, welt: Welt, kategorie: Kategorie, platz
   const jetzt = setup.positionen.find((p) => p.id === platz)
   const jetztProdukt = jetzt && produktVon(jetzt, welt)
   const menge = jetzt?.menge ?? 1
-  const jetztCent = jetzt && jetzt.status !== 'habe' ? (jetztProdukt?.preis?.cent ?? 0) * menge : 0
+  const jetztCent = (jetzt && jetztProdukt && kostenVon(jetzt, jetztProdukt)) ?? 0
   const andere = setup.positionen.flatMap((p): Teil[] => {
     const produkt = p === jetzt ? null : produktVon(p, welt)
     return produkt ? [{ produkt, menge: p.menge }] : []

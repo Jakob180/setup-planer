@@ -1,7 +1,9 @@
 import { useMemo } from 'react'
 import { setzeBudget } from '../../logik/bauen'
 import { empfehle, festeAus, guenstiger, staerker, type Aenderung, type Bewertung, type Empfehlung, type Schritt } from '../../logik/empfehlung'
+import { kaufstand, type Kaufstand } from '../../logik/kauf'
 import { euro, type Antworten } from '../../logik/modell'
+import { unberuehrt } from '../../logik/setups'
 import { BEISPIELE } from '../beispiele'
 import { BetragFeld } from '../BetragFeld'
 import { titelVon, useZaehler } from '../format'
@@ -14,7 +16,7 @@ export function Plan({ zustand }: { zustand: Zustand }) {
   return (
     <Uebersicht
       zustand={zustand} art="plan"
-      titel={leer ? 'Stell dein Setup zusammen. Wir prüfen, ob alles passt.' : 'Mein Plan'}
+      titel={unberuehrt(plan) && zustand.sammlung.plaene.length === 1 ? 'Stell dein Setup zusammen. Wir prüfen, ob alles passt.' : plan.name}
       hinweis={(b) => <ZuTeuer zustand={zustand} bewertung={b} />}
       kopf={(b) => (leer ? <Einstieg zustand={zustand} /> : <Kosten zustand={zustand} bewertung={b} />)}
       rand={(b) => b.wuensche.length > 0 && (
@@ -46,21 +48,39 @@ function Kosten({ zustand, bewertung }: { zustand: Zustand; bewertung: Bewertung
   const preis = useZaehler(bewertung.preisCent)
   const { restCent } = bewertung
   const budget = plan.budgetCent
+  const kauf = useMemo(() => kaufstand(plan, welt), [plan])
+  const breite = (cent: number) => `${(cent / Math.max(budget ?? 0, bewertung.preisCent)) * 100}%`
   return (
     <>
       <div className="kosten">
         <p className="preis"><span aria-hidden="true">{euro(preis)}</span><span className="nur-vorlesen" aria-live="polite">Gesamtpreis {euro(bewertung.preisCent)}</span></p>
         {budget !== null && restCent !== null && (
           <>
-            <div className={restCent < 0 ? 'anteil drueber' : 'anteil'} aria-hidden="true"><span style={{ width: `${Math.min(100, (bewertung.preisCent / budget) * 100)}%` }} /></div>
+            <div className={restCent < 0 ? 'anteil drueber' : 'anteil'} aria-hidden="true">
+              {kauf.bezahltCent > 0 && <span className="bezahlt" style={{ width: breite(kauf.bezahltCent) }} />}
+              {kauf.offenCent > 0 && <span style={{ width: breite(kauf.offenCent) }} />}
+            </div>
             <p>{restCent >= 0 ? <><strong>{euro(restCent)}</strong> bleiben übrig.</> : <strong className="fehler-text">{euro(-restCent)} über deinem Budget</strong>}</p>
           </>
         )}
+        {kauf.erledigt > 0 && <Einkauf kauf={kauf} />}
         <BetragFeld label="Budget" platzhalter="ohne Grenze" wert={budget} onChange={(cent) => zustand.aendere('plan', setzeBudget(plan, cent))} />
         {bewertung.ohnePreis.length > 0 && <p className="leise">Ohne Preis und nicht mitgezählt: {bewertung.ohnePreis.join(', ')}.</p>}
         <p className="leise">Alle Preise mit Umsatzsteuer, ohne Versand.</p>
       </div>
       <Regie zustand={zustand} bewertung={bewertung} />
+    </>
+  )
+}
+
+function Einkauf({ kauf: { bezahltCent, offenCent, erledigt, gesamt, ohneBetrag } }: { kauf: Kaufstand }) {
+  return (
+    <>
+      <p>
+        <strong>{euro(bezahltCent)}</strong> bezahlt. {erledigt === gesamt ? 'Alles ist bestellt oder gekauft' : `${erledigt} von ${gesamt} Teilen ${erledigt === 1 ? 'ist' : 'sind'} bestellt oder gekauft`}
+        {offenCent > 0 ? <>, offen sind noch rund <strong>{euro(offenCent)}</strong>.</> : '.'}
+      </p>
+      {ohneBetrag > 0 && <p className="leise">{ohneBetrag === 1 ? 'Bei einem davon fehlt' : `Bei ${ohneBetrag} davon fehlt`} der bezahlte Betrag. Bis dahin zählt der Preis aus der Liste.</p>}
     </>
   )
 }

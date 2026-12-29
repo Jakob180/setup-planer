@@ -11,6 +11,8 @@ export const entwurfSchema = z.strictObject({
   vorhanden: z.array(z.string()),
   /** Teile, die im Plan selbst gewählt wurden, beim Neuplanen stehen lassen */
   behalten: z.boolean(),
+  /** Ein neues Setup anlegen, statt das offene neu zu planen. Kam später dazu und fehlt in älteren Entwürfen. */
+  neu: z.boolean().default(false),
   zwecke: z.array(z.enum(ZWECKE)),
   gaming: z.strictObject({ ...gamingSchema.shape, spiele: z.array(gamingSchema.shape.spiele.element) }),
   office: z.strictObject({ ...officeSchema.shape, programme: z.array(officeSchema.shape.programme.element) }),
@@ -23,6 +25,7 @@ export const leererEntwurf: Entwurf = {
   umfang: ['pc', 'monitor', 'tastatur', 'maus', 'betriebssystem'],
   vorhanden: [],
   behalten: true,
+  neu: false,
   zwecke: [],
   gaming: { spiele: [], aufloesung: 'fhd', zielFps: 144, grafik: 'mittel' },
   office: { programme: ['browser', 'office'], monitore: 1, stundenProTag: 4 },

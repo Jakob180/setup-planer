@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { AUFLOESUNGEN, kategorieSchema, produktSchema, type Kategorie } from './produkt'
+import { AUFLOESUNGEN, kategorieSchema, produktSchema } from './produkt'
 
 export const ZWECKE = ['gaming', 'office'] as const
 export type Zweck = (typeof ZWECKE)[number]
@@ -86,10 +86,10 @@ export const positionSchema = z.strictObject({
 export type Position = z.infer<typeof positionSchema>
 
 /** `ssd`, `ssd-2`, `ssd-3` … die erste, die noch frei ist */
-export function freieId(kategorie: Kategorie, vergeben: Iterable<string>): string {
+export function freieId(stamm: string, vergeben: Iterable<string>): string {
   const belegt = new Set(vergeben)
   for (let n = 1; ; n++) {
-    const id = n === 1 ? kategorie : `${kategorie}-${n}`
+    const id = n === 1 ? stamm : `${stamm}-${n}`
     if (!belegt.has(id)) return id
   }
 }

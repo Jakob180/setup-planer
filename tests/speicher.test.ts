@@ -1,9 +1,12 @@
 import { describe, expect, test } from 'vitest'
 import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
+import { entwurfSchema, leererEntwurf } from '../src/logik/assistent'
+import { leeresSetup } from '../src/logik/bauen'
 import { empfehle } from '../src/logik/empfehlung'
 import { setupSchema } from '../src/logik/modell'
-import { lade, sichere, type Ablage } from '../src/speicher'
+import { leereSammlung, legeAn, offenes, oeffne } from '../src/logik/setups'
+import { lade, ladeSammlung, sichere, sichereSammlung, type Ablage } from '../src/speicher'
 import { gamingAntworten } from './hilfen'
 
 function ablage(start: Record<string, string> = {}): Ablage & { inhalt: Record<string, string> } {
@@ -47,4 +50,61 @@ describe('Speicher', () => {
     sichere('setup', null, a)
     expect(a.inhalt).toEqual({})
   })
+})
+
+describe('Mehrere Setups im Speicher', () => {
+  const bestand = { ...leeresSetup('bestand', 'Jetziges Setup'), positionen: setup.positionen.slice(0, 1).map((p) => ({ ...p, status: 'habe' as const })) }
+  const zwei = { ...oeffne(legeAn({ ...leereSammlung(), plaene: [setup] }, { ...setup, name: 'Büro' }), 'plan'), bestand }
+  const geoeffnet = (a: Ablage) => ladeSammlung(a)
+  const eintrag = (a: { inhalt: Record<string, string> }, teil: string) => Object.keys(a.inhalt).find((k) => k.endsWith(`:${teil}`))!
+
+  test('kommen unverändert zurück, samt offenem Plan und jetzigem Setup', () => {
+    const a = ablage()
+    expect(sichereSammlung(zwei, a)).toBe(true)
+    expect(geoeffnet(a)).toEqual(zwei)
+    sichereSammlung(oeffne(zwei, 'plan-2'), a)
+    expect(offenes(geoeffnet(a)).name).toBe('Büro')
+  })
+
+  test('nichts gespeichert ergibt einen leeren Plan', () => expect(geoeffnet(ablage())).toEqual(leereSammlung()))
+
+  test('der eine Plan von früher wird zum ersten Setup, der alte Eintrag verschwindet', () => {
+    const a = ablage()
+    sichere('setup', setup, a)
+    sichere('bestand', bestand, a)
+    expect(geoeffnet(a)).toEqual({ plaene: [setup], aktiv: setup.id, bestand })
+    expect(eintrag(a, 'setup')).toBeUndefined()
+    expect(geoeffnet(a)).toEqual({ plaene: [setup], aktiv: setup.id, bestand })
+  })
+
+  test('lässt sich beim Übernehmen nichts speichern, bleibt der alte Eintrag liegen', () => {
+    const a = ablage()
+    sichere('setup', setup, a)
+    const voll: Ablage = { ...a, setItem: () => { throw new Error('voll') } }
+    expect(offenes(geoeffnet(voll))).toEqual(setup)
+    expect(eintrag(a, 'setup')).toBeDefined()
+  })
+
+  test('ein kaputter Plan reißt die anderen nicht mit', () => {
+    const a = ablage()
+    sichereSammlung(zwei, a)
+    const k = eintrag(a, 'setups')
+    a.inhalt[k] = JSON.stringify([{ kaputt: true }, ...JSON.parse(a.inhalt[k]!).slice(1)])
+    const s = geoeffnet(a)
+    expect(s.plaene.map((p) => p.name)).toEqual(['Büro'])
+    expect(s.aktiv).toBe(s.plaene[0]!.id)
+    expect(s.bestand).toEqual(bestand)
+  })
+
+  test('ist der Speicher gesperrt, geht es leer weiter, und die Seite erfährt es', () => {
+    const wirft = () => { throw new Error('gesperrt') }
+    const gesperrt: Ablage = { getItem: wirft, setItem: wirft, removeItem: wirft }
+    expect(geoeffnet(gesperrt)).toEqual(leereSammlung())
+    expect(sichereSammlung(zwei, gesperrt)).toBe(false)
+  })
+})
+
+test('Antworten von früher, in denen neuere Angaben fehlen, gehen nicht verloren', () => {
+  const { neu: _, ...frueher } = { ...leererEntwurf, budget: '900' }
+  expect(entwurfSchema.parse(frueher)).toEqual({ ...leererEntwurf, budget: '900', neu: false })
 })

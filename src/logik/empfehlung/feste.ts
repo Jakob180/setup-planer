@@ -1,4 +1,5 @@
 import type { Gegeben } from '../bedarf'
+import { kostenVon } from '../kauf/kosten'
 import type { Position, Produkt, Setup } from '../modell'
 import type { Welt } from './typen'
 
@@ -23,12 +24,12 @@ export const alsHabe = (vorhanden: Produkt[]): Position[] =>
     begruendung: HABE_GRUND,
   }))
 
-export type FestesTeil = Gegeben & { kostet: boolean }
+export type FestesTeil = Gegeben & { kostenCent: number }
 
 export const gegebenAus = (feste: Position[], welt: Welt): FestesTeil[] =>
   feste.flatMap((p) => {
     const produkt = produktVon(p, welt)
-    return produkt ? [{ id: p.id, menge: p.menge, produkt, kostet: p.status !== 'habe' }] : []
+    return produkt ? [{ id: p.id, menge: p.menge, produkt, kostenCent: kostenVon(p, produkt) ?? 0 }] : []
   })
 
 /** Die Produkte der vorhandenen Teile, jedes so oft wie seine Menge. So stehen sie in den Antworten. */

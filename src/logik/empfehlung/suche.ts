@@ -61,7 +61,7 @@ export function machePlan(a: Antworten, welt: Welt, feste: Position[], plaetze?:
 }
 
 /** Was die festen Teile kosten. Steckt nicht in `preisDer`. */
-export const festpreis = (plan: Plan) => plan.gegeben.reduce((s, g) => s + (g.kostet ? preisVon(g.produkt) * g.menge : 0), 0)
+export const festpreis = (plan: Plan) => plan.gegeben.reduce((s, g) => s + g.kostenCent, 0)
 
 /** Preis der Teile auf den freien Plätzen */
 export const preisDer = (plan: Plan, b: Belegung) =>

@@ -1,0 +1,103 @@
+import { useEffect, useMemo, useState } from 'react'
+import { kurzdaten } from '../../logik/auswahl'
+import { OPENDB, ausDatenbank } from '../../logik/datenbank'
+import { bewerte, produktVon } from '../../logik/empfehlung'
+import { euro, festeEinheiten, type Position, type Setup } from '../../logik/modell'
+import { legeAn, offenes } from '../../logik/setups'
+import { alsEigenes, ausText } from '../../logik/teilen'
+import { entpacke } from '../../teilen'
+import { platzName, titelVon } from '../format'
+import { geheZu } from '../route'
+import { Fps } from '../uebersicht/Fps'
+import { Pruefungen, Stoerung } from '../uebersicht/Pruefungen'
+import { Betrag, GRUPPEN, Shop } from '../uebersicht/Teileliste'
+import { hatPc, zeichenpositionen } from '../uebersicht/Uebersicht'
+import { Zeichnung } from '../Zeichnung'
+import { welt, type Zustand } from '../zustand'
+
+/** Ein Setup, das jemand geschickt hat. Nur zum Ansehen, bis man es als eigenes speichert. */
+export function Geteilt({ zustand, code }: { zustand: Zustand; code: string }) {
+  const [setup, setzeSetup] = useState<Setup | null | 'laedt'>('laedt')
+  useEffect(() => {
+    let aktuell = true
+    void entpacke(code).then((text) => aktuell && setzeSetup(text === null ? null : ausText(text)))
+    return () => { aktuell = false }
+  }, [code])
+
+  if (setup === 'laedt') return <h1 tabIndex={-1}>Geteiltes Setup</h1>
+  if (setup === null) {
+    return (
+      <section className="text">
+        <h1 tabIndex={-1}>Dieser Link ist unvollständig</h1>
+        <p>Vielleicht wurde er beim Kopieren oder Verschicken abgeschnitten. Lass ihn dir noch einmal schicken.</p>
+        <p><a href="#/">Zu deinem Plan</a></p>
+      </section>
+    )
+  }
+  return <Ansicht zustand={zustand} setup={setup} />
+}
+
+function Ansicht({ zustand, setup }: { zustand: Zustand; setup: Setup }) {
+  const bewertung = useMemo(() => bewerte(setup, welt), [setup])
+  const allesDa = setup.positionen.every((p) => p.status === 'habe')
+
+  function speichere() {
+    const neu = legeAn(zustand.sammlung, alsEigenes(setup))
+    zustand.aendereAlle(neu, { text: `„${offenes(neu).name}“ ist jetzt eines deiner Setups.` })
+    geheZu('')
+  }
+
+  return (
+    <div className="uebersicht">
+      <div className="oben">
+        <div className="ueberblick">
+          <h1 tabIndex={-1}>{setup.name}</h1>
+          <p>Dieses Setup hat dir jemand geschickt. Du siehst es nur an, deine eigenen bleiben, wie sie sind.</p>
+          {!allesDa && (
+            <div className="kosten">
+              <p className="preis">{euro(bewertung.preisCent)}</p>
+              {bewertung.ohnePreis.length > 0 && <p className="leise">Ohne Preis und nicht mitgezählt: {bewertung.ohnePreis.join(', ')}.</p>}
+            </div>
+          )}
+          <div className="knoepfe"><button type="button" className="haupt" onClick={speichere}>Als eigenes Setup speichern</button></div>
+          <Stoerung pruefungen={bewertung.pruefungen} />
+        </div>
+        <Zeichnung positionen={zeichenpositionen(setup)} />
+      </div>
+      <div className="spalten">
+        <div className="teile">
+          {GRUPPEN.map(({ name, kategorien }) => {
+            const hier = setup.positionen.filter((p) => kategorien.includes(p.kategorie))
+            return hier.length > 0 && (
+              <section key={name}>
+                <h2>{name}</h2>
+                <ol>{hier.map((p) => <Teil key={p.id} setup={setup} position={p} ohneBetrag={allesDa} />)}</ol>
+              </section>
+            )
+          })}
+        </div>
+        <aside>
+          <Pruefungen pruefungen={bewertung.pruefungen} art={allesDa ? 'bestand' : 'plan'} planeRest={null} />
+          {hatPc(setup) && setup.gaming && <Fps ergebnisse={bewertung.fps} gaming={setup.gaming} />}
+        </aside>
+      </div>
+    </div>
+  )
+}
+
+function Teil({ setup, position, ohneBetrag }: { setup: Setup; position: Position; ohneBetrag: boolean }) {
+  const produkt = produktVon(position, welt)
+  return (
+    <li>
+      <span className="nr" aria-hidden="true">{setup.positionen.indexOf(position) + 1}</span>
+      <div>
+        <p className="art">{platzName(position, setup)}</p>
+        <h3>{position.menge > 1 && `${position.menge} × `}{produkt ? titelVon(produkt) : 'Dieses Teil ist nicht mehr im Katalog'}</h3>
+        {produkt && kurzdaten(produkt) && <p>{festeEinheiten(kurzdaten(produkt))}</p>}
+        {produkt && ausDatenbank(produkt) && <p className="leise">Ungeprüfte Angaben aus <a href={OPENDB.url} target="_blank" rel="noreferrer">{OPENDB.name}</a></p>}
+        {position.status !== 'habe' && produkt?.preis && <Shop produkt={produkt} fremd />}
+      </div>
+      {!ohneBetrag && <Betrag position={position} produkt={produkt} />}
+    </li>
+  )
+}

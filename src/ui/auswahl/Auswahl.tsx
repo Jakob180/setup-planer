@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { kurzdaten } from '../../logik/auswahl'
-import { bearbeite, setze, uebernimm } from '../../logik/bauen'
+import { ausKauf, bearbeite, setze, uebernimm } from '../../logik/bauen'
 import { ausDatenbank } from '../../logik/datenbank'
 import { produktVon } from '../../logik/empfehlung'
 import { KATEGORIE_NAMEN, festeEinheiten, type Kategorie, type Position, type Produkt, type Setup } from '../../logik/modell'
@@ -58,6 +58,9 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
   }
 
   const vorhandene = art === 'plan' ? zustand.bestand.positionen.filter((p) => p.kategorie === kategorie && `habe-${p.id}` !== platz) : []
+  const gekaufte = art === 'bestand'
+    ? zustand.sammlung.plaene.flatMap((plan) => plan.positionen.filter((p) => p.kategorie === kategorie && p.status === 'gekauft').map((p) => ({ p, plan })))
+    : []
   const name = KATEGORIE_NAMEN[kategorie]
   return (
     <dialog
@@ -83,6 +86,23 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
                   <li key={p.id}>
                     <div><h4>{titelVon(teil)}</h4><p className="leise">{festeEinheiten(kurzdaten(teil))}</p></div>
                     <button type="button" onClick={() => fertig(uebernimm(setup, p, welt, platz), titelVon(teil))} aria-label={`${titelVon(teil)} weiterverwenden`}>Weiterverwenden</button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
+
+        {gekaufte.length > 0 && (
+          <section>
+            <h3>In deinen Plänen gekauft</h3>
+            <ul className="kandidaten">
+              {gekaufte.map(({ p, plan }) => {
+                const teil = produktVon(p, welt)
+                return teil && (
+                  <li key={`${plan.id} ${p.id}`}>
+                    <div><h4>{p.menge > 1 && `${p.menge} × `}{titelVon(teil)}</h4><p className="leise">Aus „{plan.name}“, Kaufdaten und Notiz kommen mit.</p></div>
+                    <button type="button" onClick={() => fertig(ausKauf(setup, p, welt, platz), titelVon(teil))} aria-label={`${titelVon(teil)} übernehmen`}>Übernehmen</button>
                   </li>
                 )
               })}

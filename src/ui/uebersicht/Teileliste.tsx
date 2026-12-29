@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { kurzdaten } from '../../logik/auswahl'
-import { entferne, fehlt, fixiere, setzeMenge, setzePreis } from '../../logik/bauen'
+import { entferne, fehlt, fixiere, folgtBestand, setzeMenge, setzePreis, setzePrivat, setzeStatus } from '../../logik/bauen'
 import { OPENDB, ausDatenbank } from '../../logik/datenbank'
 import { produktVon } from '../../logik/empfehlung'
+import { istGekauft, kostenVon } from '../../logik/kauf'
 import type { Pruefung, Regel } from '../../logik/kompatibilitaet'
 import { KATEGORIE_NAMEN, MEHRFACH, PC_TEILE, euro, festeEinheiten, type Kategorie, type Position, type Produkt } from '../../logik/modell'
 import { preissuche, preisVeraltet } from '../../logik/preise'
@@ -11,9 +12,10 @@ import { BetragFeld } from '../BetragFeld'
 import { datum, heute, platzName, titelVon } from '../format'
 import { waehlen } from '../route'
 import { welt, type Art, type Zustand } from '../zustand'
+import { Kaufdaten, Status, kaufInKurz } from './Kaufdaten'
 import { Hinweis } from './Pruefungen'
 
-const GRUPPEN: { name: string; kategorien: Kategorie[] }[] = [
+export const GRUPPEN: { name: string; kategorien: Kategorie[] }[] = [
   { name: 'PC', kategorien: PC_TEILE },
   { name: 'Schreibtisch', kategorien: ['monitor', 'tastatur', 'maus', 'headset'] },
   { name: 'Software', kategorien: ['betriebssystem'] },
@@ -79,6 +81,14 @@ function Zeile({ zustand, art, position, hinweise, letzte, zusatz }: {
   const neu = zustand.meldung?.geaendert?.includes(position.id)
   const nachbar = setup.positionen.find((p) => p.kategorie === position.kategorie && p !== position)
   const menge = (m: number) => zustand.aendere(art, setzeMenge(setup, position.id, m, welt))
+  // Teile aus dem jetzigen Setup ändert man dort, nicht im Plan.
+  const eigen = art === 'bestand' || !folgtBestand(position)
+  const [offen, setzeOffen] = useState(false)
+  const id = useId()
+  function wechsle(status: Position['status']) {
+    zustand.aendere(art, setzeStatus(setup, position.id, status, welt))
+    setzeOffen(status === 'bestellt' || status === 'gekauft')
+  }
 
   return (
     <li data-platz={position.id} tabIndex={-1} className={neu ? 'neu' : undefined}>
@@ -89,25 +99,32 @@ function Zeile({ zustand, art, position, hinweise, letzte, zusatz }: {
         {text && <p>{festeEinheiten(text)}</p>}
         {hinweise.map((p) => <Hinweis key={p.regel} pruefung={p} />)}
         {produkt && ausDatenbank(produkt) && <p className="leise">Ungeprüfte Angaben aus <a href={OPENDB.url} target="_blank" rel="noreferrer">{OPENDB.name}</a></p>}
-        {art === 'plan' && position.status !== 'habe' && produkt?.preis && <Shop produkt={produkt} />}
-        {art === 'plan' && position.status !== 'habe' && position.teil.art === 'eigen' && produkt && (
+        {art === 'plan' && position.status === 'will' && produkt?.preis && <Shop produkt={produkt} />}
+        {art === 'plan' && position.status === 'will' && position.teil.art === 'eigen' && produkt && (
           <div className="teilwert">
             <BetragFeld label={position.menge > 1 ? 'Preis pro Stück' : 'Preis'} wert={produkt.preis?.cent ?? null} onChange={(cent) => zustand.aendere('plan', setzePreis(setup, position.id, cent, heute(), welt))} />
             <p className="leise">Nachschauen bei <a href={preissuche(produkt)} target="_blank" rel="noreferrer">Geizhals</a></p>
           </div>
         )}
         {produkt && zusatz?.(position, produkt)}
+        {eigen && !offen && kaufInKurz(position) && <p className="leise">{kaufInKurz(position)}</p>}
         <div className="handgriffe">
+          {eigen && art === 'plan' && <Status name={name} status={position.status} onChange={wechsle} />}
           <a href={waehlen(basis, position.kategorie, position.id)} aria-label={`${name} ${art === 'plan' ? 'tauschen' : 'ändern'}`}>{art === 'plan' ? 'Tauschen' : 'Ändern'}</a>
           <button
             type="button" className="schlicht" aria-label={`${name} entfernen`}
             onClick={() => zustand.aendere(art, entferne(setup, position.id, welt), { text: `${name} entfernt.`, fokus: nachbar?.id ?? `leer-${position.kategorie}` })}
           >Entfernen</button>
-          {art === 'plan' && setup.antworten && position.status !== 'habe' && (
+          {art === 'plan' && setup.antworten && position.status === 'will' && (
             <button
               type="button" className="schlicht" aria-pressed={position.fixiert} aria-label={`${name} ${position.fixiert ? 'festgelegt' : 'festlegen'}`}
               onClick={() => zustand.aendere(art, fixiere(setup, position.id, !position.fixiert, welt))}
             >{position.fixiert ? 'Festgelegt' : 'Festlegen'}</button>
+          )}
+          {eigen && (
+            <button type="button" className="schlicht klappe" aria-expanded={offen} aria-controls={offen ? id : undefined} aria-label={`${position.status === 'will' ? 'Notiz' : 'Kaufdaten'} ${name}`} onClick={() => setzeOffen(!offen)}>
+              {position.status === 'will' ? 'Notiz' : 'Kaufdaten'}
+            </button>
           )}
           {mehrfach && (
             <span className="menge" role="group" aria-label={`Anzahl ${name}`}>
@@ -118,31 +135,33 @@ function Zeile({ zustand, art, position, hinweise, letzte, zusatz }: {
           )}
           {mehrfach && letzte && <a href={waehlen(basis, position.kategorie)} aria-label={`${KATEGORIE_NAMEN[position.kategorie]}: Anderes dazu`}>Anderes dazu</a>}
         </div>
+        {offen && <Kaufdaten id={id} name={name} position={position} onChange={(neu) => zustand.aendere(art, setzePrivat(setup, position.id, neu))} />}
       </div>
       {art === 'plan' && <Betrag position={position} produkt={produkt} />}
     </li>
   )
 }
 
-function Shop({ produkt: { preis } }: { produkt: Produkt }) {
+export function Shop({ produkt: { preis }, fremd = false }: { produkt: Produkt; fremd?: boolean }) {
   if (!preis) return null
   return (
     <>
       <p className="leise">
-        {preis.url ? <a href={preis.url} target="_blank" rel="noreferrer">Bei {preis.haendler ?? 'deinem Shop'} ansehen</a> : 'Dein eingetragener Preis'}, {preis.url ? 'Preis vom' : 'vom'} {datum(preis.datum)}
+        {preis.url ? <a href={preis.url} target="_blank" rel="noreferrer">Bei {preis.haendler ?? 'deinem Shop'} ansehen</a> : fremd ? 'Preis selbst eingetragen' : 'Dein eingetragener Preis'}, {preis.url ? 'Preis vom' : 'vom'} {datum(preis.datum)}
       </p>
       {preisVeraltet(preis, heute()) && <p className="meldung warnung">Der Preis ist älter als 30 Tage. Schau vor dem Kauf im Shop nach.</p>}
     </>
   )
 }
 
-function Betrag({ position: { status, menge }, produkt }: { position: Position; produkt: Produkt | null }) {
-  const cent = produkt?.preis?.cent
-  if (status === 'habe') return <p className="betrag">vorhanden</p>
+export function Betrag({ position, produkt }: { position: Position; produkt: Produkt | null }) {
+  if (position.status === 'habe') return <p className="betrag">vorhanden</p>
+  const cent = produkt && kostenVon(position, produkt)
+  const bezahlt = istGekauft(position) && typeof position.privat?.bezahltCent === 'number'
   return (
     <p className="betrag">
-      {cent ? euro(cent * menge) : 'ohne Preis'}
-      {menge > 1 && cent && <small>{euro(cent)} pro Stück</small>}
+      {cent === null ? 'ohne Preis' : euro(cent)}
+      {bezahlt ? <small>bezahlt</small> : position.menge > 1 && produkt?.preis && <small>{euro(produkt.preis.cent)} pro Stück</small>}
     </p>
   )
 }

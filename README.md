@@ -5,16 +5,20 @@ Preisen in Euro für Österreich.
 
 **Ausprobieren:** https://jakob180.github.io/setup-planer/
 
-Stand: Phase 2 von 4.
+Stand: Phase 3 von 4.
 
-- **Mein Plan:** jedes Teil selbst wählen oder tauschen. Preis, Kompatibilität und FPS rechnen sofort mit
+- **Plan:** jedes Teil selbst wählen oder tauschen. Preis, Kompatibilität und FPS rechnen sofort mit
+- **Kauf verfolgen:** je Teil „Will ich“, „Bestellt“, „Gekauft“ oder „Habe ich“, dazu bezahlter Betrag, Händler, Kaufdatum,
+  Garantie und Notiz. Der Plan zeigt, was bezahlt ist und was noch kommt
+- **Setups:** beliebig viele anlegen, kopieren und umbenennen, alles als Datei sichern und wieder laden
+- **Teilen:** ein Link, in dem das ganze Setup steckt, ohne Budget, Kaufdaten und Notizen
 - **Jetziges Setup:** eintragen, was du hast, und sehen, ob es passt, was es kann und was es wert ist
 - **Teilesuche:** rund 39.000 PC-Teile, Monitore und Eingabegeräte mit technischen Daten, durchsuchbar nach Name
 - **Assistent:** ein paar Fragen beantworten, dann füllt er den Plan passend zum Budget (Gaming und Office)
 
 30 Produkte haben wir selbst geprüft, mit Preis und Quelle. Nur aus ihnen wählt der Assistent. Alle anderen stammen aus
 der freien Datenbank [BuildCores OpenDB](https://github.com/buildcores/buildcores-open-db) und haben keinen Preis, den
-trägt man selbst ein. Mehrere Setups, Status, Teilen und weitere Zwecke folgen.
+trägt man selbst ein. Vergleich nebeneinander, Upgrade-Planer und weitere Zwecke folgen.
 
 ## Auf dem eigenen Rechner
 Braucht [Node.js](https://nodejs.org) ab 22.12. Die Befehle gehen unter Windows, macOS und Linux gleich.
@@ -43,6 +47,7 @@ daten/opendb/     große Teileliste aus BuildCores OpenDB, eigene Lizenz
 werkzeuge/        holt und übersetzt diese Teileliste
 src/logik/        Regeln, Prüfungen, Empfehlung. Kennt weder React noch Browser
 src/speicher/     localStorage
+src/teilen.ts     packt ein Setup in einen Link
 src/ui/           Oberfläche
 tests/            Tests für Logik und Daten
 docs/             Regelwerk, FPS-Schätzung, Daten pflegen

@@ -5,6 +5,8 @@ import { Melder } from './Meldung'
 import { Offenlegung } from './Offenlegung'
 import { Quellen } from './Quellen'
 import { useRoute, zerlege } from './route'
+import { Geteilt } from './setups/Geteilt'
+import { Setups } from './setups/Setups'
 import { Bestand } from './uebersicht/Bestand'
 import { Plan } from './uebersicht/Plan'
 import { THEMEN, useZustand, type Zustand } from './zustand'
@@ -31,12 +33,20 @@ export function App() {
     h1?.focus({ preventScroll: true })
   }, [adresse, seite])
 
+  // Verschwindet der gedrückte Knopf durch die Änderung, sagt die Meldung, wo es weitergeht.
+  const { meldung } = zustand
+  useEffect(() => {
+    if (meldung?.fokus) inhalt.current?.querySelector<HTMLElement>(`[data-platz="${meldung.fokus}"]`)?.focus()
+  }, [meldung])
+
   const plan = () => <Plan zustand={zustand} />
   const seiten: Record<string, () => ReactNode> = {
     '': plan,
     // So hieß die Seite früher, gespeicherte Links sollen weiter gehen.
     ergebnis: plan,
     jetzt: () => <Bestand zustand={zustand} />,
+    setups: () => <Setups zustand={zustand} />,
+    geteilt: () => <Geteilt key={rest[0]} zustand={zustand} code={rest[0] ?? ''} />,
     assistent: () => <Assistent zustand={zustand} schritt={rest[0]} />,
     quellen: () => <Quellen />,
     offenlegung: () => <Offenlegung repo={REPO} />,
@@ -46,6 +56,7 @@ export function App() {
     <>
       <a className="sprung" href="#inhalt" onClick={(e) => { e.preventDefault(); inhalt.current?.focus() }}>Zum Inhalt springen</a>
       <Kopf zustand={zustand} seite={seite} />
+      {!zustand.gesichert && <p className="nicht-gesichert meldung warnung" role="alert">Dein Browser speichert hier nichts, vielleicht im privaten Modus. <a href="#/setups">Sichere deine Setups als Datei</a>, sonst sind sie weg, wenn du die Seite schließt.</p>}
       <main id="inhalt" ref={inhalt} tabIndex={-1}>{(seiten[seite] ?? NichtGefunden)()}</main>
       <footer>
         <p>Preise sind Momentaufnahmen, es gilt der Preis im Shop. Keine Werbung, keine bezahlten Links.</p>
@@ -61,7 +72,7 @@ export function App() {
   )
 }
 
-const MENUE = [['', 'Mein Plan'], ['jetzt', 'Jetziges Setup'], ['assistent', 'Assistent']] as const
+const MENUE = [['', 'Plan'], ['jetzt', 'Jetziges Setup'], ['setups', 'Setups'], ['assistent', 'Assistent']] as const
 
 function Kopf({ zustand, seite }: { zustand: Zustand; seite: string }) {
   const namen = { auto: 'Auto', hell: 'Hell', dunkel: 'Dunkel' }

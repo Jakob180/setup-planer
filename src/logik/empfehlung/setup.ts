@@ -1,6 +1,7 @@
 import { monitorBedarf, type Platz } from '../bedarf'
 import { begruende } from '../begruendung'
 import { schaetzeFps } from '../fps'
+import { kostenVon } from '../kauf/kosten'
 import { pruefe, type Teil } from '../kompatibilitaet'
 import { KATEGORIEN, type Antworten, type Gaming, type Position, type Produkt, type ProduktVon, type Setup } from '../modell'
 import { festeAus, produktVon } from './feste'
@@ -40,7 +41,7 @@ export function alsSetup(plan: Plan, b: Belegung, antworten: Antworten, vorher?:
     const alt = vorher?.positionen.find((p) => p.id === platz.id)
     // Ein selbst eingetragenes Teil steht in keinem Katalog, es muss als solches erhalten bleiben.
     const teil = alt?.teil.art === 'eigen' && alt.teil.produkt === produkt ? alt.teil : { art: 'katalog' as const, produktId: produkt.id }
-    return [{ id: platz.id, kategorie: platz.kategorie, menge: platz.menge, teil, status: 'will', fixiert: false, begruendung: grundFuer(plan, b, platz) }]
+    return [{ id: platz.id, kategorie: platz.kategorie, menge: platz.menge, teil, status: 'will', fixiert: false, begruendung: grundFuer(plan, b, platz), ...(alt?.privat && produktVon(alt, plan.welt) === produkt && { privat: alt.privat }) }]
   })
   return {
     version: 1,
@@ -143,11 +144,11 @@ export function bewerte(setup: Setup, welt: Welt): Bewertung {
   })
   const teile = paare.map(({ position, produkt }): Teil => ({ produkt, menge: position.menge }))
   const zuZahlen = paare.filter(({ position }) => position.status !== 'habe')
-  const preisCent = zuZahlen.reduce((s, { position, produkt }) => s + (produkt.preis?.cent ?? 0) * position.menge, 0)
+  const preisCent = zuZahlen.reduce((s, { position, produkt }) => s + (kostenVon(position, produkt) ?? 0), 0)
   const basis = {
     preisCent,
     restCent: setup.budgetCent === null ? null : setup.budgetCent - preisCent,
-    ohnePreis: zuZahlen.filter(({ produkt }) => !produkt.preis).map(({ produkt }) => produkt.modell),
+    ohnePreis: zuZahlen.filter(({ position, produkt }) => kostenVon(position, produkt) === null).map(({ produkt }) => produkt.modell),
     pruefungen: pruefe(teile),
     fps: spielErgebnisse(teile, setup.gaming, welt),
   }

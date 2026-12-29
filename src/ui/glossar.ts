@@ -18,6 +18,7 @@ export const GLOSSAR = {
   tastatur: ['Tastatur', 'Achte auf das deutsche Layout, sonst fehlen Umlaute auf den Tasten.'],
   maus: ['Maus', 'Die dpi geben an, wie fein sie Bewegungen misst. Mehr als ein paar Tausend braucht im Alltag niemand.'],
   headset: ['Headset', 'Kopfhörer mit Mikrofon.'],
+  garantie: ['Garantie', 'Garantie gibt der Hersteller freiwillig, oft länger als zwei Jahre. Davon unabhängig haftet der Händler zwei Jahre ab der Übergabe für Mängel, das heißt Gewährleistung.'],
   betriebssystem: ['Betriebssystem', 'Zum Beispiel Windows. Bei selbst gebauten PCs ist es nicht dabei.'],
 } as const satisfies Record<string, readonly [string, string]>
 

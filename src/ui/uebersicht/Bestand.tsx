@@ -1,4 +1,4 @@
-import { bestandswert, marktplaetze, setzeWert } from '../../logik/bauen'
+import { bestandswert, marktplaetze, setzePrivat } from '../../logik/bauen'
 import { euro, type Position, type Produkt, type Setup } from '../../logik/modell'
 import { BetragFeld } from '../BetragFeld'
 import { useZaehler } from '../format'
@@ -64,7 +64,7 @@ function Teilwert({ zustand, position, produkt }: { zustand: Zustand; position: 
     <div className="teilwert">
       <BetragFeld
         label={position.menge > 1 ? `Wert für alle ${position.menge}` : 'Wert gebraucht'} nullErlaubt wert={position.privat?.wertCent ?? null}
-        onChange={(cent) => zustand.aendere('bestand', setzeWert(bestand, position.id, cent))}
+        onChange={(cent) => zustand.aendere('bestand', setzePrivat(bestand, position.id, { wertCent: cent }))}
       />
       <p className="leise">
         Nachschauen bei {marktplaetze(produkt).map((m, i) => <span key={m.name}>{i > 0 && ' oder '}<a href={m.url} target="_blank" rel="noreferrer">{m.name}</a></span>)}

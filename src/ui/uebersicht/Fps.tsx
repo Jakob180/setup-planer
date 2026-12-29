@@ -23,16 +23,19 @@ const GRUND: Record<KeineSchaetzung['grund'], string> = {
   prozessor: 'Keine Schätzung. Es fehlt ein Prozessor, zu dem wir Messwerte haben.',
 }
 
-export function Fps({ ergebnisse, gaming, onChange }: { ergebnisse: SpielErgebnis[]; gaming: Gaming | null; onChange: (g: Gaming | null) => void }) {
+/** Ohne `onChange` nur zum Ansehen */
+export function Fps({ ergebnisse, gaming, onChange }: { ergebnisse: SpielErgebnis[]; gaming: Gaming | null; onChange?: (g: Gaming | null) => void }) {
   return (
     <section className="fps">
       <h2>Geschätzte <Begriff name="fps" /></h2>
       {!gaming && <p className="leise">Wähl Spiele aus, dann schätzen wir, wie flüssig sie laufen.</p>}
       {gaming && <Balken ergebnisse={ergebnisse} gaming={gaming} />}
-      <details>
-        <summary>{gaming ? 'Spiele und Ziel ändern' : 'Spiele auswählen'}</summary>
-        <Einstellungen gaming={gaming} onChange={onChange} />
-      </details>
+      {onChange && (
+        <details>
+          <summary>{gaming ? 'Spiele und Ziel ändern' : 'Spiele auswählen'}</summary>
+          <Einstellungen gaming={gaming} onChange={onChange} />
+        </details>
+      )}
       {gaming && <p className="leise"><a href="#/quellen">So kommen die Werte zustande</a></p>}
     </section>
   )

@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { setzeGaming } from '../../logik/bauen'
 import { bewerte, produktVon, type Bewertung } from '../../logik/empfehlung'
-import type { Position, Produkt } from '../../logik/modell'
+import type { Position, Produkt, Setup } from '../../logik/modell'
 import { geheZu, waehlen } from '../route'
+import { TeilenFenster } from '../setups/TeilenFenster'
 import { Zeichnung, type Position as Zeichenposition } from '../Zeichnung'
 import { welt, type Art, type Zustand } from '../zustand'
 import { Fps } from './Fps'
@@ -18,36 +19,41 @@ export function Uebersicht({ zustand, art, titel, kopf, hinweis, zusatz, rand }:
   rand?: (b: Bewertung) => ReactNode
 }) {
   const setup = zustand[art]
-  const { meldung } = zustand
-  const wurzel = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (meldung?.fokus) wurzel.current?.querySelector<HTMLElement>(`[data-platz="${meldung.fokus}"]`)?.focus()
-  }, [meldung])
+  const [teilt, setzeTeilt] = useState(false)
   const bewertung = useMemo(() => bewerte(setup, welt), [setup])
-  const positionen = setup.positionen.flatMap((p, i): Zeichenposition[] => {
-    const produkt = produktVon(p, welt)
-    return produkt ? [{ id: p.id, nr: i + 1, menge: p.menge, produkt }] : []
-  })
-  const hatPc = setup.positionen.some((p) => p.kategorie === 'cpu' || p.kategorie === 'grafikkarte')
   return (
-    <div className="uebersicht" ref={wurzel}>
+    <div className="uebersicht">
       <div className="oben">
         <div className="ueberblick">
           <h1 tabIndex={-1} data-platz="titel">{titel}</h1>
+          {(setup.positionen.length > 0 || (art === 'plan' && zustand.sammlung.plaene.length > 1)) && (
+            <p className="handgriffe">
+              {setup.positionen.length > 0 && <button type="button" className="schlicht" onClick={() => setzeTeilt(true)}>Teilen</button>}
+              {art === 'plan' && <a href="#/setups">{zustand.sammlung.plaene.length > 1 ? `Alle ${zustand.sammlung.plaene.length} Setups` : 'Umbenennen, kopieren, sichern'}</a>}
+            </p>
+          )}
           {kopf(bewertung)}
           <Stoerung pruefungen={bewertung.pruefungen} />
         </div>
         {hinweis?.(bewertung)}
-        <Zeichnung positionen={positionen} onWahl={(k, id) => geheZu(waehlen(art === 'bestand' ? 'jetzt' : '', k, id).slice(2))} />
+        <Zeichnung positionen={zeichenpositionen(setup)} onWahl={(k, id) => geheZu(waehlen(art === 'bestand' ? 'jetzt' : '', k, id).slice(2))} />
       </div>
       <div className="spalten">
         <Teileliste zustand={zustand} art={art} pruefungen={bewertung.pruefungen} zusatz={zusatz} />
         <aside>
           <Pruefungen pruefungen={bewertung.pruefungen} art={art} planeRest={art === 'plan' && setup.antworten ? zustand.planeRest : null} />
-          {hatPc && <Fps ergebnisse={bewertung.fps} gaming={setup.gaming} onChange={(g) => zustand.aendere(art, setzeGaming(setup, g))} />}
+          {hatPc(setup) && <Fps ergebnisse={bewertung.fps} gaming={setup.gaming} onChange={(g) => zustand.aendere(art, setzeGaming(setup, g))} />}
           {rand?.(bewertung)}
         </aside>
       </div>
+      {teilt && <TeilenFenster setup={setup} onZu={() => setzeTeilt(false)} />}
     </div>
   )
 }
+
+export const zeichenpositionen = (setup: Setup): Zeichenposition[] => setup.positionen.flatMap((p, i) => {
+  const produkt = produktVon(p, welt)
+  return produkt ? [{ id: p.id, nr: i + 1, menge: p.menge, produkt }] : []
+})
+
+export const hatPc = (setup: Setup) => setup.positionen.some((p) => p.kategorie === 'cpu' || p.kategorie === 'grafikkarte')
