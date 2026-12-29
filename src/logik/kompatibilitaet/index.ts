@@ -1,0 +1,36 @@
+import type { Kategorie } from '../modell'
+import { bildausgabe, monitoranschluss } from './bild'
+import { kartenlaenge, kuehlerhoehe, mainboardFormat, netzteilPlatz } from './gehaeuse'
+import { kuehlung, m2, ramPlaetze, ramTyp, sockel } from './kern'
+import { netzteil } from './strom'
+import { auswahl, type Auswahl, type Pruefung, type Regel, type Teil, type Urteil } from './typen'
+
+export { schaetzeLast } from './strom'
+export { BILD_NAMEN } from './bild'
+export type { Ergebnis, Pruefung, Regel, Teil } from './typen'
+
+const REGELN: Record<Regel, { pruefe: (a: Auswahl) => Urteil; betrifft: Kategorie[] }> = {
+  sockel: { pruefe: sockel, betrifft: ['cpu', 'mainboard'] },
+  'ram-typ': { pruefe: ramTyp, betrifft: ['ram', 'mainboard', 'cpu'] },
+  'ram-plaetze': { pruefe: ramPlaetze, betrifft: ['ram', 'mainboard'] },
+  kuehlung: { pruefe: kuehlung, betrifft: ['cpu', 'kuehler'] },
+  bildausgabe: { pruefe: bildausgabe, betrifft: ['cpu', 'grafikkarte'] },
+  netzteil: { pruefe: netzteil, betrifft: ['netzteil', 'grafikkarte', 'cpu'] },
+  'mainboard-format': { pruefe: mainboardFormat, betrifft: ['mainboard', 'gehaeuse'] },
+  kartenlaenge: { pruefe: kartenlaenge, betrifft: ['grafikkarte', 'gehaeuse'] },
+  kuehlerhoehe: { pruefe: kuehlerhoehe, betrifft: ['kuehler', 'gehaeuse'] },
+  'netzteil-platz': { pruefe: netzteilPlatz, betrifft: ['netzteil', 'gehaeuse'] },
+  m2: { pruefe: m2, betrifft: ['ssd', 'mainboard'] },
+  monitoranschluss: { pruefe: monitoranschluss, betrifft: ['monitor', 'grafikkarte', 'mainboard'] },
+}
+
+/** Prüft alle Teile gegeneinander. Regeln, die auf diese Teile nicht zutreffen, fehlen im Ergebnis. */
+export function pruefe(teile: Teil[]): Pruefung[] {
+  const a = auswahl(teile)
+  return (Object.keys(REGELN) as Regel[]).flatMap((regel) => {
+    const urteil = REGELN[regel].pruefe(a)
+    if (!urteil) return []
+    const [ergebnis, erklaerung] = urteil
+    return [{ regel, ergebnis, erklaerung, betrifft: REGELN[regel].betrifft }]
+  })
+}
