@@ -22,6 +22,10 @@ Sprache Deutsch, Preise in Euro für Österreich.
 3. Mein Setup: Speichern, Status, Teilen
 4. Restliche Zwecke, 100 Produkte, Vergleich, Upgrade-Planer
 
+**Neuer Wunsch (29.12.2026):** „Man soll sein aktuelles Setup eintragen können mit PC-Specs, dass man sieht,
+was das wert wäre.“ Braucht die Teileauswahl aus Phase 2 und eine belegte Grundlage für Gebrauchtpreise.
+Weg und Zeitpunkt klären wir vor Phase 2.
+
 Nach jeder Phase: Tests laufen lassen, erklären, wie man es ausprobiert, und stoppen.
 
 ## Umfang Phase 1
@@ -35,12 +39,16 @@ Nach jeder Phase: Tests laufen lassen, erklären, wie man es ausprobiert, und st
 | Ansatz | Für | Gegen |
 |---|---|---|
 | Feste Budgetanteile | einfach | scheitert an den RAM-Preisen Ende 2026 |
-| **Basis, dann aufwerten (gewählt)** | begründbar, liefert Fehlbetrag, „günstiger/stärker“ und Upgrade-Planer | nicht immer das rechnerische Optimum |
-| Alle Kombinationen | genauestes Ergebnis | schwer zu erklären, langsam bei 100 Produkten |
+| Basis, dann aufwerten (geplant) | begründbar, liefert Fehlbetrag, „günstiger/stärker“ und Upgrade-Planer | bleibt in Sackgassen hängen |
+| **Alle Kombinationen (gebaut)** | genauestes Ergebnis | langsam, wenn man es naiv macht |
 
-Ablauf: Antworten → Mindestanforderungen → billigstes kompatibles Setup → schrittweise die Aufwertung mit
-dem meisten Nutzen pro Euro. CPU, Mainboard und RAM wechseln bei Bedarf gemeinsam. Ist die Basis zu teuer,
-werden Fehlbetrag und mögliche Streichungen gezeigt.
+**Änderung beim Bauen (29.12.2026):** Schrittweises Aufwerten kommt nicht von einer Plattform zur anderen,
+wenn CPU, Mainboard und RAM nur zusammen Sinn ergeben. Deshalb durchsucht die Empfehlung alle Kombinationen,
+aufgeteilt in Kern (CPU, Mainboard, RAM, Grafikkarte), Hülle (Kühler, Gehäuse, Netzteil) und Zubehör. Mit 30
+Produkten dauert das unter 0,1 Sekunden. „Günstiger“ und „Stärker“ gehen weiterhin schrittweise vor.
+
+Ablauf: Antworten → Mindestanforderungen → beste Kombination im Budget. Geht sich keine aus, zeigt die Seite
+das günstigste Setup, den Fehlbetrag und mögliche Streichungen. Einzelheiten in `docs/regeln.md`.
 
 ## FPS
 Grundlage sind veröffentlichte Messwerte mit Quelle, umgerechnet über einen Leistungsindex. Je unsicherer,
