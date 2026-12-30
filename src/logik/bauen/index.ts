@@ -1,6 +1,6 @@
 import { HABE_GRUND, festeAus, frischeBegruendungen, geordnet, vorhandeneAus, type Welt } from '../empfehlung'
 import { istGekauft } from '../kauf/kosten'
-import { MEHRFACH, PC_TEILE, freieId, leereNotizen, type Gaming, type Kategorie, type Position, type Privat, type Produkt, type Setup } from '../modell'
+import { MEHRFACH, PC_TEILE, UMFANG, freieId, leereNotizen, type Antworten, type Gaming, type Kategorie, type Position, type Privat, type Produkt, type Setup } from '../modell'
 
 export { bestandswert, marktplaetze } from './bestand'
 
@@ -11,17 +11,28 @@ export { bestandswert, marktplaetze } from './bestand'
 
 export const leeresSetup = (id: string, name: string): Setup => ({ version: 1, id, name, budgetCent: null, gaming: null, antworten: null, positionen: [] })
 
-/** Nach jeder Änderung: Reihenfolge, vorhandene Teile in den Antworten und Begründungen wieder stimmig machen. */
+/** Was man entfernt, soll beim Neuplanen nicht wiederkommen, was man dazunimmt, schon. Der PC zählt als Ganzes. */
+function umfangNach(umfang: Antworten['umfang'], vorher: Position[], nachher: Position[]): Antworten['umfang'] {
+  const neu = UMFANG.filter((u) => {
+    const [davor, danach] = [vorher, nachher].map((liste) => liste.some((p) => p.kategorie === u))
+    return davor === danach ? umfang.includes(u) : danach
+  })
+  return neu.length > 0 ? neu : umfang
+}
+
+/** Nach jeder Änderung: Reihenfolge, Antworten und Begründungen wieder stimmig machen. */
 function mit(setup: Setup, positionen: Position[], welt: Welt): Setup {
-  const antworten = setup.antworten && { ...setup.antworten, vorhanden: vorhandeneAus(positionen, welt) }
+  const antworten = setup.antworten && { ...setup.antworten, umfang: umfangNach(setup.antworten.umfang, setup.positionen, positionen), vorhanden: vorhandeneAus(positionen, welt) }
   return frischeBegruendungen({ ...setup, antworten, positionen: geordnet(positionen) }, welt)
 }
 
 const aendere = (setup: Setup, id: string, neu: (p: Position) => Position) => setup.positionen.map((p) => (p.id === id ? neu(p) : p))
 
-/** Welches Teil ein neues ersetzt: das genannte oder, wenn es nur eines geben darf, das bisherige. */
-const ersetztes = (setup: Setup, kategorie: Kategorie, statt: string | undefined) =>
-  setup.positionen.find((p) => (statt === undefined ? p.kategorie === kategorie && !MEHRFACH.includes(kategorie) : p.id === statt))
+/** Welches Teil ein neues ersetzt: das am genannten Platz oder, wenn es nur eines geben darf, das bisherige. */
+export function ersetztes(setup: Setup, kategorie: Kategorie, platz: string | undefined): Position | undefined {
+  const gleiche = setup.positionen.filter((p) => p.kategorie === kategorie)
+  return gleiche.find((p) => p.id === platz) ?? (MEHRFACH.includes(kategorie) ? undefined : gleiche[0])
+}
 
 export type Wahl = {
   kategorie: Kategorie
@@ -142,6 +153,13 @@ export function festeFuerPlan(plan: Setup, bestand: Setup, vorhanden: string[], 
   const habe = ohneDoppelte(bestand.positionen.filter((p) => vorhanden.includes(p.id)).map(alsVorhanden), gekauft)
   const gewaehlt = behalten ? ohneDoppelte(festeAus(plan).filter((p) => p.status === 'will'), habe) : []
   return [...habe, ...gekauft, ...gewaehlt]
+}
+
+/** Positionen, die neu dazugekommen sind oder jetzt ein anderes Teil oder eine andere Anzahl haben */
+export function geaendert(alt: Setup, neu: Setup): string[] {
+  const kennung = ({ teil, menge }: Position) => `${menge} ${teil.art === 'katalog' ? teil.produktId : teil.produkt.id}`
+  const vorher = new Map(alt.positionen.map((p) => [p.id, kennung(p)]))
+  return neu.positionen.filter((p) => vorher.get(p.id) !== kennung(p)).map((p) => p.id)
 }
 
 /* ---------- Vollständigkeit ---------- */

@@ -19,20 +19,21 @@ export function Bestand({ zustand }: { zustand: Zustand }) {
   return (
     <Uebersicht
       zustand={zustand} art="bestand" titel={leer ? 'Trag ein, was du schon hast' : 'Dein jetziges Setup'}
-      kopf={() => (leer ? (
+      einstieg={leer && (
         <div className="einstieg">
           <p>Tipp auf ein Plus und such dein Teil. Danach siehst du, ob alles zusammenpasst, wie gut Spiele darauf laufen und was es zusammen wert ist.</p>
           <p className="leise">Welche Teile in deinem PC stecken, zeigt Windows im Task-Manager unter „Leistung“. Alles bleibt auf deinem Gerät.</p>
         </div>
-      ) : (
-        <>
-          <Wert bestand={bestand} />
+      )}
+      zahlen={({ setup }) => !leer && (
+        <div className="kosten">
+          <Wert bestand={setup} />
           <div className="knoepfe">
             <a className="knopf haupt" href="#/upgrade">Upgrade finden</a>
             <button type="button" onClick={weiterplanen}>Mit diesen Teilen neu planen</button>
           </div>
-        </>
-      ))}
+        </div>
+      )}
       zusatz={(position, produkt) => <Teilwert zustand={zustand} position={position} produkt={produkt} />}
     />
   )
@@ -43,7 +44,7 @@ function Wert({ bestand }: { bestand: Setup }) {
   const wert = useZaehler(w.wertCent)
   const mitWert = bestand.positionen.length - w.ohneWert
   return (
-    <div className="kosten">
+    <>
       {mitWert > 0 && (
         <>
           <p>Wert nach deinen Angaben</p>
@@ -52,12 +53,12 @@ function Wert({ bestand }: { bestand: Setup }) {
       )}
       {w.ohneWert > 0 && (
         <p>
-          {mitWert === 0 ? 'Willst du wissen, was dein Setup wert ist? Trag unten bei jedem Teil den Gebrauchtpreis ein.' : w.ohneWert === 1 ? 'Bei einem Teil fehlt der Wert noch.' : `Bei ${w.ohneWert} Teilen fehlt der Wert noch.`}
+          {mitWert === 0 ? 'Willst du wissen, was dein Setup wert ist? Trag bei jedem Teil den Gebrauchtpreis ein.' : w.ohneWert === 1 ? 'Bei einem Teil fehlt der Wert noch.' : `Bei ${w.ohneWert} Teilen fehlt der Wert noch.`}
           {' '}Die Links dabei zeigen dir, was andere dafür verlangen oder bezahlt haben.
         </p>
       )}
       {w.neuAnzahl > 0 && <p className="leise">{w.neuAnzahl === 1 ? 'Ein Teil' : `${w.neuAnzahl} Teile`} {w.neuAnzahl === 1 ? 'steht' : 'stehen'} in unserem Katalog und {w.neuAnzahl === 1 ? 'kostet' : 'kosten'} neu {euro(w.neuCent)}.</p>}
-    </div>
+    </>
   )
 }
 

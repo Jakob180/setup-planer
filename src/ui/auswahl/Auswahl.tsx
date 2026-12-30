@@ -1,11 +1,12 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { kurzdaten } from '../../logik/auswahl'
-import { ausKauf, bearbeite, setze, uebernimm } from '../../logik/bauen'
+import { ausKauf, bearbeite, ersetztes, setze, uebernimm } from '../../logik/bauen'
 import { ausDatenbank } from '../../logik/datenbank'
 import { produktVon } from '../../logik/empfehlung'
 import { KATEGORIE_NAMEN, festeEinheiten, type Kategorie, type Position, type Produkt, type Setup } from '../../logik/modell'
 import { titelVon } from '../format'
 import { schliesseAuswahl } from '../route'
+import { mitMaus, mitTasten, vorschau } from '../zeiger'
 import { welt, type Zustand } from '../zustand'
 import { EigenesTeil } from './EigenesTeil'
 import { Suchliste } from './Suchliste'
@@ -13,11 +14,12 @@ import { Suchliste } from './Suchliste'
 type Props = { zustand: Zustand; basis: string[]; kategorie: Kategorie; platz: string | undefined }
 
 /** Fenster zum Aussuchen eines Teils. Liegt über der Seite, damit man seinen Platz nicht verliert. */
-export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
+export function Auswahl({ zustand, basis, kategorie, platz: gewuenscht }: Props) {
   // Nur auf der Übersicht geht es um den Plan. "Jetziges Setup" und der Assistent fragen nach dem, was schon da ist.
   const art = basis.length === 0 || basis[0] === 'ergebnis' ? 'plan' : 'bestand'
   const setup = zustand[art]
-  const position = setup.positionen.find((p) => p.id === platz)
+  const position = ersetztes(setup, kategorie, gewuenscht)
+  const platz = position?.id
   const produkt = position && produktVon(position, welt)
   const selbstEingetragen = position?.teil.art === 'eigen' ? position.teil.produkt : null
   const [weg, setzeWeg] = useState<'suche' | 'eigen'>(selbstEingetragen && !ausDatenbank(selbstEingetragen) ? 'eigen' : 'suche')
@@ -36,20 +38,45 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
     }
   }, [])
 
+  /** Wo das neue Teil gelandet ist */
+  function platzIn(neu: Setup): string {
+    const da = new Set(setup.positionen.map((p) => p.id))
+    return neu.positionen.find((p) => !da.has(p.id))?.id ?? platz ?? kategorie
+  }
+
+  // Kurz warten: Wer nur drüberfährt, löst nichts aus, und zwischen zwei Zeilen springt das Bild nicht zurück.
+  const uhr = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const auf = useRef<string | null>(null)
+  function zeige(wen: string | null, mach?: () => Setup) {
+    if (wen === auf.current) return
+    auf.current = wen
+    clearTimeout(uhr.current)
+    uhr.current = setTimeout(() => {
+      const neu = mach?.()
+      vorschau.setze(neu ? { zu: setup, setup: neu, platz: platzIn(neu) } : null)
+    }, mach ? 60 : 160)
+  }
+  useEffect(() => () => {
+    clearTimeout(uhr.current)
+    vorschau.setze(null)
+  }, [])
+  /** Zeigt auf der Bühne, wie es mit diesem Teil aussähe. */
+  const schau = (wen: string, mach: () => Setup) => ({ onPointerMove: mitMaus(() => zeige(wen, mach)), onPointerLeave: mitMaus(() => zeige(null)), onFocus: mitTasten(() => zeige(wen, mach)), onBlur: () => zeige(null) })
+
   function fertig(neu: Setup, name: string) {
     // Zuerst schließen: Solange das Fenster offen ist, lässt es den Fokus nicht auf die Liste.
     zu()
-    const da = new Set(setup.positionen.map((p) => p.id))
-    const id = neu.positionen.find((p) => !da.has(p.id))?.id ?? platz ?? kategorie
+    const id = platzIn(neu)
     zustand.aendere(art, neu, { text: position ? `${name} statt ${produkt ? titelVon(produkt) : 'des alten Teils'}.` : `${name} ist dabei.`, geaendert: [id], fokus: id })
     // Wer im Assistenten ein Teil einträgt, will es auch weiterverwenden.
     if (basis[0] === 'assistent') zustand.aendereEntwurf({ vorhanden: [...zustand.entwurf.vorhanden, id] })
   }
   const status = art === 'bestand' ? 'habe' as const : 'will' as const
-  const nimm = (teil: Position['teil'], p: Produkt) => fertig(setze(setup, { kategorie, teil, statt: platz, status }, welt), titelVon(p))
+  const mitTeil = (teil: Position['teil']) => setze(setup, { kategorie, teil, statt: platz, status }, welt)
+  const alsTeil = (p: Produkt): Position['teil'] => (ausDatenbank(p) ? { art: 'eigen', produkt: p } : { art: 'katalog', produktId: p.id })
   const eigenes = (p: Produkt) => (selbstEingetragen && platz
     ? fertig(bearbeite(setup, platz, p, welt), titelVon(p))
-    : nimm({ art: 'eigen', produkt: p }, p))
+    : fertig(mitTeil({ art: 'eigen', produkt: p }), titelVon(p)))
 
   function selbstEintragen() {
     setzeWeg('eigen')
@@ -83,7 +110,7 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
               {vorhandene.map((p) => {
                 const teil = produktVon(p, welt)
                 return teil && (
-                  <li key={p.id}>
+                  <li key={p.id} {...schau(p.id, () => uebernimm(setup, p, welt, platz))}>
                     <div><h4>{titelVon(teil)}</h4><p className="leise">{festeEinheiten(kurzdaten(teil))}</p></div>
                     <button type="button" onClick={() => fertig(uebernimm(setup, p, welt, platz), titelVon(teil))} aria-label={`${titelVon(teil)} weiterverwenden`}>Weiterverwenden</button>
                   </li>
@@ -100,7 +127,7 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
               {gekaufte.map(({ p, plan }) => {
                 const teil = produktVon(p, welt)
                 return teil && (
-                  <li key={`${plan.id} ${p.id}`}>
+                  <li key={`${plan.id} ${p.id}`} {...schau(`${plan.id} ${p.id}`, () => ausKauf(setup, p, welt, platz))}>
                     <div><h4>{p.menge > 1 && `${p.menge} × `}{titelVon(teil)}</h4><p className="leise">Aus „{plan.name}“, Kaufdaten und Notiz kommen mit.</p></div>
                     <button type="button" onClick={() => fertig(ausKauf(setup, p, welt, platz), titelVon(teil))} aria-label={`${titelVon(teil)} übernehmen`}>Übernehmen</button>
                   </li>
@@ -116,7 +143,7 @@ export function Auswahl({ zustand, basis, kategorie, platz }: Props) {
           <label><input type="radio" name="weg" value="eigen" checked={weg === 'eigen'} onChange={() => setzeWeg('eigen')} /><span>{selbstEingetragen ? 'Angaben bearbeiten' : 'Selbst eintragen'}</span></label>
         </fieldset>
         {weg === 'suche'
-          ? <Suchliste setup={setup} kategorie={kategorie} platz={platz} art={art} onSelbst={selbstEintragen} onWahl={(p) => nimm(ausDatenbank(p) ? { art: 'eigen', produkt: p } : { art: 'katalog', produktId: p.id }, p)} />
+          ? <Suchliste setup={setup} kategorie={kategorie} platz={platz} art={art} onSelbst={selbstEintragen} onWahl={(p) => fertig(mitTeil(alsTeil(p)), titelVon(p))} schau={(p) => schau(p.id, () => mitTeil(alsTeil(p)))} />
           : <EigenesTeil kategorie={kategorie} mitPreis={art === 'plan'} vorher={selbstEingetragen} onFertig={eigenes} />}
       </div>
     </dialog>

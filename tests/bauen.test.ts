@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { fpsTabellen } from '../src/fps-daten'
 import { katalog } from '../src/katalog'
 import {
-  bearbeite, bestandswert, entferne, fehlt, festeFuerPlan, fixiere, gleicheAb, leeresSetup, marktplaetze, setze, setzeBudget, setzeGaming, setzeMenge,
+  bearbeite, bestandswert, entferne, ersetztes, fehlt, festeFuerPlan, fixiere, geaendert, gleicheAb, leeresSetup, marktplaetze, setze, setzeBudget, setzeGaming, setzeMenge,
   setzePreis, setzePrivat, uebernimm,
 } from '../src/logik/bauen'
 import { bewerte, empfehle, type Welt } from '../src/logik/empfehlung'
@@ -35,6 +35,17 @@ describe('Teile setzen', () => {
     const [karte1, karte2] = alle('grafikkarte')
     const s = setze(setze(leer, ausKatalog(karte1!), welt), ausKatalog(karte2!), welt)
     expect(s.positionen).toMatchObject([{ id: 'grafikkarte', teil: { produktId: karte2!.id } }])
+  })
+
+  test('welches Teil ersetzt wird, hängt am Platz, sonst an der Art', () => {
+    const s = [alle('grafikkarte')[0]!, alle('ssd')[0]!].reduce((x, p) => setze(x, ausKatalog(p), welt), leer)
+    expect(ersetztes(s, 'grafikkarte', undefined)?.id).toBe('grafikkarte')
+    expect(ersetztes(s, 'grafikkarte', 'gibt-es-nicht')?.id).toBe('grafikkarte')
+    expect(ersetztes(s, 'ssd', undefined)).toBeUndefined()
+    expect(ersetztes(s, 'ssd', 'ssd')?.id).toBe('ssd')
+    // Der Platz eines ganz anderen Teils zählt nicht.
+    expect(ersetztes(s, 'ssd', 'grafikkarte')).toBeUndefined()
+    expect(ids(setze(s, { ...ausKatalog(alle('grafikkarte')[1]!), statt: 'gibt-es-nicht' }, welt))).toHaveLength(2)
   })
 
   test('beim Tauschen bleiben Platz und Menge', () => {
@@ -178,5 +189,49 @@ describe('Was noch fehlt', () => {
   test('ohne PC-Teile und beim fertigen PC fehlt nichts', () => {
     expect(fehlt(setze(leer, ausKatalog(alle('maus')[0]!), welt))).toEqual([])
     expect(fehlt(empfohlen)).toEqual([])
+  })
+})
+
+describe('Die Angaben aus dem Assistenten gehen mit', () => {
+  const umfang = (s: Setup) => s.antworten?.umfang.toSorted()
+  const mitHeadset = (() => {
+    const e = empfehle({ ...gamingAntworten, umfang: ['pc', 'monitor', 'headset'], budgetCent: 200000 }, welt)
+    if (e.art !== 'ok') throw new Error(e.art)
+    return e.setup
+  })()
+
+  test('was man entfernt, will man nicht mehr, was man dazunimmt, schon', () => {
+    const ohne = entferne(mitHeadset, 'headset', welt)
+    expect(umfang(ohne)).toEqual(['monitor', 'pc'])
+    expect(umfang(setze(ohne, ausKatalog(alle('headset')[0]!), welt))).toEqual(['headset', 'monitor', 'pc'])
+    expect(umfang(setze(mitHeadset, ausKatalog(alle('maus')[0]!), welt))).toEqual(['headset', 'maus', 'monitor', 'pc'])
+  })
+
+  test('Tauschen und einzelne PC-Teile ändern daran nichts', () => {
+    expect(umfang(setze(mitHeadset, ausKatalog(alle('headset')[1]!), welt))).toEqual(umfang(mitHeadset))
+    expect(umfang(entferne(mitHeadset, 'netzteil', welt))).toEqual(umfang(mitHeadset))
+  })
+
+  test('etwas muss übrig bleiben', () => {
+    const nurMonitor = { ...mitHeadset, antworten: { ...mitHeadset.antworten!, umfang: ['monitor' as const] } }
+    expect(umfang(entferne(nurMonitor, 'monitor', welt))).toEqual(['monitor'])
+  })
+})
+
+describe('Was sich zwischen zwei Ständen geändert hat', () => {
+  const produkte = welt.katalog.filter((p) => p.kategorie === 'monitor')
+  const nimm = (s: Setup, i: number, statt?: string) => setze(s, { kategorie: 'monitor', teil: { art: 'katalog', produktId: produkte[i]!.id }, statt }, welt)
+  const eins = nimm(leeresSetup('a', 'A'), 0)
+
+  test('neu, getauscht und andere Anzahl zählen, Weggefallenes nicht', () => {
+    expect(geaendert(leeresSetup('a', 'A'), eins)).toEqual(['monitor'])
+    expect(geaendert(eins, nimm(eins, 1, 'monitor'))).toEqual(['monitor'])
+    expect(geaendert(eins, setzeMenge(eins, 'monitor', 2, welt))).toEqual(['monitor'])
+    expect(geaendert(eins, entferne(eins, 'monitor', welt))).toEqual([])
+  })
+
+  test('dasselbe Teil bleibt dasselbe, auch wenn es festgelegt oder neu begründet wird', () => {
+    expect(geaendert(eins, fixiere(eins, 'monitor', false, welt))).toEqual([])
+    expect(geaendert(eins, { ...eins, budgetCent: 5 })).toEqual([])
   })
 })

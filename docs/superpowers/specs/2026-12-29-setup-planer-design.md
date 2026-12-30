@@ -21,15 +21,16 @@ Sprache Deutsch, Preise in Euro für Österreich.
 2. Übersicht als Startseite, Baukasten mit Kompatibilitätsprüfung, jetziges Setup mit Wert
 3. Mein Setup: mehrere Setups, Status, Teilen
 4. Restliche Zwecke, 100 Produkte, Vergleich, Upgrade-Planer
+5. Lebendige Oberfläche: Bühne mit Vorschau, Budget-Regler
 
-Alle vier sind gebaut. Für Phase 4 steht das Genaue in `docs/superpowers/plans/2026-12-29-phase-4.md`.
+Alle fünf sind gebaut. Das Genaue zu den Phasen 4 und 5 steht in `docs/superpowers/plans/`.
 
 **Neuer Wunsch (29.12.2026):** „Man soll sein aktuelles Setup eintragen können mit PC-Specs, dass man sieht,
 was das wert wäre.“ In Phase 2 gebaut. Für Gebrauchtpreise gibt es keine belegbare freie Quelle, deshalb trägt man
 den Wert selbst ein und bekommt Suchlinks zum Nachschauen.
 
-**Neue Wünsche (29.12.2026), später:** aktuelle Preise über das offizielle Partnerprogramm von Geizhals (automatisches
-Auslesen verbieten die AGB) und eine weniger statische Oberfläche.
+**Neue Wünsche (29.12.2026):** eine weniger statische Oberfläche, das ist Phase 5. Aktuelle Preise über das
+offizielle Partnerprogramm von Geizhals (automatisches Auslesen verbieten die AGB) kommen später.
 
 Nach jeder Phase: Tests laufen lassen, erklären, wie man es ausprobiert, und stoppen.
 

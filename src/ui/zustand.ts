@@ -3,9 +3,9 @@ import { z } from 'zod'
 import { fpsTabellen } from '../fps-daten'
 import { katalog } from '../katalog'
 import { alsAntworten, entwurfSchema, leererEntwurf, mitAntworten, type Entwurf } from '../logik/assistent'
-import { festeFuerPlan, leeresSetup } from '../logik/bauen'
-import { empfehle, festeAus, vorhandeneAus, type Welt } from '../logik/empfehlung'
-import type { Antworten, Position, Setup } from '../logik/modell'
+import { festeFuerPlan, geaendert, leeresSetup, setzeBudget } from '../logik/bauen'
+import { bewerte, empfehle, festeAus, fuerBudget, vorhandeneAus, type Welt } from '../logik/empfehlung'
+import { euro, type Antworten, type Position, type Setup } from '../logik/modell'
 import { aendereSetup, legeAn, offenes, oeffne, type Sammlung } from '../logik/setups'
 import { beiFremderAenderung, lade, ladeSammlung, sichere, sichereSammlung } from '../speicher'
 
@@ -121,6 +121,19 @@ export function useZustand() {
     uebernimm(antworten: Antworten) {
       setzeEntwurf((e) => mitAntworten(e, antworten))
       plane(antworten, festeAus(plan), 'Neu geplant.')
+    },
+
+    /** Anderes Budget: Was nicht festgelegt ist, wird dafür neu ausgesucht. Ohne Assistent ändert sich nur der Betrag. */
+    planeFuer(cent: number | null) {
+      const neu = cent === null ? null : fuerBudget(plan, cent, welt)
+      if (cent === null || !neu?.antworten) return aendere('plan', setzeBudget(plan, cent))
+      const { antworten } = neu
+      setzeEntwurf((e) => mitAntworten(e, antworten))
+      const teile = geaendert(plan, neu)
+      const fehltGeld = bewerte(neu, welt).preisCent > cent
+      const text = teile.length === 0 ? `Budget auf ${euro(cent)} gesetzt. Die Teile bleiben gleich.`
+        : fehltGeld ? `Mit ${euro(cent)} geht es sich nicht ganz aus. Das ist das günstigste Setup, das deine Angaben erfüllt.` : `Für ${euro(cent)} neu zusammengestellt.`
+      aendere('plan', neu, { text, geaendert: teile })
     },
 
     /** Alles, was nicht festgelegt ist, passend zum Rest neu aussuchen */

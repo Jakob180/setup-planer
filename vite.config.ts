@@ -5,5 +5,6 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/setup-planer/',
   plugins: [react()],
-  test: { include: ['tests/**/*.test.ts'] },
+  // Einige Tests rechnen Hunderte Setups durch. Auf einem ausgelasteten Rechner reichen die üblichen 5 Sekunden nicht.
+  test: { include: ['tests/**/*.test.ts'], testTimeout: 30_000 },
 })

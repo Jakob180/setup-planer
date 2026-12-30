@@ -10,10 +10,11 @@ import { platzName, titelVon } from '../format'
 import { gruppen, nummern } from '../gruppen'
 import { geheZu } from '../route'
 import { Fps, LaptopFps } from '../uebersicht/Fps'
-import { Pruefungen, Stoerung } from '../uebersicht/Pruefungen'
+import { Buehne } from '../uebersicht/Buehne'
+import { Pruefungen } from '../uebersicht/Pruefungen'
 import { Betrag, Shop } from '../uebersicht/Teileliste'
-import { hatPc, zeichenpositionen } from '../uebersicht/Uebersicht'
-import { Zeichnung } from '../Zeichnung'
+import { hatPc } from '../uebersicht/Uebersicht'
+import { gezeigt, mitMaus, useIstGezeigt } from '../zeiger'
 import { welt, type Zustand } from '../zustand'
 
 /** Ein Setup, das jemand geschickt hat. Nur zum Ansehen, bis man es als eigenes speichert. */
@@ -51,47 +52,42 @@ function Ansicht({ zustand, setup }: { zustand: Zustand; setup: Setup }) {
 
   return (
     <div className="uebersicht">
-      <div className="oben">
-        <div className="ueberblick">
-          <h1 tabIndex={-1}>{setup.name}</h1>
-          <p>Dieses Setup hat dir jemand geschickt. Du siehst es nur an, deine eigenen bleiben, wie sie sind.</p>
-          {!allesDa && (
-            <div className="kosten">
-              <p className="preis">{euro(bewertung.preisCent)}</p>
-              {bewertung.ohnePreis.length > 0 && <p className="leise">Ohne Preis und nicht mitgezählt: {bewertung.ohnePreis.join(', ')}.</p>}
-            </div>
-          )}
-          <div className="knoepfe"><button type="button" className="haupt" onClick={speichere}>Als eigenes Setup speichern</button></div>
-          <Stoerung pruefungen={bewertung.pruefungen} />
-        </div>
-        <Zeichnung positionen={zeichenpositionen(setup)} />
+      <div className="ueberblick">
+        <h1 tabIndex={-1}>{setup.name}</h1>
+        <p>Dieses Setup hat dir jemand geschickt. Du siehst es nur an, deine eigenen bleiben, wie sie sind.</p>
+        <div className="knoepfe"><button type="button" className="haupt" onClick={speichere}>Als eigenes Setup speichern</button></div>
       </div>
-      <div className="spalten">
-        <div className="teile">
-          {gruppen(setup).map(({ name, zeilen }) => {
-            const hier = zeilen.flatMap((k) => setup.positionen.filter((p) => p.kategorie === k))
-            return hier.length > 0 && (
-              <section key={name}>
-                <h2>{name}</h2>
-                <ol>{hier.map((p) => <Teil key={p.id} setup={setup} position={p} nr={nr.get(p.id)!} ohneBetrag={allesDa} />)}</ol>
-              </section>
-            )
-          })}
+      <Buehne setup={setup} mitPreis={!allesDa} zahlen={() => !allesDa && (
+        <div className="kosten">
+          <p className="preis">{euro(bewertung.preisCent)}</p>
+          {bewertung.ohnePreis.length > 0 && <p className="leise">Ohne Preis und nicht mitgezählt: {bewertung.ohnePreis.join(', ')}.</p>}
         </div>
-        <aside>
-          <Pruefungen pruefungen={bewertung.pruefungen} art={allesDa ? 'bestand' : 'plan'} planeRest={null} />
-          {hatPc(setup) && setup.gaming && <Fps ergebnisse={bewertung.fps} gaming={setup.gaming} />}
-          {!hatPc(setup) && setup.gaming && setup.positionen.some((p) => p.kategorie === 'laptop') && <LaptopFps />}
-        </aside>
+      )} />
+      <div className="teile">
+        {gruppen(setup).map(({ name, zeilen }) => {
+          const hier = zeilen.flatMap((k) => setup.positionen.filter((p) => p.kategorie === k))
+          return hier.length > 0 && (
+            <section key={name}>
+              <h2>{name}</h2>
+              <ol>{hier.map((p) => <Teil key={p.id} setup={setup} position={p} nr={nr.get(p.id)!} ohneBetrag={allesDa} />)}</ol>
+            </section>
+          )
+        })}
       </div>
+      <aside>
+        <Pruefungen pruefungen={bewertung.pruefungen} art={allesDa ? 'bestand' : 'plan'} planeRest={null} />
+        {hatPc(setup) && setup.gaming && <Fps ergebnisse={bewertung.fps} gaming={setup.gaming} />}
+        {!hatPc(setup) && setup.gaming && setup.positionen.some((p) => p.kategorie === 'laptop') && <LaptopFps />}
+      </aside>
     </div>
   )
 }
 
 function Teil({ setup, position, nr, ohneBetrag }: { setup: Setup; position: Position; nr: number; ohneBetrag: boolean }) {
   const produkt = produktVon(position, welt)
+  const hier = useIstGezeigt(position.id)
   return (
-    <li>
+    <li className={hier ? 'gezeigt' : undefined} onPointerMove={mitMaus(() => gezeigt.setze(position.id))} onPointerLeave={mitMaus(() => gezeigt.setze(null))}>
       <span className="nr" aria-hidden="true">{nr}</span>
       <div>
         <p className="art">{platzName(position, setup)}</p>

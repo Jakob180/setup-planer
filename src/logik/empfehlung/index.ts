@@ -1,8 +1,8 @@
 import { arbeitsplatz } from '../bedarf'
-import { KATEGORIE_NAMEN, type Antworten, type Position, type UmfangTeil, type Zweck } from '../modell'
+import { KATEGORIE_NAMEN, type Antworten, type Position, type Setup, type UmfangTeil, type Zweck } from '../modell'
 import { alsHabe, produktVon, vorhandeneAus } from './feste'
 import { bestes, festpreis, machePlan, preisDer, type Plan } from './suche'
-import { alsSetup } from './setup'
+import { alsSetup, planVon } from './setup'
 import type { Empfehlung, Streichung, Welt } from './typen'
 
 export { bewerte, frischeBegruendungen, geordnet } from './setup'
@@ -31,6 +31,19 @@ export function empfehle(antworten: Antworten, welt: Welt, feste: Position[] = a
     guenstigstes: alsSetup(plan, billigste.belegung, a),
     streichungen: streichungen(a, welt, feste, billigste.preis, fehltCent),
   }
+}
+
+/**
+ * Dasselbe Setup, neu zusammengestellt für ein anderes Budget. Festgelegtes und Gekauftes bleibt stehen, Entferntes
+ * kommt nicht zurück. Reicht das Geld nicht, kommt das günstigste, das alle Angaben erfüllt. `null`, wenn gar nichts
+ * zusammenpasst oder die Angaben aus dem Assistenten fehlen.
+ */
+export function fuerBudget(setup: Setup, budgetCent: number, welt: Welt): Setup | null {
+  if (!setup.antworten) return null
+  const antworten = { ...setup.antworten, budgetCent }
+  const { plan } = planVon(setup, antworten, welt)
+  const belegung = bestes(plan, budgetCent - festpreis(plan)) ?? guenstigstes(plan)?.belegung
+  return belegung ? alsSetup(plan, belegung, antworten, { ...setup, budgetCent }) : null
 }
 
 function guenstigstes(plan: Plan) {

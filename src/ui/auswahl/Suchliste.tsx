@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useState, type HTMLAttributes } from 'react'
 import { hatTeileliste, ladeTeile } from '../../datenbank'
 import { filtere, kandidaten, kurzdaten, leererFilter, merkmale, sortierungen, type Filter, type Kandidat, type Sortierung } from '../../logik/auswahl'
 import { OPENDB, ausDatenbank } from '../../logik/datenbank'
@@ -36,9 +36,12 @@ function useDatenbank(kategorie: Kategorie) {
   return { teile, stand, nochmal: () => setzeVersuch((v) => v + 1) }
 }
 
+/** Was eine Zeile braucht, damit ihr Teil schon beim Hinzeigen auf der Bühne erscheint */
+type Schau = (p: Produkt) => HTMLAttributes<HTMLLIElement>
+
 /** Sucht im geprüften Katalog und in der großen Datenbank zugleich. */
-export function Suchliste({ setup, kategorie, platz, art, onWahl, onSelbst }: {
-  setup: Setup; kategorie: Kategorie; platz: string | undefined; art: Art; onWahl: (p: Produkt) => void; onSelbst: () => void
+export function Suchliste({ setup, kategorie, platz, art, onWahl, onSelbst, schau }: {
+  setup: Setup; kategorie: Kategorie; platz: string | undefined; art: Art; onWahl: (p: Produkt) => void; onSelbst: () => void; schau: Schau
 }) {
   // Was schon am Tisch steht, sucht man nicht danach aus, ob es passt.
   const [filter, setzeFilter] = useState<Filter>({ ...leererFilter, nurPassendes: art === 'plan' })
@@ -106,7 +109,7 @@ export function Suchliste({ setup, kategorie, platz, art, onWahl, onSelbst }: {
       {liste.length === 0 && unpassend > 0 && <p><button type="button" onClick={() => setze({ nurPassendes: false })}>Zeigen, was nicht passt und warum</button></p>}
       {liste.length > 0 && (
         <ul className="kandidaten">
-          {liste.slice(0, anzahl).map((k) => <Zeile key={k.produkt.id} kandidat={k} vergleich={platz !== undefined} art={art} onWahl={onWahl} />)}
+          {liste.slice(0, anzahl).map((k) => <Zeile key={k.produkt.id} kandidat={k} vergleich={platz !== undefined} art={art} onWahl={onWahl} schau={schau} />)}
         </ul>
       )}
       {liste.length > anzahl && <p><button type="button" onClick={() => setzeAnzahl(anzahl + SEITE)}>Mehr zeigen</button></p>}
@@ -121,12 +124,12 @@ export function Suchliste({ setup, kategorie, platz, art, onWahl, onSelbst }: {
   )
 }
 
-function Zeile({ kandidat: { produkt, urteil, hinweise, unterschiedCent, gewaehlt }, vergleich, art, onWahl }: {
-  kandidat: Kandidat; vergleich: boolean; art: Art; onWahl: (p: Produkt) => void
+function Zeile({ kandidat: { produkt, urteil, hinweise, unterschiedCent, gewaehlt }, vergleich, art, onWahl, schau }: {
+  kandidat: Kandidat; vergleich: boolean; art: Art; onWahl: (p: Produkt) => void; schau: Schau
 }) {
   const name = titelVon(produkt)
   return (
-    <li className={gewaehlt ? 'gewaehlt' : undefined}>
+    <li className={gewaehlt ? 'gewaehlt' : undefined} {...(!gewaehlt && schau(produkt))}>
       <div>
         <h3>{name}</h3>
         <p className="leise">{festeEinheiten([kurzdaten(produkt), !ausDatenbank(produkt) && 'geprüft'].filter(Boolean).join(', '))}</p>

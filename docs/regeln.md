@@ -81,6 +81,20 @@ alles geprüft und in Ordnung ist. Ausgenommen sind Laptop und Monitor, Tischbre
 aber lösbar. Bei Teilen, die du schon hast, sind Warnungen und „nicht prüfbar“ erlaubt und
 werden angezeigt.
 
+### Wann der PC in der Zeichnung angeht
+Quelle im Code: `src/logik/betrieb`
+
+Der Bildschirm zeigt ein Bild, wenn kein unverzichtbares Teil fehlt und die Tabelle keinen Fehler (rot) enthält, der das
+Einschalten verhindert. Sonst steht dort „Kein Signal“.
+
+- **PC startet, aber kein Bild:** bei einem Fehler bei Bildausgabe oder Monitoranschluss
+- **Ohne Einfluss:** Laptop und Monitor, Tasche, Tischbreite, Monitorarm und Festplatten
+- **Warnungen und „nicht prüfbar“** schalten nichts aus. Teile mit Fehler oder Warnung bekommen ein Rufzeichen
+- **Was am Schirm steht:** das erste gewählte Spiel, zu dem es eine Schätzung gibt, mit seinem FPS-Bereich. Sonst ein
+  gezeichnetes Muster passend zum ersten Zweck
+
+Das ist keine eigene Prüfung, sondern dieselben Ergebnisse als Bild.
+
 Annahmen beim Strom: Ohne Herstellerangabe zieht ein Prozessor höchstens das 1,35-Fache seiner TDP. Mainboard,
 RAM, SSD und Lüfter brauchen zusammen 75 W. Dazu kommen 30 Prozent Reserve.
 
@@ -119,7 +133,8 @@ weniger, bleibt das Geld übrig. Das Budget wird nie überschritten.
 - **Stärker:** der Tausch, der je Euro Aufpreis am meisten bringt. Leistung über dem Ziel zählt hier auch, mit
   abnehmender Wirkung. Das Budget darf überschritten werden, die Seite zeigt es dann rot an
 - Keiner der beiden bringt eine Warnung, die vorher nicht da war, auch nicht bei Teilen, die du festgelegt hast
-- Beide sehen nur Plätze an, die im Plan besetzt sind. Was du entfernst, kommt nicht von selbst zurück
+- Beide sehen nur Plätze an, die im Plan besetzt sind. Was du entfernst, kommt nicht von selbst zurück. Auch beim
+  Neuplanen lässt der Assistent Entferntes weg, außer es ist ein PC-Teil, ohne das der Rechner nicht läuft
 - CPU, Mainboard und RAM können gemeinsam wechseln. Passt danach Kühler, Gehäuse oder Netzteil nicht mehr, kommt
   das billigste passende dazu
 
@@ -146,6 +161,14 @@ Damit rechnen Gesamtpreis, Restbudget, „Günstiger“, „Stärker“ und der 
 ## 5. Budget reicht nicht
 Die Seite zeigt das günstigste Setup, das alle Anforderungen erfüllt, den Fehlbetrag und für jede mögliche
 Streichung, wie viel sie spart und ob das allein reicht.
+
+### Budget-Regler
+Quelle im Code: `fuerBudget` in `src/logik/empfehlung/index.ts`
+
+Der Regler stellt den Plan für das neue Budget neu zusammen, mit denselben Regeln wie der Assistent. Festgelegte Teile
+bleiben, ebenso Anzahl und Notizen. Was du entfernt hast, kommt nicht zurück. Reicht das Geld nicht, zeigt er das
+günstigste Setup, das deine Angaben erfüllt, und wie viel fehlt. Ohne Angaben aus dem Assistenten ändert er nur das Budget
+und lässt alle Teile stehen.
 
 ## 6. Upgrade finden
 Quelle im Code: `src/logik/upgrade`

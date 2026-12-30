@@ -1,9 +1,11 @@
 /*
  * Lötstopplack und Bestückungsdruck: Hell ist das Datenblatt, Dunkel die Platine selbst.
  * Farben stehen nur hier. light-dark() folgt dem Gerät oder der Wahl im Kopf (data-thema).
+ * Die Bühne ist immer dunkel. Sie steht mit dabei, weil sich die Farben dort neu ausrechnen müssen.
  */
-:root {
-  color-scheme: light dark;
+:root { color-scheme: light dark; }
+.buehne { color-scheme: dark; }
+:root, .buehne {
   --grund: light-dark(#edf2ee, #0d3b2d);
   --flaeche: light-dark(#ffffff, #124a39);
   --tinte: light-dark(#12332a, #f1f7f3);
@@ -19,6 +21,8 @@
   --fehler-grund: light-dark(#fbe6e4, #5a1f1b);
   --warnung: light-dark(#5e4300, #ffd866);
   --warnung-grund: light-dark(#ffe9a8, #4a3f12);
+}
+:root {
   --schrift: 'Barlow', system-ui, sans-serif;
   --titel: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
   font: 400 1.0625rem/1.5 var(--schrift);
@@ -54,7 +58,7 @@ main:focus, [data-platz]:focus { outline: none; }
 
 /* ---------- Rahmen ---------- */
 
-header, main, footer { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+header, main, footer { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
 header { display: flex; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.75rem; }
 header nav { display: flex; gap: 1.25rem; margin-right: auto; }
 header a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; white-space: nowrap; }
@@ -130,39 +134,122 @@ details > :not(summary) { margin-bottom: 1rem; }
 .meldung.warnung { background: var(--warnung-grund); color: var(--warnung); }
 .meldung.nicht-pruefbar { border-left-style: dashed; background: var(--zart); }
 
-/* ---------- Zeichnung ---------- */
+/* ---------- Bühne ---------- */
 
-.zeichnung { display: flex; align-items: flex-end; gap: clamp(1rem, 3vw, 2.5rem); }
+/* Immer die dunkle Platine, auch im hellen Design: Nur im Dunkeln sieht man, dass ein Bildschirm leuchtet. */
+.buehne {
+  --brett: #08271d; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start;
+  padding: clamp(1rem, 2vw, 1.75rem); border: 1px solid var(--linie); border-radius: 10px; background: var(--brett); color: var(--tinte);
+}
+.zeichnung { display: flex; align-items: flex-end; gap: clamp(1rem, 2vw, 2rem); }
 .zeichnung svg { flex: 1 1 0; min-width: 0; height: auto; overflow: visible; }
-.zeichnung path, .zeichnung rect, .zeichnung circle { fill: none; stroke: var(--tinte); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 1.5px; }
+.zeichnung :is(path, rect, circle) { fill: none; stroke: var(--tinte); stroke-width: 1.5px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .zeichnung .flaeche { fill: var(--flaeche); }
-.zeichnung .platine { fill: light-dark(#bcd9c9, #0a2f24); stroke: light-dark(#0e5c43, #e3be6b); }
+.zeichnung .platine { fill: var(--brett); stroke: var(--gold); }
 .zeichnung .platte { fill: var(--zart); stroke: var(--rand); }
-.zeichnung .duenn, .zeichnung .ruhig { stroke: var(--rand); stroke-width: 1px; }
+.zeichnung :is(.duenn, .ruhig) { stroke: var(--rand); stroke-width: 1px; }
 .zeichnung .kraeftig { stroke-width: 2px; }
 .zeichnung .gestrichelt { stroke-dasharray: 4 4; }
 .zeichnung .mass path { stroke: var(--leise); stroke-width: 1px; }
 .zeichnung .mass text { fill: var(--leise); font-family: var(--schrift); }
 .zeichnung .hinweis { stroke: var(--gold); stroke-width: 1px; }
-.zeichnung .anker { fill: var(--gold); stroke: var(--flaeche); stroke-width: 1px; }
-.nummer circle { fill: var(--gold); stroke: none; }
+.zeichnung .anker { fill: var(--gold); stroke: var(--brett); stroke-width: 1px; }
+.zeichnung .nummer circle { fill: var(--gold); stroke: none; }
 .nummer text { fill: var(--auf-gold); font-family: var(--titel); font-weight: 600; }
-.nummer { cursor: pointer; }
-.zeichnung.fest .nummer { cursor: default; pointer-events: none; }
-.zeichnung.fest .offen { display: none; }
-.nummer:hover circle { fill: var(--tinte); }
-.nummer:hover text { fill: var(--grund); }
 .zeichnung .leer > * { fill: none; stroke: var(--linie); }
-.nummer.plus circle { fill: var(--grund); stroke: var(--rand); }
-.nummer.plus path { stroke: var(--gruen); stroke-width: 2px; }
-.nummer.plus:hover circle { fill: var(--zart); stroke: var(--gruen); }
-.offen .hinweis { stroke: var(--linie); }
-.offen .anker { fill: var(--linie); }
+.zeichnung .nummer.plus circle { fill: var(--brett); stroke: var(--rand); }
+.zeichnung .nummer.plus path { stroke: var(--gruen); stroke-width: 2px; }
+.zeichnung .offen .hinweis { stroke: var(--linie); }
+.zeichnung .offen .anker { fill: var(--linie); }
+
+/* Ein Teil lässt sich überall antippen, nicht nur an seiner Nummer. */
+.zeichnung :is(.strich, .leer, .nummer) { cursor: pointer; }
+.zeichnung :is(.strich, .leer) > * { pointer-events: all; }
+/* Die Riegel allein wären zu schmal zum Treffen. */
+.zeichnung .griff { stroke: none !important; animation: none; }
+.zeichnung.fest :is(.strich, .leer, .nummer) { cursor: default; }
+.zeichnung.fest .offen { display: none; }
+.zeichnung .plus:hover circle { fill: var(--zart); stroke: var(--gruen); }
+.zeichnung .leer:hover > * { stroke: var(--rand); }
+
+/* Worauf jemand zeigt, tritt hervor. Der Rest tritt zurück. */
+.zeichnung :is(.strich, .nummer, .leitung, .mass, .gestrichelt) { transition: opacity 0.15s; }
+/* Monitore bleiben an: Dort steht ja, was sich durch ein anderes Teil ändert. */
+.zeigt :is(.strich, .nummer, .leitung, .mass, .gestrichelt):not(.gezeigt, [data-teil='monitor']) { opacity: 0.3; }
+.zeigt .leitung .nummer { opacity: 1; }
+.zeichnung :is(.gezeigt, .anders) > :is(path, rect, circle):not(.lampe) { stroke: var(--gold); stroke-width: 2.5px; }
+.zeichnung .nummer.gezeigt > circle { fill: var(--tinte); stroke: none; }
+.zeichnung .plus.gezeigt > path { stroke: var(--brett); }
+
+.zeichnung .stoert.fehler { --stoerung: var(--fehler); }
+.zeichnung .stoert.warnung { --stoerung: var(--warnung); }
+.zeichnung .stoert > :is(path, rect, circle, .hinweis) { stroke: var(--stoerung); }
+.zeichnung .stoert > .anker { fill: var(--stoerung); }
+.zeichnung .nummer.stoert circle { fill: var(--stoerung); stroke: none; }
+.zeichnung .nummer .ausruf circle { fill: var(--brett); stroke: var(--stoerung); stroke-width: 2px; }
+.ausruf text { fill: var(--stoerung); }
+
+.zeichnung .schirm rect { stroke: none; }
+.zeichnung .schirm .licht { fill: #d9efe1; }
+.zeichnung .schirm .hell { fill: #ffffff; }
+.zeichnung .schirm .matt { fill: #9fc2b0; }
+.zeichnung .schirm .satt { fill: #0e5c43; }
+.schirm text { fill: #0d3b2d; font-family: var(--titel); font-weight: 600; font-variant-numeric: tabular-nums; }
+.zeichnung .schirm text.matt { fill: #2f5243; font-weight: 400; }
+.kein-signal { fill: var(--leise); font-family: var(--schrift); }
+.zeichnung .lampe { stroke: var(--rand); }
+.zeichnung .lampe.an { fill: var(--gold); stroke: var(--gold); }
+.luefter { transform-box: fill-box; transform-origin: center; }
+
+/* Eine Zeile unter dem Bild: worauf jemand zeigt, sonst wie es um das Ganze steht. */
+.bildzeile { display: grid; align-items: center; min-height: 2.875rem; }
+.bildzeile > * { grid-area: 1 / 1; min-width: 0; }
+.lage { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.lage > p { font-weight: 600; }
+/* Am Handy ist der Bildschirm beim Ziehen am Budget oft schon oben hinausgescrollt. */
+.lage > .fps-kurz { font-weight: 400; }
+.bildzeile > .zeigt { display: flex; align-items: center; gap: 0.75rem; }
+.bildzeile > .zeigt p:not(.betrag) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bildzeile > .zeigt .nr { flex: none; }
+.zeigt .nr.plus { border: 1.5px solid var(--rand); background: none; color: var(--tinte); }
+.vorschau { position: absolute; top: 0.875rem; left: clamp(1rem, 2vw, 1.75rem); font-weight: 600; color: var(--gold); }
+.bildzeile > .zeigt .betrag small { display: none; }
+.bildzeile > .zeigt + .lage { opacity: 0; pointer-events: none; }
+
+.kosten { display: grid; gap: 0.5rem; }
+.preis { font: 600 clamp(2.5rem, 2rem + 2vw, 3.25rem)/1 var(--titel); font-variant-numeric: tabular-nums; }
+.preis small { display: inline-block; margin-left: 0.75rem; font: 600 1.0625rem/1.2 var(--schrift); color: var(--gold); }
+.regler { position: relative; }
+.regler .anteil { position: absolute; inset: calc(50% - 0.3125rem) 0.8125rem auto; }
+.anteil { display: flex; gap: 2px; height: 0.625rem; background: var(--linie); }
+.anteil span { display: block; height: 100%; background: var(--gold); transition: width 0.35s; }
+.anteil.drueber span { background: var(--fehler); }
+/* Bezahltes ist voll, Offenes nur gestreift. So geht es auch ohne Farbe. */
+.anteil .bezahlt ~ span { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, transparent 3px 7px); }
+.anteil.drueber .bezahlt ~ span { background: repeating-linear-gradient(135deg, var(--fehler) 0 3px, transparent 3px 7px); }
+.regler input { position: relative; display: block; appearance: none; background: none; cursor: grab; touch-action: pan-y; }
+.regler input:active { cursor: grabbing; }
+.regler input::-webkit-slider-runnable-track { background: none; }
+.regler input::-webkit-slider-thumb { appearance: none; width: 1.625rem; height: 1.625rem; border: 4px solid var(--brett); border-radius: 50%; background: var(--tinte); box-shadow: 0 0 0 2px var(--tinte); }
+.regler input::-moz-range-track { background: none; }
+.regler input::-moz-range-thumb { box-sizing: border-box; width: 1.625rem; height: 1.625rem; border: 4px solid var(--brett); border-radius: 50%; background: var(--tinte); box-shadow: 0 0 0 2px var(--tinte); }
+.regler input:hover::-webkit-slider-thumb { background: var(--gold); }
+@media (forced-colors: active) { .regler input { appearance: auto; } .regler .anteil { display: none; } }
+.geld .betragfeld { grid-template-columns: auto auto; align-items: center; gap: 0.25rem 0.75rem; }
+.geld .betragfeld > [role='alert'] { grid-column: 1 / -1; }
+.kleingedrucktes { display: grid; gap: 0.25rem; }
+.regie-preis { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .strich > * { animation: zeichnen 0.7s ease-out; }
+  .strich > * { animation: zeichnen 0.6s calc(var(--nr) * 30ms) ease-out backwards; }
+  .strich > :is(.kein-signal, .luefter) { animation: none; }
+  .strich > .schirm { animation: angehen 0.45s 0.6s ease-out backwards; }
+  .strich > .luefter.an { animation: drehen 4s 0.6s cubic-bezier(0.15, 0.6, 0.35, 1); }
   .teile .neu { animation: aufleuchten 1.6s ease-out; }
   @keyframes aufleuchten { from { background: var(--zart); } }
   @keyframes zeichnen { from { stroke-dasharray: 1; stroke-dashoffset: 1; fill-opacity: 0; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+  @keyframes angehen { from { opacity: 0; } }
+  @keyframes drehen { to { rotate: 1080deg; } }
 }
 
 /* ---------- Assistent ---------- */
@@ -207,28 +294,19 @@ legend { padding: 0; font: 600 1.25rem/1.25 var(--titel); }
 
 /* ---------- Übersicht ---------- */
 
-.uebersicht { display: grid; gap: clamp(1.75rem, 4vw, 3rem); }
+.uebersicht { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 2.5rem); }
 .einstieg { display: grid; gap: 1.25rem; font-size: 1.125rem; }
-.uebersicht section { display: grid; gap: 0.75rem; align-content: start; }
-.oben { display: grid; gap: 1.75rem 3rem; align-items: center; }
+.uebersicht section:not(.buehne) { display: grid; gap: 0.75rem; align-content: start; }
 .ueberblick { display: grid; gap: 1.25rem; }
-.kosten { display: grid; gap: 0.5rem; }
-.preis { font: 600 clamp(2.75rem, 2rem + 3vw, 3.75rem)/1 var(--titel); font-variant-numeric: tabular-nums; }
-.anteil { display: flex; gap: 2px; height: 0.5rem; background: var(--linie); }
-.anteil span { display: block; height: 100%; background: var(--gold); transition: width 0.35s; }
-.anteil.drueber span { background: var(--fehler); }
-/* Bezahltes ist voll, Offenes nur gestreift. So geht es auch ohne Farbe. */
-.anteil .bezahlt ~ span { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, transparent 3px 7px); }
-.anteil.drueber .bezahlt ~ span { background: repeating-linear-gradient(135deg, var(--fehler) 0 3px, transparent 3px 7px); }
-.regie-preis { display: none; }
-.regie button { flex: 1; }
-.spalten { display: grid; gap: 2.5rem 4rem; }
-.spalten aside { display: grid; gap: 2.5rem; align-content: start; }
+.uebersicht aside { display: grid; gap: 2.5rem; align-content: start; }
+.uebersicht aside:empty { display: none; }
 
-.teile { display: grid; gap: 2.5rem; align-content: start; }
+.teile { container-type: inline-size; display: grid; gap: 2.5rem; align-content: start; }
 .teile ol { padding: 0; list-style: none; border-bottom: 1px solid var(--linie); }
 .teile li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0 0.875rem; padding-block: 1rem; border-top: 1px solid var(--linie); scroll-margin: 6rem; }
 .teile li:focus { background: var(--zart); box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem); }
+.teile li { transition: background 0.15s; }
+.teile li.gezeigt { background: linear-gradient(var(--zart), var(--zart)) -0.75rem 0 / calc(100% + 1.5rem) no-repeat; box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem); }
 .teile .neu .nr { outline: 2px solid var(--gold); outline-offset: 3px; }
 .teile li > div { display: grid; gap: 0.25rem; justify-items: start; min-width: 0; }
 .weitere { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -257,6 +335,14 @@ textarea { display: block; line-height: 1.4; resize: vertical; }
 .betrag { font: 600 1.1875rem/1.5 var(--titel); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .betrag small { display: block; font: 400 0.9375rem/1.3 var(--schrift); color: var(--leise); }
 
+/* Der Preis rückt in die Zeile mit der Art des Teils, so bleibt dem Namen die volle Breite. */
+@container (max-width: 30rem) {
+  .teile li:not(.frei) { grid-template-columns: 2rem minmax(0, 1fr); }
+  .teile li:not(.frei) > div { grid-area: 1 / 2; }
+  .teile .betrag { grid-area: 1 / 2; place-self: start end; }
+  .teile li:has(.betrag small) .art { min-height: 2.875rem; }
+}
+
 /* ---------- Meine Setups ---------- */
 
 .setups { display: grid; gap: 1.5rem; max-width: 46rem; }
@@ -266,7 +352,7 @@ textarea { display: block; line-height: 1.4; resize: vertical; }
 .benennen .feld { flex: 1 1 14rem; }
 .sicherung { display: grid; gap: 1rem; margin-top: 1.5rem; }
 label.knopf:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
-.nicht-gesichert { width: min(100% - 2rem, 73rem); margin-inline: auto; }
+.nicht-gesichert { width: min(100% - 2rem, 91rem); margin-inline: auto; }
 .nicht-gesichert a { color: inherit; }
 
 .fps ul { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
@@ -303,8 +389,8 @@ html:has(dialog[open]) { overflow: hidden; }
   border-left: 1px solid var(--linie); background: var(--grund); color: var(--tinte); overscroll-behavior: contain;
 }
 .auswahl::backdrop { background: rgb(5 25 18 / 0.55); }
-.innen { display: grid; gap: 1.25rem; align-content: start; min-height: 100%; padding: 0 clamp(1rem, 4vw, 2rem) 2rem; }
-.auswahl-kopf { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.875rem; border-bottom: 1px solid var(--linie); background: var(--grund); }
+.innen { container-type: inline-size; display: grid; gap: 1.25rem; align-content: start; min-height: 100%; padding: 0 clamp(1rem, 4vw, 2rem) 2rem; }
+.auswahl-kopf { position: sticky; top: 0; z-index: 1; margin-inline: -0.75rem; padding-inline: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.875rem; border-bottom: 1px solid var(--linie); background: var(--grund); }
 .innen section { display: grid; gap: 0.5rem; }
 .filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem 1rem; align-items: start; }
 .innen details:last-of-type { margin: 0; }
@@ -312,6 +398,13 @@ html:has(dialog[open]) { overflow: hidden; }
 .kandidaten li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0.5rem 1.25rem; padding-block: 1rem; border-top: 1px solid var(--linie); }
 .kandidaten li > div { display: grid; gap: 0.25rem; justify-items: start; }
 .kandidaten :is(h3, h4) { margin: 0; font: 600 1.1875rem/1.25 var(--titel); }
+/* Liegt das Fenster nur über der Liste, kommt der Knopf unter den Preis. */
+@container (min-width: 26rem) and (max-width: 40rem) {
+  .kandidaten li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; }
+  .kandidaten li > div, .kandidaten li > div + :last-child { grid-row: 1 / -1; }
+  .kandidaten .betrag { align-self: end; }
+  .kandidaten .betrag + * { align-self: start; justify-self: end; }
+}
 .kandidaten .gewaehlt { background: var(--zart); box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem); }
 .eigenes { display: grid; gap: 1rem; }
 .eigenes .eckdaten { display: grid; gap: 1rem 1.5rem; min-width: 0; margin: 0.5rem 0 0; padding: 1.25rem 0 0; border: 0; border-top: 1px solid var(--linie); }
@@ -327,7 +420,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* ---------- Meldung ---------- */
 
-.melder { position: fixed; inset: auto auto 1.25rem clamp(1rem, 4vw, 2.5rem); z-index: 2; max-width: min(28rem, calc(100% - 2rem)); }
+.melder { position: fixed; inset: auto auto 1.25rem max(clamp(1rem, 4vw, 2.5rem), (100vw - 96rem) / 2 + 2.5rem); z-index: 2; max-width: min(28rem, calc(100% - 2rem)); }
 .melder > div { display: grid; gap: 0.25rem; padding: 0.75rem 1rem 0.25rem; border-radius: 5px; background: var(--tinte); color: var(--grund); }
 .melder ul { padding-left: 1.25rem; }
 .melder button { color: inherit; }
@@ -357,7 +450,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* ---------- Vergleich ---------- */
 
-.vergleich { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.vergleich { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 73rem; }
 .vergleich table { width: 100%; min-width: calc(var(--spalten) * 9.5rem); table-layout: fixed; }
 .vergleich :is(th, td) { overflow-wrap: anywhere; }
 .vergleich thead th { padding-bottom: 0.75rem; border-bottom: 2px solid var(--gold); font: 600 1.25rem/1.2 var(--titel); vertical-align: bottom; }
@@ -382,16 +475,42 @@ th, td { padding: 0.375rem 1rem 0.375rem 0; border-bottom: 1px solid var(--linie
 
 /* ---------- Breite Bildschirme ---------- */
 
+@media (min-width: 40rem) {
+  .fps-kurz { display: none; }
+  .buehne svg { max-height: 19rem; }
+  .geld { grid-template: 'preis regie' 'regler regler' 'rest budget' 'text text' 'klein klein' / minmax(0, 1fr) auto; align-items: center; column-gap: 1.5rem; }
+  .geld .preis { grid-area: preis; }
+  .geld .regie { grid-area: regie; }
+  .geld .regler { grid-area: regler; }
+  .geld .rest { grid-area: rest; }
+  .geld .betragfeld { grid-area: budget; }
+  .geld .regie-text { grid-area: text; }
+  .geld .kleingedrucktes { grid-area: klein; }
+}
 @media (min-width: 60rem) {
-  /* Der Hinweis steht im Aufbau vor der Zeichnung, damit er am Handy gleich nach dem Preis kommt. */
-  .oben { grid-template-columns: 23rem minmax(0, 1fr); }
-  .oben > section { grid-area: 2 / 1 / auto / -1; }
-  .spalten { grid-template-columns: minmax(0, 1fr) 22rem; }
+  .uebersicht { grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 4rem; }
+  .uebersicht > * { grid-column: 1 / -1; }
+  .uebersicht > .teile:not(:has(+ aside:empty)) { grid-column: 1; }
+  .uebersicht > aside { grid-column: 2; }
   .upgrade ol > li { grid-template: auto 1fr / minmax(0, 1fr) 13rem; }
   .upgrade .zahlen { grid-area: 1 / 2 / span 2; }
-  .spalten:has(aside:empty) { grid-template-columns: minmax(0, 1fr); }
-  .spalten:has(aside:empty) .teile { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
-  .spalten:has(aside:empty) .teile > :first-child { grid-row: span 2; }
+}
+/* Ab hier steht die Bühne neben der Liste und bleibt beim Scrollen da. Die letzte Zeile nimmt auf, was sie höher ist. */
+@media (min-width: 75rem) {
+  :root { --aussen: max(2.5rem, (100vw - 96rem) / 2 + 2.5rem); --liste: calc((min(100vw, 96rem) - 8rem) * 5 / 12); }
+  main:has(> .uebersicht) { padding-top: 1.5rem; }
+  .uebersicht { grid-template: auto auto auto auto 1fr / 5fr 7fr; gap: 0 3rem; }
+  .uebersicht > *, .uebersicht > .teile:not(:has(+ aside:empty)), .uebersicht > aside { grid-column: 1; min-width: 0; }
+  .uebersicht > .buehne { grid-area: 1 / 2 / -1; align-self: start; }
+  .uebersicht > * ~ :not(.buehne, dialog) { margin-top: 2.5rem; }
+  .buehne svg { max-height: clamp(12rem, 100dvh - 27rem, 26rem); }
+  /* Das Auswahlfenster liegt über der Liste, damit man auf der Bühne sieht, was die Teile dort ändern. */
+  body:has(.buehne) .auswahl { width: calc(var(--aussen) + var(--liste) + 1.5rem); margin: 0 auto 0 0; border: 0; border-right: 1px solid var(--linie); }
+  body:has(.buehne) .auswahl .innen { padding-left: var(--aussen); padding-right: 1.5rem; }
+  body:has(.buehne) .auswahl::backdrop { background: none; }
+}
+@media (min-width: 75rem) and (min-height: 40rem) {
+  .uebersicht > .buehne { position: sticky; top: 1.25rem; }
 }
 
 /* ---------- Handy: Preis und die zwei Knöpfe bleiben erreichbar ---------- */
@@ -399,12 +518,13 @@ th, td { padding: 0.375rem 1rem 0.375rem 0; border-bottom: 1px solid var(--linie
 @media (max-width: 40rem) {
   .zeichnung { flex-direction: column; align-items: stretch; }
   .zeichnung svg { flex: none; width: 100%; }
-  .zeichnung svg + svg { max-width: 26rem; margin-inline: auto; }
+  .zeichnung svg + svg { max-width: 17.5rem; margin-inline: auto; }
   .kandidaten li { grid-template-columns: minmax(0, 1fr) auto; }
   .kandidaten li > div, .kandidaten li > div + button { grid-column: 1 / -1; }
   .kandidaten .betrag { text-align: left; }
 }
 @media (max-width: 59.99rem) {
+  .buehne { margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); padding-inline: clamp(1rem, 4vw, 2.5rem); border-inline: 0; border-radius: 0; }
   .regie {
     position: fixed; inset: auto 0 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
     padding: 0.625rem clamp(1rem, 4vw, 2.5rem) calc(0.625rem + env(safe-area-inset-bottom)); background: var(--flaeche); border-top: 1px solid var(--linie);
@@ -426,11 +546,6 @@ th, td { padding: 0.375rem 1rem 0.375rem 0; border-bottom: 1px solid var(--linie
   .thema select { position: absolute; inset: 0; min-height: 0; opacity: 0; }
   .thema:has(:focus-visible) { outline: 3px solid var(--gold); }
   header nav { order: 1; flex: 1 0 100%; justify-content: space-between; }
-  /* Der Preis rückt in die Zeile mit der Art des Teils, so bleibt dem Namen die volle Breite. */
-  .teile li:not(.frei) { grid-template-columns: 2rem minmax(0, 1fr); }
-  .teile li:not(.frei) > div { grid-area: 1 / 2; }
-  .teile .betrag { grid-area: 1 / 2; place-self: start end; }
-  .teile li:has(.betrag small) .art { min-height: 2.875rem; }
   .handgriffe { column-gap: 0.875rem; }
   .unten > * { flex: 1 1 auto; }
 }

@@ -12,6 +12,7 @@ import { BetragFeld } from '../BetragFeld'
 import { datum, heute, platzName, titelVon } from '../format'
 import { gruppen, nummern } from '../gruppen'
 import { waehlen } from '../route'
+import { gezeigt, leererPlatz, mitMaus, mitTasten, useIstGezeigt } from '../zeiger'
 import { welt, type Art, type Zustand } from '../zustand'
 import { Kaufdaten, Status, kaufInKurz } from './Kaufdaten'
 import { Hinweis } from './Pruefungen'
@@ -40,15 +41,10 @@ export function Teileliste({ zustand, art, pruefungen, zusatz }: Props) {
               const regel = hier.length === 0 && pruefungen.find((p) => p.regel === AM_LEEREN_PLATZ[k])
               if (hier.length === 0) {
                 return (
-                  <li key={k} className="frei" data-platz={`leer-${k}`} tabIndex={-1}>
-                    <a className="nr" href={waehlen(basis, k)} aria-hidden="true" tabIndex={-1}>+</a>
-                    <div>
-                      <p className="art"><Begriff name={k} /></p>
-                      {regel && (regel.ergebnis === 'ok' ? <p className="leise">{regel.erklaerung}</p> : <Hinweis pruefung={regel} />)}
-                      {unentbehrlich.includes(k) && <p className="leise">{k === 'festplatte' ? 'Fehlt noch, ohne Festplatte kann das NAS nichts speichern.' : 'Fehlt noch, ohne läuft der PC nicht.'}</p>}
-                    </div>
-                    <a className="knopf klein" href={waehlen(basis, k)} aria-label={wahl(k)}>{art === 'plan' ? 'Auswählen' : 'Eintragen'}</a>
-                  </li>
+                  <LeereZeile key={k} kategorie={k} href={waehlen(basis, k)} wahl={wahl(k)} knopf={art === 'plan' ? 'Auswählen' : 'Eintragen'}>
+                    {regel && (regel.ergebnis === 'ok' ? <p className="leise">{regel.erklaerung}</p> : <Hinweis pruefung={regel} />)}
+                    {unentbehrlich.includes(k) && <p className="leise">{k === 'festplatte' ? 'Fehlt noch, ohne Festplatte kann das NAS nichts speichern.' : 'Fehlt noch, ohne läuft der PC nicht.'}</p>}
+                  </LeereZeile>
                 )
               }
               return hier.map((position, i) => (
@@ -62,12 +58,34 @@ export function Teileliste({ zustand, art, pruefungen, zusatz }: Props) {
           </ol>}
           {weitere.length > 0 && (
             <div className="weitere">
-              {weitere.map((k) => <a key={k} className="knopf klein" data-platz={`leer-${k}`} href={waehlen(basis, k)} aria-label={wahl(k)}><span aria-hidden="true">+</span>{KATEGORIE_NAMEN[k]}</a>)}
+              {weitere.map((k) => <a key={k} className="knopf klein" data-platz={leererPlatz(k)} href={waehlen(basis, k)} aria-label={wahl(k)}><span aria-hidden="true">+</span>{KATEGORIE_NAMEN[k]}</a>)}
             </div>
           )}
         </section>
       ))}
     </div>
+  )
+}
+
+/** Zeile und Zeichnung zeigen aufeinander. */
+function useZeigen(id: string) {
+  const hier = useIstGezeigt(id)
+  const zeige = () => gezeigt.setze(id)
+  const weg = () => gezeigt.setze(null)
+  return { hier, griffe: { onPointerMove: mitMaus(zeige), onPointerLeave: mitMaus(weg), onFocus: mitTasten(zeige), onBlur: weg } }
+}
+
+function LeereZeile({ kategorie, href, wahl, knopf, children }: { kategorie: Kategorie; href: string; wahl: string; knopf: string; children: ReactNode }) {
+  const { hier, griffe } = useZeigen(leererPlatz(kategorie))
+  return (
+    <li className={hier ? 'frei gezeigt' : 'frei'} data-platz={leererPlatz(kategorie)} tabIndex={-1} {...griffe}>
+      <a className="nr" href={href} aria-hidden="true" tabIndex={-1}>+</a>
+      <div>
+        <p className="art"><Begriff name={kategorie} /></p>
+        {children}
+      </div>
+      <a className="knopf klein" href={href} aria-label={wahl}>{knopf}</a>
+    </li>
   )
 }
 
@@ -87,13 +105,17 @@ function Zeile({ zustand, art, position, nr, hinweise, letzte, zusatz }: {
   const eigen = art === 'bestand' || !folgtBestand(position)
   const [offen, setzeOffen] = useState(false)
   const id = useId()
+  const { hier, griffe } = useZeigen(position.id)
   function wechsle(status: Position['status']) {
     zustand.aendere(art, setzeStatus(setup, position.id, status, welt))
     setzeOffen(status === 'bestellt' || status === 'gekauft')
   }
 
   return (
-    <li data-platz={position.id} tabIndex={-1} className={neu ? 'neu' : undefined}>
+    <li
+      data-platz={position.id} tabIndex={-1} className={[neu && 'neu', hier && 'gezeigt'].filter(Boolean).join(' ') || undefined}
+      {...griffe}
+    >
       <span className="nr" aria-hidden="true">{nr}</span>
       <div>
         <p className="art"><Begriff name={position.kategorie}>{name}</Begriff></p>
@@ -115,7 +137,7 @@ function Zeile({ zustand, art, position, nr, hinweise, letzte, zusatz }: {
           <a href={waehlen(basis, position.kategorie, position.id)} aria-label={`${name} ${art === 'plan' ? 'tauschen' : 'ändern'}`}>{art === 'plan' ? 'Tauschen' : 'Ändern'}</a>
           <button
             type="button" className="schlicht" aria-label={`${name} entfernen`}
-            onClick={() => zustand.aendere(art, entferne(setup, position.id, welt), { text: `${name} entfernt.`, fokus: nachbar?.id ?? `leer-${position.kategorie}` })}
+            onClick={() => zustand.aendere(art, entferne(setup, position.id, welt), { text: `${name} entfernt.`, fokus: nachbar?.id ?? leererPlatz(position.kategorie) })}
           >Entfernen</button>
           {art === 'plan' && setup.antworten && position.status === 'will' && (
             <button

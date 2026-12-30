@@ -5,9 +5,11 @@ Netzwerk, NAS, Tasche, Kabel und Zubehör, mit Preisen in Euro für Österreich.
 
 **Ausprobieren:** https://jakob180.github.io/setup-planer/
 
-Stand: Alle vier geplanten Phasen sind fertig.
+Stand: Alle fünf geplanten Phasen sind fertig.
 
 - **Plan:** jedes Teil selbst wählen oder tauschen. Preis, Kompatibilität und FPS rechnen sofort mit
+- **Bühne:** die Zeichnung deines Setups zeigt jede Änderung schon vor dem Klick, mit Preis und geschätzten FPS. Passt etwas
+  nicht zusammen, meldet der Bildschirm „Kein Signal“. Am Budget kann man ziehen
 - **Kauf verfolgen:** je Teil „Will ich“, „Bestellt“, „Gekauft“ oder „Habe ich“, dazu bezahlter Betrag, Händler, Kaufdatum,
   Garantie und Notiz. Der Plan zeigt, was bezahlt ist und was noch kommt
 - **Setups:** beliebig viele anlegen, kopieren und umbenennen, alles als Datei sichern und wieder laden
