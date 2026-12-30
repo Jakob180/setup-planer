@@ -232,7 +232,9 @@ details > :not(summary) { margin-bottom: 1rem; }
 .lage { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
 .lage > p { font-weight: 600; }
 /* Am Handy ist der Bildschirm beim Ziehen am Budget oft schon oben hinausgescrollt. */
-.lage > .fps-kurz { font-weight: 400; }
+/* Immer genau eine Zeile: Würde sie beim Ziehen umbrechen, rutschte der Regler darunter weg. Eng wird es beim Namen, nie bei den Zahlen. */
+.lage > .fps-kurz { flex: 0 0 100%; min-width: 0; display: flex; font-size: 0.9375rem; font-weight: 400; white-space: nowrap; }
+.fps-kurz span { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .bildzeile > .zeigt { display: flex; align-items: center; gap: 0.75rem; }
 .bildzeile > .zeigt p:not(.betrag) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bildzeile > .zeigt .nr { flex: none; }
@@ -577,7 +579,7 @@ th, td { padding: 0.375rem 1rem 0.375rem 0; border-bottom: 1px solid var(--linie
 /* ---------- Breite Bildschirme ---------- */
 
 @media (min-width: 40rem) {
-  .fps-kurz { display: none; }
+  .lage > .fps-kurz { display: none; }
   .buehne svg { max-height: 19rem; }
   .geld { grid-template: 'preis regie' 'regler regler' 'rest budget' 'text text' 'klein klein' / minmax(0, 1fr) auto; align-items: center; column-gap: 1.5rem; }
   /* Der Unterschied kommt und geht beim Ziehen. Er muss neben den Preis passen, sonst rutscht der Regler unter der Maus weg. */

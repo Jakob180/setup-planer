@@ -44,7 +44,7 @@ export function Buehne({ setup, onWahl, mitPreis, zahlen }: { setup: Setup; onWa
         <div className="lage">
           {satz && <p>{satz}</p>}
           <Stoerung pruefungen={bewertung.pruefungen} />
-          {lauf.bild?.art === 'spiel' && <p className="fps-kurz" aria-hidden="true">{spielname(lauf.bild.spiel)}: geschätzt {lauf.bild.von} bis {lauf.bild.bis} FPS</p>}
+          {lauf.bild?.art === 'spiel' && <p className="fps-kurz" aria-hidden="true"><span>{spielname(lauf.bild.spiel)}</span>: geschätzt {lauf.bild.von} bis {lauf.bild.bis} FPS</p>}
         </div>
       </div>
       {zahlen({ setup: bild, bewertung, statt: bild === setup ? null : setup })}
