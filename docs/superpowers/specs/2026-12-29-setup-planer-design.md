@@ -67,4 +67,4 @@ desto breiter der Bereich. Ohne Beleg keine Schätzung.
 - Nur Neuware
 - Spätere Preis-API läuft über eine geplante GitHub Action, der Schlüssel landet nie im Browser
 - Adressen mit `#`, damit Neuladen und Teilen-Links auf GitHub Pages funktionieren
-- Seite „Offenlegung“ mit Platzhalter für Name und Ort (rechtlich nicht geprüft)
+- Seite „Offenlegung“ mit Name und Wohnort, ohne Straße (§ 25 Abs. 5 Mediengesetz, nicht von einem Anwalt geprüft)

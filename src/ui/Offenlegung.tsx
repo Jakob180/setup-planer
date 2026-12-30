@@ -1,5 +1,5 @@
-/** Name und Wohnort trägt der Betreiber selbst ein. Bis dahin steht sichtbar da, dass etwas fehlt. */
-const BETREIBER = { name: '', ort: '' }
+/** Angaben nach § 25 Mediengesetz. Verlangt ist nur der Wohnort, Straße und Hausnummer gehören nicht hierher. Fehlt etwas, steht das sichtbar da. */
+const BETREIBER = { name: 'Jakob Fagerer', ort: '5412 Puch bei Hallein' }
 
 export function Offenlegung({ repo }: { repo: string }) {
   return (
