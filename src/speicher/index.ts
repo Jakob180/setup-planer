@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { mitChips } from '../logik/eigen'
 import { setupSchema, type Setup } from '../logik/modell'
 import { ersetzeDurch, leereSammlung, type Sammlung } from '../logik/setups'
 
@@ -49,9 +50,9 @@ export function ladeSammlung(ablage = browserAblage()): Sammlung {
   const plaene = frueher ? [frueher] : (gespeichert ?? []).map((p) => setupSchema.safeParse(p).data).filter((p): p is Setup => p !== undefined)
   const leer = leereSammlung()
   const sammlung = ersetzeDurch({
-    plaene: plaene.length > 0 ? plaene : leer.plaene,
+    plaene: plaene.length > 0 ? plaene.map(mitChips) : leer.plaene,
     aktiv: lade('offen', z.string(), ablage) ?? leer.aktiv,
-    bestand: lade('bestand', setupSchema, ablage) ?? leer.bestand,
+    bestand: mitChips(lade('bestand', setupSchema, ablage) ?? leer.bestand),
   })
   if (frueher && sichereSammlung(sammlung, ablage)) sichere('setup', null, ablage)
   return sammlung

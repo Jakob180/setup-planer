@@ -40,6 +40,10 @@ export const prozessorSchema = z.strictObject({
   index: z.number().positive().max(100),
   /** So viele FPS schafft der Prozessor höchstens, egal wie stark die Karte ist */
   grenzen: z.partialRecord(spiel, fps),
+  /** Dasselbe, aber aus einem zweiten Test über einen gemeinsamen Prozessor umgerechnet */
+  umgerechnet: z.partialRecord(spiel, fps).optional(),
+  /** Verwandter Prozessor aus demselben Test. Von ihm rechnen wir um, was hier fehlt. */
+  vergleich: z.string().optional(),
   abgeleitet,
 })
 

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { trenne } from '../bauen'
+import { mitChips } from '../eigen'
 import type { Welt } from '../empfehlung'
 import { freieId, setupSchema } from '../modell'
 import { aendereSetup, legeAn, unberuehrt, type Sammlung } from '.'
@@ -21,7 +22,8 @@ export const machSicherung = ({ aktiv, plaene, bestand }: Sammlung, heute: strin
 /** `null`, wenn die Datei keine Sicherung ist oder etwas darin nicht stimmt */
 export function liesSicherung(text: string): Sicherung | null {
   try {
-    return sicherungSchema.safeParse(JSON.parse(text)).data ?? null
+    const datei = sicherungSchema.safeParse(JSON.parse(text)).data
+    return datei ? { ...datei, plaene: datei.plaene.map(mitChips), bestand: mitChips(datei.bestand) } : null
   } catch {
     return null
   }

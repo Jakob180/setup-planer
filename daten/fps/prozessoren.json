@@ -16,6 +16,17 @@
       "abgeleitet": null
     },
     {
+      "chip": "ryzen-9-9950x3d",
+      "name": "Ryzen 9 9950X3D",
+      "index": 98.7,
+      "grenzen": {},
+      "vergleich": "ryzen-7-9800x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 99 Prozent so schnell wie der Ryzen 7 9800X3D.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
       "chip": "ryzen-7-7800x3d",
       "name": "Ryzen 7 7800X3D",
       "index": 89.8,
@@ -26,6 +37,17 @@
       "abgeleitet": null
     },
     {
+      "chip": "ryzen-9-9900x3d",
+      "name": "Ryzen 9 9900X3D",
+      "index": 89.6,
+      "grenzen": {},
+      "vergleich": "ryzen-9-9950x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 91 Prozent so schnell wie der Ryzen 9 9950X3D.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
       "chip": "ryzen-9-7950x3d",
       "name": "Ryzen 9 7950X3D",
       "index": 86.3,
@@ -34,6 +56,39 @@
         "cyberpunk": 185
       },
       "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-5-7600x3d",
+      "name": "Ryzen 5 7600X3D",
+      "index": 84.6,
+      "grenzen": {},
+      "vergleich": "ryzen-7-7800x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 94 Prozent so schnell wie der Ryzen 7 7800X3D.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
+      "chip": "core-ultra-7-270k-plus",
+      "name": "Core Ultra 7 270K Plus",
+      "index": 81.1,
+      "grenzen": {},
+      "vergleich": "core-ultra-9-285k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 108 Prozent so schnell wie der Core Ultra 9 285K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
+      "chip": "ryzen-9-7900x3d",
+      "name": "Ryzen 9 7900X3D",
+      "index": 79.3,
+      "grenzen": {},
+      "vergleich": "ryzen-9-7950x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 92 Prozent so schnell wie der Ryzen 9 7950X3D.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
     },
     {
       "chip": "core-i9-14900k",
@@ -56,6 +111,20 @@
       "abgeleitet": null
     },
     {
+      "chip": "core-i9-13900k",
+      "name": "Core i9-13900K",
+      "index": 77.3,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 497
+      },
+      "vergleich": "core-i9-14900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 98 Prozent so schnell wie der Core i9-14900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
       "chip": "ryzen-7-9700x",
       "name": "Ryzen 7 9700X",
       "index": 77.1,
@@ -66,6 +135,31 @@
       "abgeleitet": null
     },
     {
+      "chip": "core-ultra-5-250k-plus",
+      "name": "Core Ultra 5 250K Plus",
+      "index": 76.7,
+      "grenzen": {},
+      "vergleich": "core-ultra-9-285k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 102 Prozent so schnell wie der Core Ultra 9 285K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
+      "chip": "core-i7-14700k",
+      "name": "Core i7-14700K",
+      "index": 76.5,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 475
+      },
+      "vergleich": "core-i9-14900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 97 Prozent so schnell wie der Core i9-14900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
       "chip": "ryzen-7-7700x",
       "name": "Ryzen 7 7700X",
       "index": 76.1,
@@ -74,6 +168,17 @@
         "cyberpunk": 166
       },
       "abgeleitet": null
+    },
+    {
+      "chip": "ryzen-7-7700",
+      "name": "Ryzen 7 7700",
+      "index": 75.3,
+      "grenzen": {},
+      "vergleich": "ryzen-7-7700x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 11) 99 Prozent so schnell wie der Ryzen 7 7700X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html#section-legacy-2020-2022-gaming-cpu-benchmarks-ranking"
+      }
     },
     {
       "chip": "core-ultra-9-285k",
@@ -96,6 +201,17 @@
       "abgeleitet": null
     },
     {
+      "chip": "ryzen-9-9900x",
+      "name": "Ryzen 9 9900X",
+      "index": 74.6,
+      "grenzen": {},
+      "vergleich": "ryzen-9-9950x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 96 Prozent so schnell wie der Ryzen 9 9950X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
       "chip": "ryzen-5-9600x",
       "name": "Ryzen 5 9600X",
       "index": 73.7,
@@ -104,6 +220,42 @@
         "cyberpunk": 154
       },
       "abgeleitet": null
+    },
+    {
+      "chip": "core-ultra-7-265k",
+      "name": "Core Ultra 7 265K",
+      "index": 73.5,
+      "grenzen": {},
+      "vergleich": "core-ultra-9-285k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 98 Prozent so schnell wie der Core Ultra 9 285K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
+      "chip": "ryzen-9-7900x",
+      "name": "Ryzen 9 7900X",
+      "index": 73.2,
+      "grenzen": {},
+      "vergleich": "ryzen-9-7950x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 97 Prozent so schnell wie der Ryzen 9 7950X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
+      "chip": "core-i7-13700k",
+      "name": "Core i7-13700K",
+      "index": 73.1,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 471
+      },
+      "vergleich": "core-i9-14900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 92 Prozent so schnell wie der Core i9-14900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
     },
     {
       "chip": "ryzen-5-7600x",
@@ -126,6 +278,45 @@
       "abgeleitet": null
     },
     {
+      "chip": "core-i5-14600k",
+      "name": "Core i5-14600K",
+      "index": 72.2,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 446
+      },
+      "vergleich": "core-i9-14900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 91 Prozent so schnell wie der Core i9-14900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-i5-13600k",
+      "name": "Core i5-13600K",
+      "index": 71.4,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 421
+      },
+      "vergleich": "core-i9-14900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 90 Prozent so schnell wie der Core i9-14900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "ryzen-9-7900",
+      "name": "Ryzen 9 7900",
+      "index": 71.0,
+      "grenzen": {},
+      "vergleich": "ryzen-9-7900x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 11) 97 Prozent so schnell wie der Ryzen 9 7900X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html#section-legacy-2020-2022-gaming-cpu-benchmarks-ranking"
+      }
+    },
+    {
       "chip": "core-i9-12900k",
       "name": "Core i9-12900K",
       "index": 70.7,
@@ -136,13 +327,532 @@
       "abgeleitet": null
     },
     {
+      "chip": "core-ultra-5-245k",
+      "name": "Core Ultra 5 245K",
+      "index": 70.2,
+      "grenzen": {},
+      "vergleich": "core-ultra-9-285k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 93 Prozent so schnell wie der Core Ultra 9 285K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
+      "chip": "ryzen-5-7600",
+      "name": "Ryzen 5 7600",
+      "index": 69.3,
+      "grenzen": {},
+      "vergleich": "ryzen-5-7600x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 11) 95 Prozent so schnell wie der Ryzen 5 7600X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html#section-legacy-2020-2022-gaming-cpu-benchmarks-ranking"
+      }
+    },
+    {
+      "chip": "core-i7-12700k",
+      "name": "Core i7-12700K",
+      "index": 68.9,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 399
+      },
+      "vergleich": "core-i9-12900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 97 Prozent so schnell wie der Core i9-12900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "ryzen-5-7500f",
+      "name": "Ryzen 5 7500F",
+      "index": 67.8,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 423
+      },
+      "vergleich": "ryzen-5-7600x",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 93 Prozent so schnell wie der Ryzen 5 7600X.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-ultra-5-225",
+      "name": "Core Ultra 5 225",
+      "index": 65.4,
+      "grenzen": {},
+      "vergleich": "core-ultra-9-285k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 87 Prozent so schnell wie der Core Ultra 9 285K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
+      "chip": "core-i5-12600k",
+      "name": "Core i5-12600K",
+      "index": 63.4,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 345
+      },
+      "vergleich": "core-i9-12900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 90 Prozent so schnell wie der Core i9-12900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-i5-14400",
+      "name": "Core i5-14400",
+      "index": 60.5,
+      "grenzen": {},
+      "vergleich": "core-i5-12600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2026) 95 Prozent so schnell wie der Core i5-12600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
+      }
+    },
+    {
+      "chip": "ryzen-9-5950x",
+      "name": "Ryzen 9 5950X",
+      "index": 58.8,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 386
+      },
+      "vergleich": "ryzen-7-5800x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 81 Prozent so schnell wie der Ryzen 7 5800X3D.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-i9-11900k",
+      "name": "Core i9-11900K",
+      "index": 58.8,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 331
+      },
+      "vergleich": "core-i9-12900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 83 Prozent so schnell wie der Core i9-12900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "ryzen-9-5900x",
+      "name": "Ryzen 9 5900X",
+      "index": 58.5,
+      "grenzen": {},
+      "vergleich": "ryzen-9-5950x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 11) 100 Prozent so schnell wie der Ryzen 9 5950X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html#section-legacy-2020-2022-gaming-cpu-benchmarks-ranking"
+      }
+    },
+    {
+      "chip": "ryzen-7-5800x",
+      "name": "Ryzen 7 5800X",
+      "index": 56.2,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 447
+      },
+      "vergleich": "ryzen-7-5800x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 78 Prozent so schnell wie der Ryzen 7 5800X3D.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "ryzen-7-5700x",
+      "name": "Ryzen 7 5700X",
+      "index": 55.1,
+      "grenzen": {},
+      "vergleich": "ryzen-7-5800x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 11) 98 Prozent so schnell wie der Ryzen 7 5800X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html#section-legacy-2020-2022-gaming-cpu-benchmarks-ranking"
+      }
+    },
+    {
+      "chip": "core-i7-11700k",
+      "name": "Core i7-11700K",
+      "index": 54.9,
+      "grenzen": {},
+      "vergleich": "core-i9-11900k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 93 Prozent so schnell wie der Core i9-11900K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i5-11600k",
+      "name": "Core i5-11600K",
+      "index": 54.2,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 300
+      },
+      "vergleich": "core-i9-12900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 77 Prozent so schnell wie der Core i9-12900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "ryzen-5-5600x",
+      "name": "Ryzen 5 5600X",
+      "index": 53.5,
+      "grenzen": {},
+      "vergleich": "ryzen-7-5800x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 11) 95 Prozent so schnell wie der Ryzen 7 5800X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html#section-legacy-2020-2022-gaming-cpu-benchmarks-ranking"
+      }
+    },
+    {
+      "chip": "core-i9-10900k",
+      "name": "Core i9-10900K",
+      "index": 53.3,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 336
+      },
+      "vergleich": "core-i9-12900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 75 Prozent so schnell wie der Core i9-12900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-i9-10850k",
+      "name": "Core i9-10850K",
+      "index": 53.0,
+      "grenzen": {},
+      "vergleich": "core-i9-10900k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 100 Prozent so schnell wie der Core i9-10900K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i5-12400",
+      "name": "Core i5-12400",
+      "index": 52.8,
+      "grenzen": {},
+      "vergleich": "core-i5-13600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 11) 74 Prozent so schnell wie der Core i5-13600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html#section-legacy-2020-2022-gaming-cpu-benchmarks-ranking"
+      }
+    },
+    {
       "chip": "ryzen-5-5600",
       "name": "Ryzen 5 5600",
-      "index": 62.9,
+      "index": 52.6,
       "grenzen": {},
+      "umgerechnet": {
+        "cs2": 411
+      },
+      "vergleich": "ryzen-7-5800x3d",
       "abgeleitet": {
-        "erklaerung": "Aus einem zweiten Test umgerechnet: Mit derselben Grafikkarte 116 statt 134 FPS beim Ryzen 5 7600, also Index des 7600X mal 0,87.",
-        "quelle": "https://www.techspot.com/review/3193-gpu-for-budget-pc-scaling-test/"
+        "erklaerung": "Bei ComputerBase 73 Prozent so schnell wie der Ryzen 7 5800X3D.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-i3-13100",
+      "name": "Core i3-13100",
+      "index": 52.3,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 272
+      },
+      "vergleich": "core-i9-12900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 74 Prozent so schnell wie der Core i9-12900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-i5-11400",
+      "name": "Core i5-11400",
+      "index": 52.2,
+      "grenzen": {},
+      "vergleich": "core-i5-11600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 96 Prozent so schnell wie der Core i5-11600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i7-10700k",
+      "name": "Core i7-10700K",
+      "index": 50.6,
+      "grenzen": {},
+      "vergleich": "core-i9-10900k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 95 Prozent so schnell wie der Core i9-10900K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-7-5700g",
+      "name": "Ryzen 7 5700G",
+      "index": 49.6,
+      "grenzen": {},
+      "vergleich": "ryzen-7-5800x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 88 Prozent so schnell wie der Ryzen 7 5800X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-9-3950x",
+      "name": "Ryzen 9 3950X",
+      "index": 47.3,
+      "grenzen": {},
+      "vergleich": "ryzen-7-3800x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 102 Prozent so schnell wie der Ryzen 7 3800X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-7-3800xt",
+      "name": "Ryzen 7 3800XT",
+      "index": 46.7,
+      "grenzen": {},
+      "vergleich": "ryzen-7-3800x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 101 Prozent so schnell wie der Ryzen 7 3800X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-9-3900xt",
+      "name": "Ryzen 9 3900XT",
+      "index": 46.6,
+      "grenzen": {},
+      "vergleich": "ryzen-7-3800x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 101 Prozent so schnell wie der Ryzen 7 3800X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-7-3700x",
+      "name": "Ryzen 7 3700X",
+      "index": 46.5,
+      "grenzen": {},
+      "vergleich": "ryzen-7-3800x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 100 Prozent so schnell wie der Ryzen 7 3800X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-7-3800x",
+      "name": "Ryzen 7 3800X",
+      "index": 46.4,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 252
+      },
+      "vergleich": "ryzen-7-5800x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 64 Prozent so schnell wie der Ryzen 7 5800X3D.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-i7-9700k",
+      "name": "Core i7-9700K",
+      "index": 46.2,
+      "grenzen": {},
+      "vergleich": "core-i9-10900k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 87 Prozent so schnell wie der Core i9-10900K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i9-9900k",
+      "name": "Core i9-9900K",
+      "index": 46.0,
+      "grenzen": {},
+      "vergleich": "core-i9-10900k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 86 Prozent so schnell wie der Core i9-10900K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-5-3600xt",
+      "name": "Ryzen 5 3600XT",
+      "index": 45.0,
+      "grenzen": {},
+      "vergleich": "ryzen-5-3600",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 103 Prozent so schnell wie der Ryzen 5 3600.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i5-10600k",
+      "name": "Core i5-10600K",
+      "index": 44.1,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 256
+      },
+      "vergleich": "core-i9-12900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 62 Prozent so schnell wie der Core i9-12900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "ryzen-5-3600",
+      "name": "Ryzen 5 3600",
+      "index": 43.7,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 250
+      },
+      "vergleich": "ryzen-7-5800x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 60 Prozent so schnell wie der Ryzen 7 5800X3D.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "ryzen-5-3600x",
+      "name": "Ryzen 5 3600X",
+      "index": 43.6,
+      "grenzen": {},
+      "vergleich": "ryzen-5-3600",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 100 Prozent so schnell wie der Ryzen 5 3600.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-5-5600g",
+      "name": "Ryzen 5 5600G",
+      "index": 43.5,
+      "grenzen": {},
+      "vergleich": "ryzen-5-5600x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 81 Prozent so schnell wie der Ryzen 5 5600X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i5-10400",
+      "name": "Core i5-10400",
+      "index": 42.2,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 240
+      },
+      "vergleich": "core-i9-12900k",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 60 Prozent so schnell wie der Core i9-12900K.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "core-i7-8700k",
+      "name": "Core i7-8700K",
+      "index": 40.0,
+      "grenzen": {},
+      "vergleich": "core-i5-10600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 91 Prozent so schnell wie der Core i5-10600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i5-9600k",
+      "name": "Core i5-9600K",
+      "index": 39.2,
+      "grenzen": {},
+      "vergleich": "core-i5-10600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 89 Prozent so schnell wie der Core i5-10600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i5-8600k",
+      "name": "Core i5-8600K",
+      "index": 38.5,
+      "grenzen": {},
+      "vergleich": "core-i5-10600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 87 Prozent so schnell wie der Core i5-10600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i7-8700",
+      "name": "Core i7-8700",
+      "index": 38.3,
+      "grenzen": {},
+      "vergleich": "core-i5-10600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 87 Prozent so schnell wie der Core i5-10600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i5-9400",
+      "name": "Core i5-9400",
+      "index": 37.9,
+      "grenzen": {},
+      "vergleich": "core-i5-10600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 86 Prozent so schnell wie der Core i5-10600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "core-i5-8400",
+      "name": "Core i5-8400",
+      "index": 37.4,
+      "grenzen": {},
+      "vergleich": "core-i5-10600k",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 85 Prozent so schnell wie der Core i5-10600K.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
+      }
+    },
+    {
+      "chip": "ryzen-7-2700x",
+      "name": "Ryzen 7 2700X",
+      "index": 36.5,
+      "grenzen": {},
+      "umgerechnet": {
+        "cs2": 180
+      },
+      "vergleich": "ryzen-7-5800x3d",
+      "abgeleitet": {
+        "erklaerung": "Bei ComputerBase 51 Prozent so schnell wie der Ryzen 7 5800X3D.",
+        "quelle": "https://www.computerbase.de/artikel/prozessoren/amd-ryzen-5-7500f-test.86216/seite-3"
+      }
+    },
+    {
+      "chip": "ryzen-5-2600x",
+      "name": "Ryzen 5 2600X",
+      "index": 35.5,
+      "grenzen": {},
+      "vergleich": "ryzen-7-2700x",
+      "abgeleitet": {
+        "erklaerung": "Bei Tom’s Hardware (2022, Windows 10) 97 Prozent so schnell wie der Ryzen 7 2700X.",
+        "quelle": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312-2.html"
       }
     }
   ],

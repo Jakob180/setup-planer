@@ -1,10 +1,12 @@
+import fps from '../../daten/fps/prozessoren.json' with { type: 'json' }
+import { prozessorSchluessel } from '../../src/logik/modell/chip.ts'
 import type { BildAnschluesse, BildTyp, DatenVon, Kategorie, MainboardFormat, RamTyp } from '../../src/logik/modell'
 
 /**
  * Übersetzt Einträge aus BuildCores OpenDB in unser Produktmodell.
  * Übernommen wird nur, was im Vergleich mit unseren belegten Produkten gestimmt hat. Alles andere bleibt `null`,
  * also "nicht prüfbar". Welche Felder das sind und warum, steht in docs/daten-pflegen.md.
- * Die Datei läuft direkt in Node, deshalb hier nur Typen importieren.
+ * Die Datei läuft direkt in Node, deshalb hier nur Typen importieren und Dateien, die selbst nichts importieren.
  */
 
 /** Für NAS, Licht, Netzwerk, Taschen und Kabel hat die Datenbank nichts Brauchbares. */
@@ -81,15 +83,7 @@ function monitorAnschluesse(r: Rohteil): BildAnschluesse | null {
 /* ---------- Je Kategorie. `null` als Ergebnis heißt: Dieses Teil gehört nicht in unsere Suche. ---------- */
 
 /** Prozessoren und Karten mit Messwerten, siehe daten/fps. Ein Test vergleicht beide Listen. */
-export const CPU_CHIPS: Record<string, string> = {
-  'AMD Ryzen 5 5600': 'ryzen-5-5600', 'AMD Ryzen 5 7600X': 'ryzen-5-7600x', 'AMD Ryzen 5 9600X': 'ryzen-5-9600x',
-  'AMD Ryzen 7 5800X3D 3.4 GHz 8-Core AM4': 'ryzen-7-5800x3d', 'AMD Ryzen 7 5800X3D 10th Anniversary Edition': 'ryzen-7-5800x3d', 'AMD Ryzen 7 7700X': 'ryzen-7-7700x',
-  'AMD Ryzen 7 9700X': 'ryzen-7-9700x', 'AMD Ryzen 7 7800X3D': 'ryzen-7-7800x3d', 'AMD Ryzen 7 9800X3D': 'ryzen-7-9800x3d',
-  'AMD Ryzen 9 7950X': 'ryzen-9-7950x', 'AMD Ryzen 9 7950X3D': 'ryzen-9-7950x3d', 'AMD Ryzen 9 9950X': 'ryzen-9-9950x',
-  // Das F steht nur für die fehlende Grafikeinheit.
-  'Intel Core i9 12900K': 'core-i9-12900k', 'Intel Core i9 12900KF': 'core-i9-12900k', 'Intel Core i9-14900K': 'core-i9-14900k', 'Intel Core i9-14900KF': 'core-i9-14900k',
-  'Intel Core Ultra 9 285K': 'core-ultra-9-285k',
-}
+const CPU_CHIPS = new Map(fps.prozessoren.map((p) => [prozessorSchluessel(p.name), p.chip]))
 /** Diese Karten gibt es mit verschieden viel Speicher und deutlich anderem Tempo. Hier gehört die Größe zum Namen. */
 const NACH_SPEICHER = ['GeForce RTX 3080', 'GeForce RTX 4060 Ti', 'GeForce RTX 5060 Ti', 'Radeon RX 9060 XT']
 export const KARTEN_CHIPS: Record<string, string> = {
@@ -152,7 +146,7 @@ const DATEN: { [K in OpendbKategorie]: (r: Rohteil) => DatenVon<K> | null } = {
     const familie = text(r, 'microarchitecture')
     const ramTypen = liste(r, 'specifications.memory.types').filter((t): t is RamTyp => RAM.has(t)).toSorted()
     return {
-      chip: CPU_CHIPS[nameVon(r).replace(TRAY, '')] ?? null,
+      chip: CPU_CHIPS.get(prozessorSchluessel(nameVon(r)) ?? '') ?? null,
       sockel: sockel === 'LGA1151' ? lga1151(familie.startsWith('Coffee Lake'), /^(Skylake|Kaby Lake)/.test(familie)) : sockel,
       ramTypen: ramTypen.length > 0 ? ramTypen : null,
       tdpW: zahl(r, 'specifications.tdp'),

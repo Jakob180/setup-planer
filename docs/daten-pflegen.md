@@ -16,8 +16,9 @@ Nach 30 Tagen zeigt die Seite beim Produkt einen Hinweis.
 3. In `quellen` steht zu jeder Seite, welche `felder` von dort stammen. Fehlt eine Quelle, schlägt der Test fehl
 4. Neue Grafikkarte oder neuer Prozessor: Der `chip` muss auch in `daten/fps/grafikkarten.json` oder
    `prozessoren.json` stehen, sonst gibt es keine FPS. Prozessoren ohne Eintrag werden fürs Gaming nicht empfohlen.
-   Alles mit Messdaten gehört auch in die Auswahlliste für eigene Teile, `src/logik/eigen/eckdaten.ts`, und in
-   `werkzeuge/opendb/uebersetze.ts`, damit die Teilesuche den Chip am Namen erkennt. Danach `npm run teile`
+   Alles mit Messdaten gehört auch in die Auswahlliste für eigene Teile, `src/logik/eigen/eckdaten.ts`, Grafikkarten
+   außerdem in `werkzeuge/opendb/uebersetze.ts`. Prozessoren erkennt die Teilesuche am Namen. Danach `npm run teile`.
+   Umgerechnete Prozessoren brauchen ihren Testwert in `daten/fps/prozessor-tests.json`, siehe `fps-schaetzung.md`
 5. Jede Kategorie soll mehrere Preisklassen abdecken, und zu jeder Speichergröße im Assistenten braucht es eine
    Festplatte. Beides prüft `tests/daten.test.ts`
 

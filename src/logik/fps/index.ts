@@ -31,17 +31,25 @@ export type Schaetzung = {
   begrenztDurch: 'grafikkarte' | 'prozessor' | 'spiel'
   quellen: string[]
 }
-export type KeineSchaetzung = { art: 'keine'; grund: 'spiel' | 'grafikkarte' | 'prozessor' }
+export type KeineSchaetzung =
+  | { art: 'keine'; grund: 'spiel' | 'grafikkarte' }
+  /** Ohne Prozessor wissen wir nur, was die Karte höchstens schafft, und auch das nicht immer. */
+  | { art: 'keine'; grund: 'prozessor'; hoechstens: number | null }
 
 const STREUUNG = { gemessen: 0.1, umgerechnet: 0.2, weitWeg: 0.3 }
 
 const abrunden = (x: number) => Math.max(1, Math.floor(Math.round(x) / 5) * 5)
 const aufrunden = (x: number) => Math.ceil(Math.round(x) / 5) * 5
 
-/** Gemessene Grenze oder, wenn es keine gibt, über den Index vom schnellsten Prozessor umgerechnet. */
+/** Gemessene Grenze oder, wenn es keine gibt, umgerechnet: am liebsten von einem verwandten Prozessor, sonst vom schnellsten. */
 function prozessorGrenze(cpu: FpsTabellen['prozessoren'][number], spiel: Spiel, t: FpsTabellen): number | null {
-  const gemessen = cpu.grenzen[spiel]
-  if (gemessen) return gemessen
+  const bekannt = cpu.grenzen[spiel] ?? cpu.umgerechnet?.[spiel]
+  if (bekannt) return bekannt
+  const verwandt = t.prozessoren.find((p) => p.chip === cpu.vergleich)
+  if (verwandt) {
+    const grenze = prozessorGrenze(verwandt, spiel, t)
+    return grenze && (grenze * cpu.index) / verwandt.index
+  }
   const schnellster = t.prozessoren.find((p) => p.index === 100)?.grenzen[spiel]
   if (!schnellster) return null
   // Umgerechnete Werte dürfen nie über der Messung eines stärkeren Prozessors liegen.
@@ -52,8 +60,6 @@ function prozessorGrenze(cpu: FpsTabellen['prozessoren'][number], spiel: Spiel, 
 export function schaetzeFps(a: FpsAnfrage, t: FpsTabellen): Schaetzung | KeineSchaetzung {
   const karte = t.karten.find((k) => k.chip === a.karte)
   if (!karte) return { art: 'keine', grund: 'grafikkarte' }
-  const cpu = t.prozessoren.find((p) => p.chip === a.prozessor)
-  if (!cpu) return { art: 'keine', grund: 'prozessor' }
 
   /** Wie viel schneller ist die gesuchte Karte als die gemessene? */
   const faktor = (m: Messung) => {
@@ -114,13 +120,20 @@ export function schaetzeFps(a: FpsAnfrage, t: FpsTabellen): Schaetzung | KeineSc
   if (art !== 'gemessen' && t.indexQuellen) quellen.add(t.indexQuellen.karten)
 
   // 2. Wo macht der Prozessor Schluss?
+  const limit = t.spiele.find((s) => s.id === a.spiel)?.limit
+  const cpu = t.prozessoren.find((p) => p.chip === a.prozessor)
+  if (!cpu) {
+    const hoechstens = Math.min(bis, limit?.fps ?? Infinity)
+    return { art: 'keine', grund: 'prozessor', hoechstens: Number.isFinite(hoechstens) ? aufrunden(hoechstens) : null }
+  }
   let begrenztDurch: Schaetzung['begrenztDurch'] = 'grafikkarte'
   const grenze = prozessorGrenze(cpu, a.spiel, t)
   if (grenze) {
+    const streuung = cpu.grenzen[a.spiel] ? STREUUNG.gemessen : STREUUNG.umgerechnet
     if (grenze < richtwert) begrenztDurch = 'prozessor'
     richtwert = Math.min(richtwert, grenze)
-    von = Math.min(von, grenze * (1 - STREUUNG.gemessen))
-    bis = Math.min(bis, grenze * (1 + STREUUNG.gemessen))
+    von = Math.min(von, grenze * (1 - streuung))
+    bis = Math.min(bis, grenze * (1 + streuung))
     const quelle = t.grenzenQuellen[a.spiel]
     if (quelle) quellen.add(quelle)
   } else {
@@ -129,9 +142,9 @@ export function schaetzeFps(a: FpsAnfrage, t: FpsTabellen): Schaetzung | KeineSc
     richtwert *= (1 + cpu.index / 100) / 2
   }
   if (t.indexQuellen && cpu.index < 100) quellen.add(t.indexQuellen.prozessoren)
+  if (cpu.abgeleitet) quellen.add(cpu.abgeleitet.quelle)
 
   // 3. Hat das Spiel selbst ein Limit?
-  const limit = t.spiele.find((s) => s.id === a.spiel)?.limit
   if (limit) {
     if (limit.fps < richtwert) begrenztDurch = 'spiel'
     richtwert = Math.min(richtwert, limit.fps)

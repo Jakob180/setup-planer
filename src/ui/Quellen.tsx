@@ -48,7 +48,7 @@ export function Quellen() {
       <p>Die langsamste Stelle bestimmt, wie flüssig ein Spiel läuft. Deshalb rechnen wir drei Grenzen aus und nehmen die kleinste:</p>
       <ol>
         <li>Was schafft die Grafikkarte? Gibt es eine Messung mit genau dieser Karte und Einstellung, gilt sie mit 10 Prozent Spielraum. Sonst rechnen wir von einer ähnlichen Karte um, mit 20 bis 30 Prozent Spielraum.</li>
-        <li>Was schafft der Prozessor? Dafür nehmen wir gemessene Höchstwerte oder rechnen sie über die Spieleleistung um.</li>
+        <li>Was schafft der Prozessor? Gibt es einen gemessenen Höchstwert, gilt er mit 10 Prozent Spielraum. Sonst rechnen wir von einem verwandten Prozessor aus demselben Test um, mit 20 Prozent Spielraum. Kennen wir den Prozessor nicht, sagen wir nur, was die Grafikkarte höchstens schafft.</li>
         <li>Begrenzt das Spiel selbst? GTA V läuft in der neuen Fassung (Enhanced) nie über rund 160 FPS, in der alten nie über rund 188. Wir rechnen mit dem kleineren Wert.</li>
       </ol>
       <p>Gibt es nur Messungen mit anderen Einstellungen, zeigen wir einen breiten Rahmen. Ohne Messung gibt es keine Zahl. Treiber, Spielversion und Spielszene können das Ergebnis trotzdem deutlich verschieben.</p>

@@ -43,10 +43,29 @@ describe('Rechenweg', () => {
   })
 
   test('ein schwacher Prozessor deckelt die FPS', () => {
-    // Grenze der besten CPU 260, Index 50 → 130
-    const s = wert({ prozessor: 'halbe' })
-    expect(s).toMatchObject({ begrenztDurch: 'prozessor' })
-    expect(s.bis).toBeLessThanOrEqual(145)
+    // Grenze der besten CPU 260, Index 50 → 130. Umgerechnet, deshalb 20 Prozent Streuung wie bei den Karten
+    expect(wert({ prozessor: 'halbe' })).toMatchObject({ begrenztDurch: 'prozessor', richtwert: 130, von: 100, bis: 160 })
+  })
+
+  test('eine gemessene Grenze des Prozessors streut nur um 10 Prozent', () => {
+    expect(wert({ karte: 'oberklasse' })).toMatchObject({ begrenztDurch: 'prozessor', richtwert: 260, von: 230, bis: 290 })
+  })
+
+  test('fehlt eine Messung, zählt der verwandte Prozessor mehr als der schnellste', () => {
+    const t: FpsTabellen = { ...mini, prozessoren: [
+      ...mini.prozessoren,
+      { chip: 'schwester', name: 'S', index: 60, grenzen: { cs2: 120 }, abgeleitet: null },
+      { chip: 'kleine-schwester', name: 'K', index: 45, grenzen: {}, vergleich: 'schwester', abgeleitet: { erklaerung: 'Verglichen', quelle: 'https://example.com/zweiter-test' } },
+    ] }
+    // 120 mal 45 durch 60, nicht 260 mal 0,45
+    const s = wert({ prozessor: 'kleine-schwester' }, t)
+    expect(s.richtwert).toBe(90)
+    expect(s.quellen).toContain('https://example.com/zweiter-test')
+  })
+
+  test('ein Wert aus einem anderen Test geht vor, streut aber wie umgerechnet', () => {
+    const t: FpsTabellen = { ...mini, prozessoren: [...mini.prozessoren, { chip: 'anders', name: 'A', index: 50, grenzen: {}, umgerechnet: { cs2: 100 }, abgeleitet: null }] }
+    expect(wert({ prozessor: 'anders' }, t)).toMatchObject({ richtwert: 100, von: 80, bis: 120 })
   })
 
   test('nur schwerere Einstellungen gemessen: grober Rahmen mit Untergrenze', () => {
@@ -67,8 +86,16 @@ describe('Rechenweg', () => {
 
   test('unbekannte Teile ergeben keine Schätzung statt einer erfundenen Zahl', () => {
     expect(rechne({ karte: 'gibt-es-nicht' })).toEqual({ art: 'keine', grund: 'grafikkarte' })
-    expect(rechne({ prozessor: null })).toEqual({ art: 'keine', grund: 'prozessor' })
     expect(rechne({ spiel: 'minecraft' })).toEqual({ art: 'keine', grund: 'spiel' })
+  })
+
+  test('ohne bekannten Prozessor bleibt wenigstens die Obergrenze der Grafikkarte', () => {
+    expect(rechne({ prozessor: null })).toEqual({ art: 'keine', grund: 'prozessor', hoechstens: 220 })
+    expect(rechne({ prozessor: 'gibt-es-nicht', karte: 'einstieg' })).toEqual({ art: 'keine', grund: 'prozessor', hoechstens: 120 })
+    // Das Limit im Spiel gilt auch hier.
+    expect(rechne({ prozessor: null, spiel: 'gta5', grafik: 'hoch', karte: 'oberklasse' })).toEqual({ art: 'keine', grund: 'prozessor', hoechstens: 160 })
+    // Ohne Messwerte zum Spiel hilft auch die Karte nicht.
+    expect(rechne({ prozessor: null, spiel: 'minecraft' })).toEqual({ art: 'keine', grund: 'spiel' })
   })
 
   test('jede Schätzung nennt ihre Quellen', () => {
@@ -107,7 +134,8 @@ describe('mit den echten Tabellen', () => {
       expect(zuLangsam).toEqual([])
     }
     pruefe(verkaufte, (a, b) => AUFLOESUNGEN.every((r) => a[r] >= b[r]), (k) => echt(fall, k.chip, 'ryzen-7-7800x3d'))
-    pruefe(fpsTabellen.prozessoren, (a, b) => a.index >= b.index && SPIELE.every((s) => (a.grenzen[s] ?? Infinity) >= (b.grenzen[s] ?? 0)),
+    // Aus verschiedenen Tests umgerechnete Prozessoren lassen sich nicht so streng ordnen.
+    pruefe(fpsTabellen.prozessoren.filter((p) => !p.vergleich), (a, b) => a.index >= b.index && SPIELE.every((s) => (a.grenzen[s] ?? Infinity) >= (b.grenzen[s] ?? 0)),
       (p) => echt(fall, 'rtx-5070', p.chip))
   })
 

@@ -79,7 +79,8 @@ describe('Prozessor', () => {
 
   test('0 Watt heißt unbekannt, der Chip führt in die FPS-Tabellen', () => {
     expect(daten('cpu', cpu('AMD Ryzen 5 5600'))).toMatchObject({ chip: 'ryzen-5-5600', sockel: 'AM4', ramTypen: ['DDR4'], tdpW: 65, maxW: null, kerne: 6 })
-    expect(daten('cpu', cpu('AMD Ryzen 5 5600G'))).toMatchObject({ chip: null })
+    expect(daten('cpu', cpu('AMD Ryzen 5 5600G'))).toMatchObject({ chip: 'ryzen-5-5600g' })
+    expect(daten('cpu', cpu('AMD Ryzen 5 5600GT'))).toMatchObject({ chip: null })
   })
 
   test('ob ein Kühler beiliegt, steht nur bei Tray-Ware fest', () => {

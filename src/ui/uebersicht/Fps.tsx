@@ -23,6 +23,11 @@ const GRUND: Record<KeineSchaetzung['grund'], string> = {
   prozessor: 'Keine Schätzung. Es fehlt ein Prozessor, zu dem wir Messwerte haben.',
 }
 
+const warumNicht = (s: KeineSchaetzung) =>
+  s.grund === 'prozessor' && s.hoechstens !== null
+    ? `Die Grafikkarte schafft bis zu etwa ${s.hoechstens} FPS. Weniger kann es trotzdem werden: Es fehlt ein Prozessor, zu dem wir Messwerte haben.`
+    : GRUND[s.grund]
+
 /** Ohne `onChange` nur zum Ansehen */
 export function Fps({ ergebnisse, gaming, onChange }: { ergebnisse: SpielErgebnis[]; gaming: Gaming | null; onChange?: (g: Gaming | null) => void }) {
   return (
@@ -96,7 +101,7 @@ function Balken({ ergebnisse, gaming }: { ergebnisse: SpielErgebnis[]; gaming: G
           return (
             <li key={spiel}>
               <h3>{info.name} <small>{info.stufen[gaming.grafik]}</small></h3>
-              {s.art === 'keine' ? <p>{GRUND[s.grund]}</p> : (
+              {s.art === 'keine' ? <p>{warumNicht(s)}</p> : (
                 <>
                   <p className="bereich">{s.von} bis {s.bis} FPS</p>
                   <div className={`balken ${s.art}`} aria-hidden="true">

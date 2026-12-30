@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { OPENDB, ausDatenbank } from '../datenbank'
-import { leseLink } from '../eigen'
+import { leseLink, mitChip } from '../eigen'
 import { freieId, gamingSchema, kategorieSchema, leeresProdukt, produktSchema, webadresse, type Kategorie, type Position, type Produkt, type Setup } from '../modell'
 
 /**
@@ -87,8 +87,9 @@ export function ausText(text: string): Setup | null {
   }
   const positionen: Position[] = []
   for (const { k, n = 1, h, p, e } of g.teile) {
-    const produkt = e && produktAus(k, e)
-    if (produkt === null) return null
+    const gelesen = e && produktAus(k, e)
+    if (gelesen === null) return null
+    const produkt = gelesen && mitChip(gelesen)
     positionen.push({
       id: freieId(k, positionen.map((x) => x.id)),
       kategorie: k,

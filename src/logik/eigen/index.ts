@@ -1,6 +1,8 @@
 import { leeresProdukt, leseEuro, produktSchema, webadresse, type Kategorie, type Preis, type Produkt } from '../modell'
+import { mitChip } from './chip'
 import { ECKDATEN } from './eckdaten'
 
+export { mitChip, mitChips } from './chip'
 export { ECKDATEN, type Eckdatum } from './eckdaten'
 
 /** Ein selbst eingetragenes Teil, so wie es im Formular steht: alles Text, alles darf leer sein. */
@@ -63,7 +65,7 @@ export function eigenesProdukt(e: EigeneEingabe, katalog: Produkt[], heute: stri
   const gleicherChip = katalog.find((p) => p.kategorie === e.kategorie && 'chip' in p.daten && p.daten.chip === neuerChip)?.daten as Record<string, unknown> | undefined
   const vomChip = (neuerChip === undefined ? [] : (VOM_CHIP[e.kategorie] ?? [])).map((feld) => [feld, gleicherChip?.[feld] ?? null])
   const neu = Object.fromEntries([...vomChip, ...angaben])
-  if (!vorher) return { produkt: produktSchema.parse({ ...leeresProdukt(e.kategorie, name, neu), preis }) }
+  if (!vorher) return { produkt: mitChip(produktSchema.parse({ ...leeresProdukt(e.kategorie, name, neu), preis })) }
 
   // Was der Nutzer selbst geändert hat, stammt nicht mehr aus der Quelle.
   const quellen = vorher.quellen.map((q) => ({ ...q, felder: q.felder.filter((f) => !(f in neu)) })).filter((q) => q.felder.length > 0)
