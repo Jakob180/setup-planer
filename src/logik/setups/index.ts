@@ -17,6 +17,9 @@ export const offenes = (s: Sammlung): Setup => s.plaene.find((p) => p.id === s.a
 /** Leer und nie umbenannt. So ein Plan darf still verschwinden, sobald es einen anderen gibt. */
 export const unberuehrt = (p: Setup) => p.positionen.length === 0 && p.budgetCent === null && p.gaming === null && /^Mein Plan( \d+)?$/.test(p.name)
 
+/** Noch gar nichts eingetragen, weder geplant noch beim jetzigen Setup */
+export const istLeer = (s: Sammlung) => s.plaene.every(unberuehrt) && s.bestand.positionen.length === 0
+
 /** "Büro", "Büro 2", "Büro 3" … der erste Name, den es noch nicht gibt */
 function freierName(name: string, vergeben: string[]): string {
   if (!vergeben.includes(name)) return name

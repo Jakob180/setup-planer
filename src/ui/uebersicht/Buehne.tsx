@@ -68,7 +68,7 @@ function Gezeigt({ setup, id, mitPreis }: { setup: Setup; id: string | null; mit
   )
 }
 
-function zeichenpositionen(setup: Setup): Zeichenposition[] {
+export function zeichenpositionen(setup: Setup): Zeichenposition[] {
   const nr = nummern(setup)
   return setup.positionen.flatMap((p) => {
     const produkt = produktVon(p, welt)

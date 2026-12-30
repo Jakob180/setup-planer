@@ -115,7 +115,12 @@ export function useZustand() {
       return geplant
     },
 
-    planeBeispiel: (antworten: Antworten) => plane(antworten, [], 'Das ist ein Beispiel. Tausch aus, was dir nicht gefällt.'),
+    /** Von der Startseite aus kann schon ein Plan offen sein. Der bleibt, das Beispiel kommt als neuer dazu. */
+    planeBeispiel(antworten: Antworten) {
+      if (plan.positionen.length === 0) return plane(antworten, [], 'Das ist ein Beispiel. Tausch aus, was dir nicht gefällt.')
+      const platz = legeAn(stand)
+      return plane(antworten, [], `„${offenes(platz).name}“ ist angelegt, „${plan.name}“ ist geblieben, wie es war.`, platz)
+    },
 
     /** Streichung oder höheres Budget übernehmen. Der Assistent zeigt danach dieselben Antworten. */
     uebernimm(antworten: Antworten) {

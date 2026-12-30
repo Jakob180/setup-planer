@@ -89,7 +89,8 @@ function Einstellungen({ gaming, onChange }: { gaming: Gaming | null; onChange: 
   )
 }
 
-function Balken({ ergebnisse, gaming }: { ergebnisse: SpielErgebnis[]; gaming: Gaming }) {
+/** `knapp`: nur die Werte, ohne Satz dazu */
+export function Balken({ ergebnisse, gaming, knapp = false }: { ergebnisse: SpielErgebnis[]; gaming: Gaming; knapp?: boolean }) {
   const skala = Math.max(gaming.zielFps * 1.25, ...ergebnisse.map((e) => (e.schaetzung.art === 'keine' ? 0 : e.schaetzung.bis)))
   const prozent = (x: number) => `${(x / skala) * 100}%`
   return (
@@ -108,7 +109,7 @@ function Balken({ ergebnisse, gaming }: { ergebnisse: SpielErgebnis[]; gaming: G
                     <span style={{ left: prozent(s.von), width: prozent(s.bis - s.von) }} />
                     <i style={{ left: prozent(gaming.zielFps) }} />
                   </div>
-                  <p>{ziel && ZIEL[ziel]} {ART[s.art]}{BREMSE[s.begrenztDurch]}</p>
+                  {!knapp && <p>{ziel && ZIEL[ziel]} {ART[s.art]}{BREMSE[s.begrenztDurch]}</p>}
                 </>
               )}
             </li>

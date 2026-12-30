@@ -8,6 +8,7 @@ import { useRoute, zerlege } from './route'
 import { Geteilt } from './setups/Geteilt'
 import { Setups } from './setups/Setups'
 import { Vergleich } from './setups/Vergleich'
+import { Start } from './start/Start'
 import { Bestand } from './uebersicht/Bestand'
 import { Plan } from './uebersicht/Plan'
 import { Upgrade } from './uebersicht/Upgrade'
@@ -26,7 +27,7 @@ export function App() {
   // Beim Seitenwechsel nach oben und die Überschrift ansagen, wie es ein normaler Seitenaufruf täte.
   useEffect(() => {
     const h1 = inhalt.current?.querySelector('h1')
-    document.title = h1 && seite ? `${h1.textContent} – Setup-Planer` : 'Setup-Planer'
+    document.title = h1 && seite && seite !== 'start' ? `${h1.textContent} – Setup-Planer` : 'Setup-Planer'
     if (erste.current) {
       erste.current = false
       return
@@ -46,6 +47,7 @@ export function App() {
     '': plan,
     // So hieß die Seite früher, gespeicherte Links sollen weiter gehen.
     ergebnis: plan,
+    start: () => <Start zustand={zustand} />,
     jetzt: () => <Bestand zustand={zustand} />,
     upgrade: () => <Upgrade zustand={zustand} />,
     setups: () => <Setups zustand={zustand} />,
@@ -77,7 +79,7 @@ export function App() {
 }
 
 /** Hier läge die letzte Meldung nur im Weg. Zurück im Plan steht sie wieder da. */
-const OHNE_MELDUNG = ['assistent', 'vergleich']
+const OHNE_MELDUNG = ['start', 'assistent', 'vergleich']
 /** Seiten ohne eigenen Menüpunkt und der, zu dem sie gehören */
 const GEHOERT_ZU: Record<string, string> = { ergebnis: '', vergleich: 'setups', upgrade: 'jetzt' }
 const MENUE = [['', 'Plan'], ['jetzt', 'Jetziges Setup'], ['setups', 'Setups'], ['assistent', 'Assistent']] as const
@@ -85,8 +87,8 @@ const MENUE = [['', 'Plan'], ['jetzt', 'Jetziges Setup'], ['setups', 'Setups'], 
 function Kopf({ zustand, seite }: { zustand: Zustand; seite: string }) {
   const namen = { auto: 'Auto', hell: 'Hell', dunkel: 'Dunkel' }
   return (
-    <header>
-      <a className="marke" href="#/">Setup-Planer</a>
+    <header className={seite === 'start' ? 'abend' : undefined}>
+      <a className="marke" href="#/start">Setup-Planer</a>
       <nav aria-label="Hauptmenü">
         {MENUE.map(([pfad, name]) => <a key={pfad} href={`#/${pfad}`} aria-current={pfad === seite ? 'page' : pfad === GEHOERT_ZU[seite] ? 'true' : undefined}>{name}</a>)}
       </nav>

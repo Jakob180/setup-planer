@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { KATEGORIEN, type Kategorie } from '../logik/modell'
+import { istLeer, type Sammlung } from '../logik/setups'
 
 /** Adressen hinter dem #: GitHub Pages kennt keine Unterseiten, so funktioniert trotzdem jeder Link. */
 const pfadIn = (url: string) => (url.split('#')[1] ?? '').replace(/^\//, '')
@@ -26,6 +27,9 @@ export function useRoute(): string[] {
 export const geheZu = (pfad: string) => {
   window.location.hash = `#/${pfad}`
 }
+
+/** Neue Besucher sehen zuerst die Startseite. Wer schon etwas geplant hat oder einem Link folgt, wird nicht aufgehalten. */
+export const zurStartseite = (hash: string, sammlung: Sammlung) => hash === '' && istLeer(sammlung)
 
 export type AuswahlAdresse = { kategorie: Kategorie; platz: string | undefined }
 

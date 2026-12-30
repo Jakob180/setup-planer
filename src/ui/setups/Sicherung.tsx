@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react'
-import { ersetzeDurch, liesSicherung, machSicherung, nimmDazu, unberuehrt, type Sicherung as Datei } from '../../logik/setups'
+import { ersetzeDurch, istLeer, liesSicherung, machSicherung, nimmDazu, type Sicherung as Datei } from '../../logik/setups'
 import { datum, heute } from '../format'
 import { welt, type Zustand } from '../zustand'
 
@@ -18,7 +18,7 @@ export function Sicherung({ zustand }: { zustand: Zustand }) {
   const { sammlung } = zustand
   const [gelesen, setzeGelesen] = useState<Datei | null>(null)
   const [fehler, setzeFehler] = useState(false)
-  const nichtsDa = sammlung.plaene.every(unberuehrt) && sammlung.bestand.positionen.length === 0
+  const nichtsDa = istLeer(sammlung)
 
   function ersetze(datei: Datei) {
     zustand.aendereAlle(ersetzeDurch(datei), { text: `Die Sicherung vom ${datum(datei.erstellt)} ist geladen.`, fokus: 'titel' })

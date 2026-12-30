@@ -80,8 +80,8 @@ const VORGEZEICHNET: Kategorie[] = [...PC_TEILE, 'monitor', 'tastatur', 'maus', 
 
 const NICHTS: ReadonlySet<string> = new Set()
 
-/** Ohne `onWahl` nur zum Ansehen, dann fehlen auch die Plus auf leeren Plätzen. */
-export function Zeichnung({ positionen, onWahl, lauf, gezeigt = null, anders = NICHTS }: { positionen: Position[]; onWahl?: BeiWahl; lauf: Betrieb; gezeigt?: string | null; anders?: ReadonlySet<string> }) {
+/** Ohne `onWahl` nur zum Ansehen, dann fehlen auch die Plus auf leeren Plätzen. Mit `nurPc` bleibt der Schreibtisch weg. */
+export function Zeichnung({ positionen, onWahl, lauf, gezeigt = null, anders = NICHTS, nurPc = false }: { positionen: Position[]; onWahl?: BeiWahl; lauf: Betrieb; gezeigt?: string | null; anders?: ReadonlySet<string>; nurPc?: boolean }) {
   const namen = positionen
     .filter((p) => p.produkt.kategorie === 'monitor' || (GEZEICHNET.includes(p.produkt.kategorie) && suche(positionen, p.produkt.kategorie) === p))
     .toSorted((a, b) => a.nr - b.nr).map((p) => `${p.nr} ${p.produkt.modell}`).join(', ')
@@ -93,7 +93,7 @@ export function Zeichnung({ positionen, onWahl, lauf, gezeigt = null, anders = N
   return (
     <LageKontext value={{ onWahl, lauf, gezeigt, anders }}>
       <div className={['zeichnung', !onWahl && 'fest', imBild && 'zeigt'].filter(Boolean).join(' ')} role="img" aria-label={namen ? `Aufbauzeichnung mit Positionsnummern: ${namen}` : 'Leere Aufbauzeichnung mit Schreibtisch und PC'}>
-        <Tisch positionen={positionen} ohnePc={ohnePc} />
+        {!nurPc && <Tisch positionen={positionen} ohnePc={ohnePc} />}
         {!ohnePc && <Gehaeuse positionen={positionen} />}
       </div>
     </LageKontext>
@@ -264,7 +264,7 @@ function Tisch({ positionen, ohnePc }: { positionen: Position[]; ohnePc: boolean
   const breite = Math.max(x - 36, 640, tasten + 516, (tisch?.produkt.daten.breiteCm ?? 0) * 10)
 
   return (
-    <svg viewBox={`-60 ${-hoechster - 30} ${breite + 120} ${hoechster + TIEFE + 110}`} style={{ flexGrow: breite + 120 }} aria-hidden="true">
+    <svg viewBox={`-60 ${-hoechster - 30} ${breite + 120} ${hoechster + TIEFE + 110}`} style={{ flexGrow: breite + 120 }} preserveAspectRatio="xMidYMax" aria-hidden="true">
       <path className="platte" d={`M0 0H${breite}L${breite + 40} ${TIEFE}H-40Z`} />
       <path d={`M-40 ${TIEFE}v26H${breite + 40}v-26M0 ${TIEFE + 26}v36M${breite} ${TIEFE + 26}v36`} className="ruhig" />
       {tisch && <Nummer p={tisch} k="tisch" bei={[breite - 60, TIEFE + 6]} r={34} />}
@@ -335,7 +335,7 @@ function Gehaeuse({ positionen }: { positionen: Position[] }) {
   const spalte = breite + 80
 
   return (
-    <svg viewBox={`-14 -34 ${breite + 142} ${hoehe + 82}`} style={{ flexGrow: (breite + 142) * GROESSER }} aria-hidden="true">
+    <svg viewBox={`-14 -34 ${breite + 142} ${hoehe + 82}`} style={{ flexGrow: (breite + 142) * GROESSER }} preserveAspectRatio="xMidYMax" aria-hidden="true">
       <Teil p={t.gehaeuse} k="gehaeuse">
         <rect pathLength={1} width={breite} height={hoehe} rx={10} className="flaeche" />
         <path pathLength={1} d={`M20 ${hoehe}v16h46v-16M${breite - 66} ${hoehe}v16h46v-16`} />

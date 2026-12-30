@@ -7,6 +7,8 @@ Netzwerk, NAS, Tasche, Kabel und Zubehör, mit Preisen in Euro für Österreich.
 
 Stand: Alle fünf geplanten Phasen sind fertig.
 
+- **Startseite:** zeigt mit echten Beispielen zum Ausprobieren, was der Planer kann. Wer noch nichts geplant hat,
+  landet zuerst dort, alle anderen gleich bei ihrem Plan
 - **Plan:** jedes Teil selbst wählen oder tauschen. Preis, Kompatibilität und FPS rechnen sofort mit
 - **Bühne:** die Zeichnung deines Setups zeigt jede Änderung schon vor dem Klick, mit Preis und geschätzten FPS. Passt etwas
   nicht zusammen, meldet der Bildschirm „Kein Signal“. Am Budget kann man ziehen
