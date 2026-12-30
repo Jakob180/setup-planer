@@ -1,5 +1,5 @@
 import { fpsTabellen } from '../fps-daten'
-import { katalog } from '../katalog'
+import { PREISSTAND, katalog } from '../katalog'
 import { OPENDB } from '../logik/datenbank'
 import { AUFLOESUNG_NAMEN, KATEGORIEN, KATEGORIE_NAMEN, euro, zahl } from '../logik/modell'
 import { FELD_NAMEN, datum, titelVon } from './format'
@@ -16,7 +16,10 @@ export function Quellen() {
 
       <h2>Unser Katalog</h2>
       <p>
-        {katalog.length} Produkte, aus denen auch der Assistent auswählt. Preise und technische Daten stammen von der Produktseite im jeweiligen Shop und tragen das Datum, an dem wir sie abgelesen haben. Was dort nicht stand, bleibt leer und gilt bei der Prüfung als „nicht prüfbar“.
+        {katalog.length} Produkte, aus denen auch der Assistent auswählt. Die technischen Daten haben wir von der Produktseite im jeweiligen Shop abgelesen. Was dort nicht stand, bleibt leer und gilt bei der Prüfung als „nicht prüfbar“.
+      </p>
+      <p>
+        Die Preise holt ein Programm einmal am Tag von denselben Seiten, zuletzt am {datum(PREISSTAND)}. Es ist der Preis in diesem einen Shop, anderswo kann es billiger sein. Springt ein Preis stark, übernehmen wir ihn erst, wenn er am nächsten Tag noch gilt.
       </p>
       {KATEGORIEN.map((k) => (
         <details key={k}>

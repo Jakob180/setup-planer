@@ -2,13 +2,23 @@
 
 Regel Nummer eins: **Nichts erfinden.** Was die Quelle nicht nennt, bleibt `null`.
 
-## Preis aktualisieren
-1. Datei der Kategorie öffnen, zum Beispiel `daten/produkte/grafikkarte.json`
-2. Die Seite unter `preis.url` im Browser öffnen und den Preis ablesen
-3. `cent` (552,00 € sind `55200`), `datum` und `lieferbar` ändern
-4. `npm run pruefen`, dann committen und pushen. GitHub veröffentlicht automatisch
+## Preise
+Die Preise der Katalogprodukte holt GitHub jeden Tag selbst (`.github/workflows/preise.yml`) und veröffentlicht die Seite
+danach neu. Sie stehen in `daten/preise.json`. Diese Datei nie von Hand ändern, der nächste Lauf überschreibt sie.
 
-Nach 30 Tagen zeigt die Seite beim Produkt einen Hinweis.
+- **Wie:** `werkzeuge/preise` ruft jede Adresse unter `preis.url` einmal auf, mit drei Sekunden Pause, und liest die Angaben,
+  die der Shop dort für Suchmaschinen hinterlegt (schema.org). Was `robots.txt` sperrt, wird nicht abgerufen
+- **Sprünge:** Ändert sich ein Preis um mehr als das 1,4-Fache, gilt er erst, wenn er am nächsten Tag noch so dasteht. Bis
+  dahin zeigt die Seite den alten mit einem Hinweis
+- **Produkt weg oder ausverkauft:** Der alte Preis bleibt mit seinem Datum stehen, das Teil gilt als nicht lieferbar, und der
+  Assistent schlägt es nicht mehr vor
+- **Shop sperrt uns:** Bei 403 oder 429 ist für diesen Tag Schluss. Klappen bei einem Shop mehr als 30 Prozent nicht, bleibt
+  dort alles beim Alten, und der Lauf wird rot. GitHub schickt dann eine E-Mail
+- **Sofort holen:** auf GitHub unter Actions „Preise holen“ starten, oder `npm run preise`
+- **Abschalten:** auf GitHub unter Actions „Preise holen“ deaktivieren
+
+Der Preis in `daten/produkte/` ist nur der Startwert. Ist sein `datum` jünger als das in `preise.json`, gewinnt er. Die Tests
+rechnen immer mit ihm, damit sie nicht jeden Tag anders ausgehen. Älter als 30 Tage gibt es auf der Seite einen Hinweis.
 
 ## Produkt hinzufügen
 1. Einen vorhandenen Eintrag derselben Kategorie kopieren und die `id` ändern
@@ -57,7 +67,6 @@ Unmögliche Maße, `0` und „None“ gelten als unbekannt. Widersprechen sich z
 leer. Ganz draußen bleiben externe und Notebook-Festplatten, Notebook- und Server-RAM, Server-Windows und alles vor DDR3. Die Regeln stehen in
 `werkzeuge/opendb/uebersetze.ts`, die Beispiele dazu in `tests/opendb.test.ts`.
 
-## Später: automatische Preise
-Alle Preise laufen über die Schnittstelle `Preisquelle` in `src/logik/preise`. Eine offizielle Shop-API kommt als
-zweite Umsetzung dazu. Weil die Seite keinen Server hat, soll eine geplante GitHub Action die Preise holen und die
-JSON-Dateien aktualisieren. So landet kein Schlüssel im Browser.
+## Später: Preise aus mehreren Shops
+Alle Preise laufen über `src/logik/preise`. Eine offizielle Schnittstelle, zum Beispiel von Geizhals, würde ebenfalls
+`daten/preise.json` schreiben. Der Schlüssel dafür gehört in die Secrets auf GitHub und nie in den Browser.

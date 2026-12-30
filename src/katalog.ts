@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import { produktSchema, type Produkt } from './logik/modell'
+import { auffaelligePreise, mitTagespreisen, tagespreiseSchema } from './logik/preise'
 
+import tagespreisDaten from '../daten/preise.json'
 import betriebssystem from '../daten/produkte/betriebssystem.json'
 import cpu from '../daten/produkte/cpu.json'
 import festplatte from '../daten/produkte/festplatte.json'
@@ -28,8 +30,13 @@ import tisch from '../daten/produkte/tisch.json'
 import webcam from '../daten/produkte/webcam.json'
 import zubehoer from '../daten/produkte/zubehoer.json'
 
-export const katalog: Produkt[] = z.array(produktSchema).parse([
+const tagespreise = tagespreiseSchema.parse(tagespreisDaten)
+/** An diesem Tag wurden die Preise zuletzt automatisch abgerufen. */
+export const PREISSTAND = tagespreise.stand
+export const auffaellig = auffaelligePreise(tagespreise)
+
+export const katalog: Produkt[] = mitTagespreisen(z.array(produktSchema).parse([
   ...cpu, ...kuehler, ...mainboard, ...ram, ...grafikkarte, ...ssd, ...netzteil, ...gehaeuse, ...laptop,
   ...monitor, ...tastatur, ...maus, ...headset, ...lautsprecher, ...mikrofon, ...webcam, ...betriebssystem,
   ...tisch, ...stuhl, ...licht, ...netzwerk, ...nas, ...festplatte, ...tasche, ...kabel, ...zubehoer,
-])
+]), tagespreise)

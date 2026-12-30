@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
+import { auffaellig } from '../../katalog'
 import { kurzdaten } from '../../logik/auswahl'
 import { entferne, fehlt, fixiere, folgtBestand, setzeMenge, setzePreis, setzePrivat, setzeStatus } from '../../logik/bauen'
 import { OPENDB, ausDatenbank } from '../../logik/datenbank'
@@ -166,13 +167,16 @@ function Zeile({ zustand, art, position, nr, hinweise, letzte, zusatz }: {
   )
 }
 
-export function Shop({ produkt: { preis }, fremd = false }: { produkt: Produkt; fremd?: boolean }) {
+export function Shop({ produkt: { id, preis }, fremd = false }: { produkt: Produkt; fremd?: boolean }) {
   if (!preis) return null
+  const neuerPreis = auffaellig.get(id)
   return (
     <>
       <p className="leise">
         {preis.url ? <a href={preis.url} target="_blank" rel="noreferrer">Bei {preis.haendler ?? 'deinem Shop'} ansehen</a> : fremd ? 'Preis selbst eingetragen' : 'Dein eingetragener Preis'}, {preis.url ? 'Preis vom' : 'vom'} {datum(preis.datum)}
       </p>
+      {preis.lieferbar === false && <p className="meldung warnung">War zuletzt nicht lieferbar.</p>}
+      {neuerPreis !== undefined && neuerPreis !== preis.cent && <p className="meldung warnung">Im Shop steht gerade ein ganz anderer Preis: {euro(neuerPreis)}. Wir übernehmen ihn, wenn er morgen noch gilt. Schau vor dem Kauf im Shop nach.</p>}
       {preisVeraltet(preis, heute()) && <p className="meldung warnung">Der Preis ist älter als 30 Tage. Schau vor dem Kauf im Shop nach.</p>}
     </>
   )

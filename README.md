@@ -21,7 +21,7 @@ Stand: Alle fünf geplanten Phasen sind fertig.
 - **Assistent:** ein paar Fragen beantworten, dann füllt er den Plan passend zum Budget. Er kennt Gaming, Office, Schule
   und Uni, Programmieren, Video und Foto, Streaming sowie Server und NAS
 
-146 Produkte haben wir selbst geprüft, mit Preis und Quelle. Nur aus ihnen wählt der Assistent. Alle anderen stammen aus
+146 Produkte haben wir selbst geprüft, mit Quelle und einem Preis, der sich täglich aktualisiert. Nur aus ihnen wählt der Assistent. Alle anderen stammen aus
 der freien Datenbank [BuildCores OpenDB](https://github.com/buildcores/buildcores-open-db) und haben keinen Preis, den
 trägt man selbst ein.
 

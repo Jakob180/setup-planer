@@ -1,0 +1,44 @@
+name: Preise holen
+on:
+  schedule:
+    # Uhrzeit in UTC, in Österreich also 5:23 oder 6:23 Uhr
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: preise
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - id: preise
+        run: npm run preise
+      - run: npx vitest run tests/preisabruf.test.ts
+      - name: Speichern und veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- daten/preise.json; then echo "Nichts Neues"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Preise vom $(TZ=Europe/Vienna date +%d.%m.%Y)" -- daten/preise.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Ein Push aus einem Workflow startet keinen anderen, deshalb hier von Hand.
+          gh workflow run pages.yml --ref main
+      - name: Ein Shop hat nicht geantwortet
+        if: steps.preise.outputs.kaputt != ''
+        env:
+          KAPUTT: ${{ steps.preise.outputs.kaputt }}
+        run: |
+          echo "::error::Zu viele Fehler bei $KAPUTT. Dort gelten die alten Preise weiter, Einzelheiten im Schritt davor."
+          exit 1
