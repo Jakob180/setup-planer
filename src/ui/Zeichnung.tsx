@@ -109,6 +109,13 @@ const TIEFE = 190
 /** Laptops haben Bildschirme im Verhältnis 16:10, Monitore 16:9. Daraus folgen Breite und Höhe. */
 const masse = (zoll: number, [b, h]: Punkt): Punkt => [(zoll * ZOLL_MM * b) / Math.hypot(b, h), (zoll * ZOLL_MM * h) / Math.hypot(b, h)]
 
+/** Wie das Licht vom Bildschirm ausläuft. Viele blasse Flächen übereinander, denn ein Weichzeichner wäre auf schwachen Geräten langsam. */
+const SCHEIN = Array.from({ length: 20 }, (_, i) => ({ rand: 3 * (i + 1) + 0.15 * (i + 1) ** 2, staerke: 0.055 * (1 - i / 20) }))
+
+function Schein({ x, y, breite, hoehe }: { x: number; y: number; breite: number; hoehe: number }) {
+  return <g className="schein">{SCHEIN.map(({ rand: r, staerke }) => <rect key={r} x={x - r} y={y - r} width={breite + 2 * r} height={hoehe + 2 * r} rx={8 + r} fillOpacity={staerke} />)}</g>
+}
+
 function Tisch({ positionen, ohnePc }: { positionen: Position[]; ohnePc: boolean }) {
   const { lauf } = useLage()
   const da = positionen.filter((p) => p.produkt.kategorie === 'monitor')
@@ -127,13 +134,15 @@ function Tisch({ positionen, ohnePc }: { positionen: Position[]; ohnePc: boolean
   if (laptop) {
     const [breite, hoehe] = masse(laptop.produkt.daten.zoll ?? 15.6, [16, 10])
     hoechster = Math.max(hoechster, hoehe)
+    const bild = lauf.pc === null ? lauf.bild : { art: 'muster' as const, zweck: null }
     teile.push(
       <g key="laptop">
+        {bild && <Schein x={x} y={40 - hoehe} breite={breite} hoehe={hoehe} />}
         <Teil p={laptop} k="laptop">
           <rect pathLength={1} x={x} y={40 - hoehe} width={breite} height={hoehe} rx={8} className="flaeche" />
           <path pathLength={1} d={`M${x} 40h${breite}l26 88h${-breite - 52}z`} className="flaeche" />
           <path pathLength={1} d={`M${x + 12} 62h${breite - 24}M${x + 6} 84h${breite - 12}`} className="duenn" />
-          <Schirm x={x + 12} y={52 - hoehe} breite={breite - 24} hoehe={hoehe - 24} bild={lauf.pc === null ? lauf.bild : { art: 'muster', zweck: null }} />
+          <Schirm x={x + 12} y={52 - hoehe} breite={breite - 24} hoehe={hoehe - 24} bild={bild} />
         </Teil>
         <Nummer p={laptop} k="laptop" bei={[x + breite / 2, 84]} r={34} />
       </g>,
@@ -163,6 +172,7 @@ function Tisch({ positionen, ohnePc }: { positionen: Position[]; ohnePc: boolean
       const links = x
       teile.push(
         <g key={`${p?.id}-${i}`}>
+          {p && lauf.monitor && lauf.bild && <Schein x={links} y={-FUSS - hoehe} breite={breite} hoehe={hoehe} />}
           <Teil p={p} k="monitor">
             <rect pathLength={1} x={links} y={-FUSS - hoehe} width={breite} height={hoehe} rx={8} className="flaeche" />
             <path pathLength={1} d={`M${links + breite / 2 - 26} ${-FUSS}v${FUSS + 24}h52v${-FUSS - 24}M${links + breite / 2 - 120} 24h240`} />

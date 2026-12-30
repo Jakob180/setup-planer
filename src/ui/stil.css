@@ -1,30 +1,31 @@
 /*
- * Lötstopplack und Bestückungsdruck: Hell ist das Datenblatt, Dunkel die Platine selbst.
- * Farben stehen nur hier. light-dark() folgt dem Gerät oder der Wahl im Kopf (data-thema).
- * Die Bühne ist immer dunkel. Sie steht mit dabei, weil sich die Farben dort neu ausrechnen müssen.
+ * Ein Zimmer am Abend: Pflaume an der Wand, Holz am Tisch, warmes Lampenlicht, und der Bildschirm leuchtet.
+ * Farben stehen nur hier und bei der Zeichnung. light-dark() folgt dem Gerät oder der Wahl im Kopf (data-thema).
+ * Auf der Bühne ist immer Abend. Sie steht mit dabei, weil sich die Farben dort neu ausrechnen müssen.
+ * tests/farben.test.ts prüft, dass alles lesbar bleibt.
  */
 :root { color-scheme: light dark; }
 .buehne { color-scheme: dark; }
 :root, .buehne {
-  --grund: light-dark(#edf2ee, #0d3b2d);
-  --flaeche: light-dark(#ffffff, #124a39);
-  --tinte: light-dark(#12332a, #f1f7f3);
-  --leise: light-dark(#4a6259, #b4cec2);
-  --linie: light-dark(#b9c9c0, #2f6b56);
-  --rand: light-dark(#6d857a, #7fa896);
-  --gruen: light-dark(#0e5c43, #ffffff);
-  --auf-gruen: light-dark(#ffffff, #0d3b2d);
-  --zart: light-dark(#dbe9e1, #1b5a46);
-  --gold: light-dark(#0e5c43, #e3be6b);
-  --auf-gold: light-dark(#ffffff, #0d3b2d);
-  --fehler: light-dark(#b3261e, #ffb3ab);
-  --fehler-grund: light-dark(#fbe6e4, #5a1f1b);
-  --warnung: light-dark(#5e4300, #ffd866);
-  --warnung-grund: light-dark(#ffe9a8, #4a3f12);
+  --grund: light-dark(#f1e6f1, #261229);
+  --flaeche: light-dark(#fffaff, #3a1f3e);
+  --tinte: light-dark(#351638, #fbf0f8);
+  --leise: light-dark(#6b4a6e, #d3b7d0);
+  --linie: light-dark(#dcc6dc, #553358);
+  --rand: light-dark(#94729a, #a980aa);
+  --zart: light-dark(#e7d3e7, #4c2b50);
+  --akzent: light-dark(#8a1f6b, #ffb84d);
+  --auf-akzent: light-dark(#ffffff, #2f1330);
+  --fehler: light-dark(#a8182f, #ffb3b3);
+  --fehler-grund: light-dark(#ffe1e3, #6a1a2b);
+  --warnung: light-dark(#6a3d00, #ffd98a);
+  --warnung-grund: light-dark(#ffe3b0, #5a3a12);
 }
 :root {
-  --schrift: 'Barlow', system-ui, sans-serif;
-  --titel: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+  --nummer: #ffb84d;
+  --auf-nummer: #2f1330;
+  --schrift: 'Figtree', system-ui, sans-serif;
+  --titel: 'Gabarito', 'Figtree', system-ui, sans-serif;
   font: 400 1.0625rem/1.5 var(--schrift);
 }
 :root[data-thema='hell'] { color-scheme: light; }
@@ -44,16 +45,16 @@ h3 { font-size: 1.1875rem; line-height: 1.25; }
 :is(h1, h2):focus { outline: none; }
 h2[tabindex] { scroll-margin: 1.5rem; }
 p, ul, ol { margin: 0; }
-a { color: var(--gruen); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a { color: var(--akzent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 small { font-size: 0.9375rem; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; border-radius: 3px; }
 main:focus, [data-platz]:focus { outline: none; }
 
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .leise { color: var(--leise); }
 .fehler-text { color: var(--fehler); }
-.sprung { position: absolute; left: 1rem; top: -4rem; z-index: 3; padding: 0.75rem 1rem; background: var(--gruen); color: var(--auf-gruen); }
+.sprung { position: absolute; left: 1rem; top: -4rem; z-index: 3; padding: 0.75rem 1rem; background: var(--akzent); color: var(--auf-akzent); }
 .sprung:focus { top: 0.5rem; }
 
 /* ---------- Rahmen ---------- */
@@ -62,12 +63,12 @@ header, main, footer { width: 100%; max-width: 96rem; margin-inline: auto; paddi
 header { display: flex; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.75rem; }
 header nav { display: flex; gap: 1.25rem; margin-right: auto; }
 header a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; white-space: nowrap; }
-header nav a:hover { text-decoration: underline; }
-header nav a[aria-current] { box-shadow: inset 0 -3px var(--gold); font-weight: 600; }
+header nav a:not([aria-current]):hover { text-decoration: underline; }
+header nav a[aria-current] { margin-inline: -0.25rem; padding-inline: 1rem; border-radius: 99px; background: var(--akzent); color: var(--auf-akzent); font-weight: 600; }
 .marke { font: 600 1.3125rem/1 var(--titel); color: var(--tinte); white-space: nowrap; }
 .thema select { width: auto; border-color: transparent; background-color: transparent; }
 main { flex: 1; padding-block: clamp(1.5rem, 4vw, 3rem) 4rem; }
-footer { display: grid; gap: 0.5rem; padding-block: 1.5rem 2rem; border-top: 1px solid var(--linie); color: var(--leise); }
+footer { display: grid; gap: 0.5rem; padding-block: 1.5rem 2rem; color: var(--leise); }
 footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; }
 .text, .quellen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 44rem; }
@@ -77,47 +78,47 @@ footer nav a { display: inline-flex; align-items: center; min-height: 2.75rem; c
 
 button, .knopf, input, select, textarea { font: inherit; color: inherit; }
 button, .knopf {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.5rem 1.25rem;
-  border: 1.5px solid var(--gruen); border-radius: 5px; background: transparent; color: var(--gruen);
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.5rem 1.375rem;
+  border: 1.5px solid var(--akzent); border-radius: 99px; background: transparent; color: var(--akzent);
   font-weight: 600; text-decoration: none; cursor: pointer; touch-action: manipulation;
 }
 button:hover, .knopf:hover { background: var(--zart); }
 button:active, .knopf:active { translate: 0 1px; }
-.haupt { background: var(--gruen); color: var(--auf-gruen); }
-.haupt:hover { background: color-mix(in oklab, var(--gruen) 86%, var(--auf-gruen)); }
+.haupt { background: var(--akzent); color: var(--auf-akzent); }
+.haupt:hover { background: color-mix(in oklab, var(--akzent) 86%, var(--auf-akzent)); }
 button:disabled { border-color: var(--linie); color: var(--leise); background: transparent; cursor: not-allowed; }
-.klein { min-height: 2.75rem; padding: 0.375rem 0.875rem; }
+.klein { min-height: 2.75rem; padding: 0.375rem 1.125rem; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.schlicht { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; text-decoration: underline; text-underline-offset: 0.2em; }
+.schlicht { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; border-radius: 4px; text-decoration: underline; text-underline-offset: 0.2em; }
 .schlicht:hover { background: none; text-decoration-thickness: 2px; }
 
 input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']), select, textarea {
-  width: 100%; min-height: 2.875rem; padding: 0.5rem 0.75rem; border: 1.5px solid var(--rand); border-radius: 4px; background-color: var(--flaeche);
+  width: 100%; min-height: 2.875rem; padding: 0.5rem 1rem; border: 1.5px solid var(--rand); border-radius: 14px; background-color: var(--flaeche);
 }
 option { background: var(--flaeche); color: var(--tinte); }
 input::placeholder { color: var(--leise); opacity: 1; }
 input[type='checkbox'], input[type='radio'] {
   display: grid; place-items: center; flex: none; appearance: none; width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0;
-  border: 1.5px solid var(--rand); border-radius: 3px; background: var(--grund); cursor: pointer;
+  border: 1.5px solid var(--rand); border-radius: 6px; background: var(--grund); cursor: pointer;
 }
 input[type='radio'] { border-radius: 50%; }
-input[type='checkbox']:checked { border-color: var(--gold); background: var(--gold); }
-input[type='checkbox']:checked::before { content: ''; width: 0.75rem; height: 0.75rem; background: var(--auf-gold); clip-path: polygon(14% 44%, 0 58%, 40% 96%, 100% 20%, 85% 8%, 39% 67%); }
-input[type='radio']:checked { border-color: var(--gold); }
-input[type='radio']:checked::before { content: ''; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--gold); }
+input[type='checkbox']:checked { border-color: var(--akzent); background: var(--akzent); }
+input[type='checkbox']:checked::before { content: ''; width: 0.75rem; height: 0.75rem; background: var(--auf-akzent); clip-path: polygon(14% 44%, 0 58%, 40% 96%, 100% 20%, 85% 8%, 39% 67%); }
+input[type='radio']:checked { border-color: var(--akzent); }
+input[type='radio']:checked::before { content: ''; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--akzent); }
 @media (forced-colors: active) { input[type='checkbox'], input[type='radio'] { appearance: auto; } }
-input[type='range'] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--gold); cursor: pointer; }
+input[type='range'] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--akzent); cursor: pointer; }
 
 .begriff {
-  display: inline; min-height: 0; padding: 0; border: 0; color: inherit; font: inherit; text-align: left;
+  display: inline; min-height: 0; padding: 0; border: 0; border-radius: 4px; color: inherit; font: inherit; text-align: left;
 }
 .begriff::after {
   content: '?' / ''; display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; margin-left: 0.375rem; border: 1.5px solid var(--rand); border-radius: 50%;
   color: var(--leise); font: 600 0.875rem/1 var(--titel); vertical-align: 0.0625em;
 }
 .begriff:hover { background: none; }
-.begriff:hover::after, .begriff[aria-expanded='true']::after { border-color: var(--gold); background: var(--gold); color: var(--auf-gold); }
-.erklaerung { display: block; max-width: 38rem; margin-block: 0.375rem; padding: 0.625rem 0.875rem; background: var(--zart); font: 400 1rem/1.45 var(--schrift); color: var(--tinte); }
+.begriff:hover::after, .begriff[aria-expanded='true']::after { border-color: var(--akzent); background: var(--akzent); color: var(--auf-akzent); }
+.erklaerung { display: block; max-width: 38rem; margin-block: 0.375rem; padding: 0.75rem 1rem; border-radius: 16px; background: var(--zart); font: 400 1rem/1.45 var(--schrift); color: var(--tinte); }
 .erklaerung[hidden] { display: none; }
 
 details { border-top: 1px solid var(--linie); }
@@ -126,79 +127,102 @@ details:last-of-type { border-bottom: 1px solid var(--linie); }
 summary { padding-block: 0.625rem; font-weight: 600; cursor: pointer; }
 details > :not(summary) { margin-bottom: 1rem; }
 
-.meldung { padding: 0.5rem 0.75rem; border-left: 4px solid; }
+.meldung { padding: 0.5rem 0.875rem; border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 14px; }
 .meldung:is(div) { display: grid; gap: 0.625rem; padding-block: 0.75rem; }
-.meldung:is(button) { justify-content: start; justify-self: start; border-width: 0 0 0 4px; border-radius: 0; text-decoration: underline; text-underline-offset: 0.2em; }
+.meldung:is(button) { justify-content: start; justify-self: start; text-align: left; text-decoration: underline; text-underline-offset: 0.2em; }
 .meldung:is(button):hover { text-decoration-thickness: 2px; }
 .meldung.fehler { background: var(--fehler-grund); color: var(--fehler); }
 .meldung.warnung { background: var(--warnung-grund); color: var(--warnung); }
-.meldung.nicht-pruefbar { border-left-style: dashed; background: var(--zart); }
+.meldung.nicht-pruefbar { border-style: dashed; background: var(--zart); }
 
 /* ---------- Bühne ---------- */
 
-/* Immer die dunkle Platine, auch im hellen Design: Nur im Dunkeln sieht man, dass ein Bildschirm leuchtet. */
+/* Hier ist immer Abend, auch im hellen Design: Nur im Dunkeln sieht man, dass ein Bildschirm leuchtet. */
 .buehne {
-  --brett: #08271d; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start;
-  padding: clamp(1rem, 2vw, 1.75rem); border: 1px solid var(--linie); border-radius: 10px; background: var(--brett); color: var(--tinte);
+  --wand-hell: #763562; --wand: #2f1433; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start;
+  padding: clamp(1rem, 2vw, 1.75rem); border-radius: 28px; color: var(--tinte);
+  background: radial-gradient(32rem 25rem at 38% 8rem, var(--wand-hell), color-mix(in srgb, var(--wand-hell) 60%, var(--wand)) 40%, var(--wand)) var(--wand);
+  /* Das Licht vom Bildschirm endet an der Wand. */
+  overflow: clip;
 }
 .zeichnung { display: flex; align-items: flex-end; gap: clamp(1rem, 2vw, 2rem); }
 .zeichnung svg { flex: 1 1 0; min-width: 0; height: auto; overflow: visible; }
-.zeichnung :is(path, rect, circle) { fill: none; stroke: var(--tinte); stroke-width: 1.5px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.zeichnung .flaeche { fill: var(--flaeche); }
-.zeichnung .platine { fill: var(--brett); stroke: var(--gold); }
-.zeichnung .platte { fill: var(--zart); stroke: var(--rand); }
-.zeichnung :is(.duenn, .ruhig) { stroke: var(--rand); stroke-width: 1px; }
-.zeichnung .kraeftig { stroke-width: 2px; }
+.zeichnung :is(path, rect, circle) { fill: none; stroke: #f0d9ea; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.zeichnung .flaeche { fill: var(--farbe, #f0d9ea); stroke: none; }
+.zeichnung .duenn { stroke: rgb(47 20 51 / 0.45); stroke-width: 1.5px; }
+.zeichnung .platte { fill: #c9763f; stroke: none; }
+.zeichnung .ruhig { fill: #9a562d; stroke: #7c4123; stroke-width: 5px; }
+.zeichnung .platine { fill: #2d5a63; stroke: none; }
 .zeichnung .gestrichelt { stroke-dasharray: 4 4; }
+
+/* Jedes Teil hat seine Farbe. Dunkle Flächen brauchen helle Linien darauf. */
+.strich[data-teil='cpu'] { --farbe: #ffb84d; }
+.strich[data-teil='ram'] { --farbe: #ff7da8; }
+.strich:is([data-teil='ssd'], [data-teil='betriebssystem']) { --farbe: #7fe0cf; }
+.strich:is([data-teil='grafikkarte'], [data-teil='headset']) { --farbe: #ff7a59; }
+.strich:is([data-teil='tastatur'], [data-teil='maus'], [data-teil='laptop']) { --farbe: #fbe9d7; }
+.strich[data-teil='licht'] { --farbe: #ffd48a; }
+.strich:is([data-teil='monitor'], [data-teil='gehaeuse'], [data-teil='webcam']) { --farbe: #1a0a1e; }
+.strich:is([data-teil='netzteil'], [data-teil='lautsprecher'], [data-teil='nas'], [data-teil='netzwerk']) { --farbe: #6a4a70; }
+.zeichnung .strich:where([data-teil='monitor']) > path { stroke: #1a0a1e; stroke-width: 5px; }
+.zeichnung .strich:where([data-teil='headset']) > path:first-child { stroke: #fbe9d7; stroke-width: 5px; }
+.zeichnung .strich:where([data-teil='grafikkarte']) > path { stroke: #ffb39c; }
+.zeichnung .strich:where([data-teil='gehaeuse']) > * { stroke: #b98ab5; }
+.zeichnung .strich:where([data-teil='netzteil'], [data-teil='lautsprecher'], [data-teil='nas'], [data-teil='netzwerk']) > .duenn { stroke: #cfa9cc; }
+.zeichnung .strich:where([data-teil='kuehler']) > path { fill: rgb(240 217 234 / 0.32); stroke-width: 1.5px; }
+
 .zeichnung .mass path { stroke: var(--leise); stroke-width: 1px; }
 .zeichnung .mass text { fill: var(--leise); font-family: var(--schrift); }
-.zeichnung .hinweis { stroke: var(--gold); stroke-width: 1px; }
-.zeichnung .anker { fill: var(--gold); stroke: var(--brett); stroke-width: 1px; }
-.zeichnung .nummer circle { fill: var(--gold); stroke: none; }
-.nummer text { fill: var(--auf-gold); font-family: var(--titel); font-weight: 600; }
-.zeichnung .leer > * { fill: none; stroke: var(--linie); }
-.zeichnung .nummer.plus circle { fill: var(--brett); stroke: var(--rand); }
-.zeichnung .nummer.plus path { stroke: var(--gruen); stroke-width: 2px; }
-.zeichnung .offen .hinweis { stroke: var(--linie); }
-.zeichnung .offen .anker { fill: var(--linie); }
+.zeichnung .hinweis { stroke: var(--nummer); stroke-width: 1px; }
+.zeichnung .anker { fill: var(--nummer); stroke: none; }
+.zeichnung .nummer circle { fill: var(--nummer); stroke: none; }
+.nummer text { fill: var(--auf-nummer); font-family: var(--titel); font-weight: 600; }
+.zeichnung .leer > * { fill: rgb(255 255 255 / 0.05); stroke: var(--rand); stroke-width: 1.5px; }
+.zeichnung .leer:where([data-teil='tastatur'], [data-teil='maus'], [data-teil='betriebssystem']) > * { fill: rgb(47 20 51 / 0.08); stroke: #7c4123; }
+.zeichnung .nummer.plus circle { fill: #3a1a40; stroke: var(--leise); stroke-width: 1.5px; }
+.zeichnung .nummer.plus path { stroke: var(--akzent); }
+.zeichnung .offen .hinweis { stroke: #87608a; }
+.zeichnung .offen .anker { fill: #87608a; }
 
 /* Ein Teil lässt sich überall antippen, nicht nur an seiner Nummer. */
 .zeichnung :is(.strich, .leer, .nummer) { cursor: pointer; }
 .zeichnung :is(.strich, .leer) > * { pointer-events: all; }
 /* Die Riegel allein wären zu schmal zum Treffen. */
-.zeichnung .griff { stroke: none !important; animation: none; }
+.zeichnung .griff { fill: none; stroke: none !important; animation: none; }
 .zeichnung.fest :is(.strich, .leer, .nummer) { cursor: default; }
 .zeichnung.fest .offen { display: none; }
-.zeichnung .plus:hover circle { fill: var(--zart); stroke: var(--gruen); }
-.zeichnung .leer:hover > * { stroke: var(--rand); }
+.zeichnung .plus:hover circle { fill: var(--zart); stroke: var(--akzent); }
+.zeichnung .leer:hover > * { stroke: var(--leise); }
 
 /* Worauf jemand zeigt, tritt hervor. Der Rest tritt zurück. */
 .zeichnung :is(.strich, .nummer, .leitung, .mass, .gestrichelt) { transition: opacity 0.15s; }
 /* Monitore bleiben an: Dort steht ja, was sich durch ein anderes Teil ändert. */
-.zeigt :is(.strich, .nummer, .leitung, .mass, .gestrichelt):not(.gezeigt, [data-teil='monitor']) { opacity: 0.3; }
+.zeigt :is(.strich, .nummer, .leitung, .mass, .gestrichelt):not(.gezeigt, [data-teil='monitor']) { opacity: 0.35; }
 .zeigt .leitung .nummer { opacity: 1; }
-.zeichnung :is(.gezeigt, .anders) > :is(path, rect, circle):not(.lampe) { stroke: var(--gold); stroke-width: 2.5px; }
-.zeichnung .nummer.gezeigt > circle { fill: var(--tinte); stroke: none; }
-.zeichnung .plus.gezeigt > path { stroke: var(--brett); }
+.zeichnung :is(.gezeigt, .anders) > :is(path, rect, circle):not(.lampe, .duenn) { stroke: #ffffff; stroke-width: 3px; }
+.zeichnung .nummer.gezeigt > circle { fill: #ffffff; stroke: none; }
+.zeichnung .plus.gezeigt > path { stroke: var(--wand); }
 
-.zeichnung .stoert.fehler { --stoerung: var(--fehler); }
+.zeichnung .stoert.fehler { --stoerung: #ff5c6c; }
 .zeichnung .stoert.warnung { --stoerung: var(--warnung); }
-.zeichnung .stoert > :is(path, rect, circle, .hinweis) { stroke: var(--stoerung); }
+.zeichnung .stoert > :is(path, rect, circle, .hinweis) { stroke: var(--stoerung); stroke-width: 3px; }
 .zeichnung .stoert > .anker { fill: var(--stoerung); }
 .zeichnung .nummer.stoert circle { fill: var(--stoerung); stroke: none; }
-.zeichnung .nummer .ausruf circle { fill: var(--brett); stroke: var(--stoerung); stroke-width: 2px; }
+.zeichnung .nummer .ausruf circle { fill: var(--wand); stroke: var(--stoerung); stroke-width: 2px; }
 .ausruf text { fill: var(--stoerung); }
 
+/* Licht, das der Bildschirm an die Wand wirft */
+.zeichnung .schein rect { fill: #7ef0dc; stroke: none; pointer-events: none; }
 .zeichnung .schirm rect { stroke: none; }
-.zeichnung .schirm .licht { fill: #d9efe1; }
+.zeichnung .schirm .licht { fill: #aef3e4; }
 .zeichnung .schirm .hell { fill: #ffffff; }
-.zeichnung .schirm .matt { fill: #9fc2b0; }
-.zeichnung .schirm .satt { fill: #0e5c43; }
-.schirm text { fill: #0d3b2d; font-family: var(--titel); font-weight: 600; font-variant-numeric: tabular-nums; }
-.zeichnung .schirm text.matt { fill: #2f5243; font-weight: 400; }
-.kein-signal { fill: var(--leise); font-family: var(--schrift); }
-.zeichnung .lampe { stroke: var(--rand); }
-.zeichnung .lampe.an { fill: var(--gold); stroke: var(--gold); }
+.zeichnung .schirm .matt { fill: #62bfae; }
+.zeichnung .schirm .satt { fill: #d13c86; }
+.schirm text { fill: #2f1433; font-family: var(--titel); font-weight: 600; font-variant-numeric: tabular-nums; }
+.zeichnung .schirm text.matt { fill: #2f5a55; font-weight: 400; font-family: var(--schrift); }
+.kein-signal { fill: #b98ab5; font-family: var(--schrift); }
+.zeichnung .lampe { fill: none; stroke: #b98ab5; }
+.zeichnung .lampe.an { fill: #7fe0cf; stroke: #7fe0cf; }
 .luefter { transform-box: fill-box; transform-origin: center; }
 
 /* Eine Zeile unter dem Bild: worauf jemand zeigt, sonst wie es um das Ganze steht. */
@@ -212,28 +236,28 @@ details > :not(summary) { margin-bottom: 1rem; }
 .bildzeile > .zeigt p:not(.betrag) { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bildzeile > .zeigt .nr { flex: none; }
 .zeigt .nr.plus { border: 1.5px solid var(--rand); background: none; color: var(--tinte); }
-.vorschau { position: absolute; top: 0.875rem; left: clamp(1rem, 2vw, 1.75rem); font-weight: 600; color: var(--gold); }
+.vorschau { position: absolute; top: 0.875rem; left: clamp(1rem, 2vw, 1.75rem); font-weight: 600; color: var(--akzent); }
 .bildzeile > .zeigt .betrag small { display: none; }
 .bildzeile > .zeigt + .lage { opacity: 0; pointer-events: none; }
 
 .kosten { display: grid; gap: 0.5rem; }
-.preis { font: 600 clamp(2.5rem, 2rem + 2vw, 3.25rem)/1 var(--titel); font-variant-numeric: tabular-nums; }
-.preis small { display: inline-block; margin-left: 0.75rem; font: 600 1.0625rem/1.2 var(--schrift); color: var(--gold); }
+.preis { font: 600 min(17.5vw - 1.4rem, clamp(2.5rem, 2rem + 2vw, 3.25rem))/1 var(--titel); font-variant-numeric: tabular-nums; }
+.preis small { display: inline-block; margin-left: 0.75rem; font: 600 1.0625rem/1.2 var(--schrift); color: var(--akzent); white-space: nowrap; }
 .regler { position: relative; }
-.regler .anteil { position: absolute; inset: calc(50% - 0.3125rem) 0.8125rem auto; }
-.anteil { display: flex; gap: 2px; height: 0.625rem; background: var(--linie); }
-.anteil span { display: block; height: 100%; background: var(--gold); transition: width 0.35s; }
+.regler .anteil { position: absolute; inset: calc(50% - 0.4375rem) 1rem auto; height: 0.875rem; background: rgb(0 0 0 / 0.35); }
+.anteil { display: flex; gap: 2px; height: 0.625rem; border-radius: 99px; background: var(--linie); overflow: hidden; }
+.anteil span { display: block; height: 100%; background: var(--akzent); transition: width 0.35s; }
 .anteil.drueber span { background: var(--fehler); }
 /* Bezahltes ist voll, Offenes nur gestreift. So geht es auch ohne Farbe. */
-.anteil .bezahlt ~ span { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, transparent 3px 7px); }
+.anteil .bezahlt ~ span { background: repeating-linear-gradient(135deg, var(--akzent) 0 3px, transparent 3px 7px); }
 .anteil.drueber .bezahlt ~ span { background: repeating-linear-gradient(135deg, var(--fehler) 0 3px, transparent 3px 7px); }
 .regler input { position: relative; display: block; appearance: none; background: none; cursor: grab; touch-action: pan-y; }
 .regler input:active { cursor: grabbing; }
 .regler input::-webkit-slider-runnable-track { background: none; }
-.regler input::-webkit-slider-thumb { appearance: none; width: 1.625rem; height: 1.625rem; border: 4px solid var(--brett); border-radius: 50%; background: var(--tinte); box-shadow: 0 0 0 2px var(--tinte); }
+.regler input::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 10px rgb(0 0 0 / 0.4); }
 .regler input::-moz-range-track { background: none; }
-.regler input::-moz-range-thumb { box-sizing: border-box; width: 1.625rem; height: 1.625rem; border: 4px solid var(--brett); border-radius: 50%; background: var(--tinte); box-shadow: 0 0 0 2px var(--tinte); }
-.regler input:hover::-webkit-slider-thumb { background: var(--gold); }
+.regler input::-moz-range-thumb { box-sizing: border-box; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 10px rgb(0 0 0 / 0.4); }
+.regler input:hover::-webkit-slider-thumb { background: var(--akzent); }
 @media (forced-colors: active) { .regler input { appearance: auto; } .regler .anteil { display: none; } }
 .geld .betragfeld { grid-template-columns: auto auto; align-items: center; gap: 0.25rem 0.75rem; }
 .geld .betragfeld > [role='alert'] { grid-column: 1 / -1; }
@@ -243,7 +267,7 @@ details > :not(summary) { margin-bottom: 1rem; }
 @media (prefers-reduced-motion: no-preference) {
   .strich > * { animation: zeichnen 0.6s calc(var(--nr) * 30ms) ease-out backwards; }
   .strich > :is(.kein-signal, .luefter) { animation: none; }
-  .strich > .schirm { animation: angehen 0.45s 0.6s ease-out backwards; }
+  :is(.strich > .schirm, .schein) { animation: angehen 0.45s 0.6s ease-out backwards; }
   .strich > .luefter.an { animation: drehen 4s 0.6s cubic-bezier(0.15, 0.6, 0.35, 1); }
   .teile .neu { animation: aufleuchten 1.6s ease-out; }
   @keyframes aufleuchten { from { background: var(--zart); } }
@@ -256,10 +280,10 @@ details > :not(summary) { margin-bottom: 1rem; }
 
 .assistent { display: grid; gap: 1.75rem; max-width: 46rem; margin-inline: auto; }
 .fortschritt { display: grid; gap: 0.5rem; color: var(--leise); }
-progress { width: 100%; height: 0.375rem; border: 0; appearance: none; background: var(--linie); }
+progress { width: 100%; height: 0.5rem; border: 0; border-radius: 99px; appearance: none; background: var(--linie); overflow: hidden; }
 progress::-webkit-progress-bar { background: var(--linie); }
-progress::-webkit-progress-value { background: var(--gold); }
-progress::-moz-progress-bar { background: var(--gold); }
+progress::-webkit-progress-value { background: var(--akzent); }
+progress::-moz-progress-bar { background: var(--akzent); }
 .assistent fieldset { display: grid; gap: 0.75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font: 600 1.25rem/1.25 var(--titel); }
 .eintragen { display: grid; gap: 0.5rem; }
@@ -267,12 +291,12 @@ legend { padding: 0; font: 600 1.25rem/1.25 var(--titel); }
 .assistent fieldset > legend + * { margin-top: 0.5rem; }
 .wahl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.625rem; }
 .wahl label {
-  display: flex; gap: 0.75rem; min-height: 3.25rem; padding: 0.75rem 0.875rem; border: 1.5px solid var(--linie); border-radius: 5px;
+  display: flex; gap: 0.75rem; min-height: 3.25rem; padding: 0.75rem 0.875rem; border: 1.5px solid var(--linie); border-radius: 16px;
   background: var(--flaeche); cursor: pointer; touch-action: manipulation;
 }
 .wahl label:hover { border-color: var(--rand); }
-.wahl label:has(:checked) { border-color: var(--gold); background: var(--zart); }
-.wahl label:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wahl label:has(:checked) { border-color: var(--akzent); background: var(--zart); }
+.wahl label:has(:focus-visible) { outline: 3px solid var(--akzent); outline-offset: 2px; }
 .wahl input:focus-visible { outline: none; }
 .wahl small, .feld small { display: block; color: var(--leise); line-height: 1.35; }
 .feld small.fehler-text { color: var(--fehler); }
@@ -301,19 +325,20 @@ legend { padding: 0; font: 600 1.25rem/1.25 var(--titel); }
 .uebersicht aside { display: grid; gap: 2.5rem; align-content: start; }
 .uebersicht aside:empty { display: none; }
 
-.teile { container-type: inline-size; display: grid; gap: 2.5rem; align-content: start; }
-.teile ol { padding: 0; list-style: none; border-bottom: 1px solid var(--linie); }
+.teile { container-type: inline-size; display: grid; gap: 2rem; align-content: start; }
+:is(.teile ol, .setupliste, .upgrade section > ol) { padding: 0.25rem 1.25rem; list-style: none; border-radius: 24px; background: var(--flaeche); }
 .teile li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0 0.875rem; padding-block: 1rem; border-top: 1px solid var(--linie); scroll-margin: 6rem; }
-.teile li:focus { background: var(--zart); box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem); }
+.teile li:first-child { border-top: 0; }
+.teile li:focus { background: var(--zart); box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem round 16px); }
 .teile li { transition: background 0.15s; }
-.teile li.gezeigt { background: linear-gradient(var(--zart), var(--zart)) -0.75rem 0 / calc(100% + 1.5rem) no-repeat; box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem); }
-.teile .neu .nr { outline: 2px solid var(--gold); outline-offset: 3px; }
+.teile li.gezeigt { background: linear-gradient(var(--zart), var(--zart)) -0.75rem 0 / calc(100% + 1.5rem) no-repeat; box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem round 16px); }
+.teile .neu .nr { outline: 2px solid var(--akzent); outline-offset: 3px; }
 .teile li > div { display: grid; gap: 0.25rem; justify-items: start; min-width: 0; }
 .weitere { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .weitere .knopf { gap: 0.375rem; border-color: var(--rand); }
-.weitere [data-platz]:focus-visible { outline: 3px solid var(--gold); }
+.weitere [data-platz]:focus-visible { outline: 3px solid var(--akzent); }
 .teile .frei { align-items: center; padding-block: 0.5rem; }
-.frei .nr { border: 1.5px solid var(--rand); background: transparent; color: var(--gruen); text-decoration: none; }
+.frei .nr { border: 1.5px solid var(--rand); background: transparent; color: var(--akzent); text-decoration: none; }
 .handgriffe { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
 .handgriffe a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 .handgriffe [aria-pressed='true']::before { content: '✓ ' / ''; white-space: pre; }
@@ -325,12 +350,12 @@ legend { padding: 0; font: 600 1.25rem/1.25 var(--titel); }
 .teile .status { width: auto; min-height: 2.5rem; padding-block: 0.25rem; }
 .klappe::after { content: '▾' / ''; margin-left: 0.375rem; font-size: 0.875em; }
 .klappe[aria-expanded='true']::after { content: '▴' / ''; }
-.kaufdaten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem 1.5rem; justify-self: stretch; padding: 0.875rem 1rem; background: var(--zart); }
+.kaufdaten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem 1.5rem; justify-self: stretch; padding: 1rem; border-radius: 16px; background: var(--zart); }
 .kaufdaten .breit { grid-column: 1 / -1; }
 .kaufdaten .betragfeld { justify-items: stretch; }
 .textfeld { display: grid; gap: 0.25rem; }
 textarea { display: block; line-height: 1.4; resize: vertical; }
-.nr { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--gold); color: var(--auf-gold); font: 600 1.0625rem/1 var(--titel); }
+.nr { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--nummer); color: var(--auf-nummer); font: 600 1.0625rem/1 var(--titel); }
 .art { color: var(--leise); }
 .betrag { font: 600 1.1875rem/1.5 var(--titel); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .betrag small { display: block; font: 400 0.9375rem/1.3 var(--schrift); color: var(--leise); }
@@ -346,12 +371,12 @@ textarea { display: block; line-height: 1.4; resize: vertical; }
 /* ---------- Meine Setups ---------- */
 
 .setups { display: grid; gap: 1.5rem; max-width: 46rem; }
-.setupliste { padding: 0; list-style: none; border-bottom: 1px solid var(--linie); }
-.setupliste li { display: grid; gap: 0.25rem; padding-block: 1.125rem 0.5rem; border-top: 1px solid var(--linie); scroll-margin: 6rem; }
+.setupliste li { display: grid; gap: 0.25rem; padding-block: 1.125rem 0.5rem; scroll-margin: 6rem; }
+.setupliste li + li { border-top: 1px solid var(--linie); }
 .benennen { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem 1rem; }
 .benennen .feld { flex: 1 1 14rem; }
 .sicherung { display: grid; gap: 1rem; margin-top: 1.5rem; }
-label.knopf:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 3px; }
+label.knopf:has(:focus-visible) { outline: 3px solid var(--akzent); outline-offset: 3px; }
 .nicht-gesichert { width: min(100% - 2rem, 91rem); margin-inline: auto; }
 .nicht-gesichert a { color: inherit; }
 
@@ -359,9 +384,9 @@ label.knopf:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset
 .fps li { display: grid; gap: 0.25rem; }
 .fps h3 small { font: 400 0.9375rem/1 var(--schrift); color: var(--leise); }
 .bereich { font: 600 1.375rem/1.2 var(--titel); font-variant-numeric: tabular-nums; }
-.balken { position: relative; height: 0.75rem; margin-block: 0.25rem; background: var(--zart); }
-.balken span { position: absolute; inset-block: 0; min-width: 4px; border-radius: 4px; background: var(--gold); transition: left 0.35s, width 0.35s; }
-.balken.rahmen span { background: repeating-linear-gradient(135deg, var(--gold) 0 3px, transparent 3px 7px); border: 1.5px solid var(--gold); }
+.balken { position: relative; height: 0.75rem; margin-block: 0.25rem; border-radius: 99px; background: var(--zart); }
+.balken span { position: absolute; inset-block: 0; min-width: 4px; border-radius: 99px; background: var(--akzent); transition: left 0.35s, width 0.35s; }
+.balken.rahmen span { background: repeating-linear-gradient(135deg, var(--akzent) 0 3px, transparent 3px 7px); border: 1.5px solid var(--akzent); }
 .balken i { position: absolute; inset-block: -5px; width: 2px; margin-left: -1px; background: var(--tinte); box-shadow: 0 0 0 2px var(--grund); }
 .einstellungen { display: grid; gap: 0.75rem; }
 .einstellungen fieldset { margin: 0; padding: 0; border: 0; }
@@ -372,7 +397,7 @@ label.knopf:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset
 .wuensche li::before { content: '✓' / ''; font-weight: 600; }
 .wuensche .nein::before { content: '–' / ''; }
 
-.zu-teuer { padding: clamp(1rem, 3vw, 1.75rem); background: var(--flaeche); border: 1.5px solid var(--fehler); }
+.zu-teuer { padding: clamp(1rem, 3vw, 1.75rem); border: 1.5px solid var(--fehler); border-radius: 24px; background: var(--flaeche); }
 .zu-teuer > p:first-child { font-size: 1.125rem; }
 .zu-teuer > p:first-child strong { font: 600 1.5rem/1.1 var(--titel); color: var(--fehler); }
 .zu-teuer ul { padding: 0; list-style: none; }
@@ -388,7 +413,7 @@ html:has(dialog[open]) { overflow: hidden; }
   width: min(46rem, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0;
   border-left: 1px solid var(--linie); background: var(--grund); color: var(--tinte); overscroll-behavior: contain;
 }
-.auswahl::backdrop { background: rgb(5 25 18 / 0.55); }
+.auswahl::backdrop { background: rgb(26 10 30 / 0.55); }
 .innen { container-type: inline-size; display: grid; gap: 1.25rem; align-content: start; min-height: 100%; padding: 0 clamp(1rem, 4vw, 2rem) 2rem; }
 .auswahl-kopf { position: sticky; top: 0; z-index: 1; margin-inline: -0.75rem; padding-inline: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.875rem; border-bottom: 1px solid var(--linie); background: var(--grund); }
 .innen section { display: grid; gap: 0.5rem; }
@@ -399,19 +424,19 @@ html:has(dialog[open]) { overflow: hidden; }
 .kandidaten li > div { display: grid; gap: 0.25rem; justify-items: start; }
 .kandidaten :is(h3, h4) { margin: 0; font: 600 1.1875rem/1.25 var(--titel); }
 /* Liegt das Fenster nur über der Liste, kommt der Knopf unter den Preis. */
-@container (min-width: 26rem) and (max-width: 40rem) {
+@container (min-width: 26rem) and (max-width: 44rem) {
   .kandidaten li { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; }
   .kandidaten li > div, .kandidaten li > div + :last-child { grid-row: 1 / -1; }
   .kandidaten .betrag { align-self: end; }
   .kandidaten .betrag + * { align-self: start; justify-self: end; }
 }
-.kandidaten .gewaehlt { background: var(--zart); box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem); }
+.kandidaten .gewaehlt { background: var(--zart); box-shadow: 0 0 0 0.75rem var(--zart); clip-path: inset(0 -0.75rem round 16px); }
 .eigenes { display: grid; gap: 1rem; }
 .eigenes .eckdaten { display: grid; gap: 1rem 1.5rem; min-width: 0; margin: 0.5rem 0 0; padding: 1.25rem 0 0; border: 0; border-top: 1px solid var(--linie); }
 .eigenes .eckdaten > p { grid-column: 1 / -1; }
 [aria-invalid='true'] { border-color: var(--fehler) !important; }
-.fenster { width: min(36rem, 100% - 1.5rem); max-height: calc(100dvh - 1.5rem); padding: 0; border: 1px solid var(--linie); border-radius: 5px; background: var(--grund); color: var(--tinte); overscroll-behavior: contain; }
-.fenster::backdrop { background: rgb(5 25 18 / 0.55); }
+.fenster { width: min(36rem, 100% - 1.5rem); max-height: calc(100dvh - 1.5rem); padding: 0; border: 1px solid var(--linie); border-radius: 24px; background: var(--grund); color: var(--tinte); overscroll-behavior: contain; }
+.fenster::backdrop { background: rgb(26 10 30 / 0.55); }
 .fenster .innen { min-height: 0; padding-bottom: 1.5rem; }
 @media (prefers-reduced-motion: no-preference) {
   .auswahl[open] { animation: hereinschieben 0.22s ease-out; }
@@ -421,7 +446,7 @@ html:has(dialog[open]) { overflow: hidden; }
 /* ---------- Meldung ---------- */
 
 .melder { position: fixed; inset: auto auto 1.25rem max(clamp(1rem, 4vw, 2.5rem), (100vw - 96rem) / 2 + 2.5rem); z-index: 2; max-width: min(28rem, calc(100% - 2rem)); }
-.melder > div { display: grid; gap: 0.25rem; padding: 0.75rem 1rem 0.25rem; border-radius: 5px; background: var(--tinte); color: var(--grund); }
+.melder > div { display: grid; gap: 0.25rem; padding: 0.75rem 1.125rem 0.25rem; border-radius: 16px; background: var(--tinte); color: var(--grund); }
 .melder ul { padding-left: 1.25rem; }
 .melder button { color: inherit; }
 .melder .knoepfe { gap: 0 1.5rem; }
@@ -437,15 +462,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .genauer fieldset { display: grid; gap: 0.75rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 .genauer legend { float: none; font-size: 1.125rem; }
 .genauer fieldset > legend + * { margin-top: 0.5rem; }
-.upgrade section > ol { padding: 0; list-style: none; border-bottom: 1px solid var(--linie); }
-.upgrade ol > li { display: grid; gap: 0.875rem 2.5rem; padding-block: 1.5rem; border-top: 1px solid var(--linie); }
+.upgrade ol > li { display: grid; gap: 0.875rem 2.5rem; padding-block: 1.5rem; }
+.upgrade ol > li + li { border-top: 1px solid var(--linie); }
 .upgrade ol h3 { font-size: 1.375rem; }
 .was { display: grid; gap: 0.875rem; justify-items: start; min-width: 0; }
 .kaufen { display: grid; gap: 0.625rem; padding: 0; list-style: none; }
 .zahlen { display: grid; gap: 0.25rem; align-content: start; }
 .zahlen .betrag { font-size: 1.75rem; line-height: 1.15; text-align: left; }
 .zahlen .balken { height: 0.5rem; }
-.zahlen .balken span { left: 0; border-radius: 0 4px 4px 0; }
+.zahlen .balken span { left: 0; }
 .luecken { display: grid; gap: 0.5rem; padding-left: 1.25rem; }
 
 /* ---------- Vergleich ---------- */
@@ -453,7 +478,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .vergleich { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 73rem; }
 .vergleich table { width: 100%; min-width: calc(var(--spalten) * 9.5rem); table-layout: fixed; }
 .vergleich :is(th, td) { overflow-wrap: anywhere; }
-.vergleich thead th { padding-bottom: 0.75rem; border-bottom: 2px solid var(--gold); font: 600 1.25rem/1.2 var(--titel); vertical-align: bottom; }
+.vergleich thead th { padding-bottom: 0.75rem; border-bottom: 2px solid var(--akzent); font: 600 1.25rem/1.2 var(--titel); vertical-align: bottom; }
 .vergleich tbody th { padding-top: 1rem; border: 0; font-weight: 400; color: var(--leise); }
 .vergleich tbody td { padding-bottom: 1rem; }
 .vergleich td p + p { margin-top: 0.5rem; }
@@ -461,7 +486,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .vergleich td small { display: block; font-weight: 400; color: var(--leise); }
 .vergleich .zahl p:first-child { font: 600 1.375rem/1.2 var(--titel); }
 .vergleich .bester::before { content: '✓ ' / ''; }
-.vergleich td .bester { margin-top: 0.125rem; color: var(--gruen); }
+.vergleich td .bester { margin-top: 0.125rem; color: var(--akzent); }
 
 /* ---------- Quellen ---------- */
 
@@ -479,7 +504,9 @@ th, td { padding: 0.375rem 1rem 0.375rem 0; border-bottom: 1px solid var(--linie
   .fps-kurz { display: none; }
   .buehne svg { max-height: 19rem; }
   .geld { grid-template: 'preis regie' 'regler regler' 'rest budget' 'text text' 'klein klein' / minmax(0, 1fr) auto; align-items: center; column-gap: 1.5rem; }
-  .geld .preis { grid-area: preis; }
+  /* Der Unterschied kommt und geht beim Ziehen. Er muss neben den Preis passen, sonst rutscht der Regler unter der Maus weg. */
+  .geld { container-type: inline-size; }
+  .geld .preis { grid-area: preis; font-size: clamp(2.125rem, 18.5cqi - 3.9rem, 3.25rem); }
   .geld .regie { grid-area: regie; }
   .geld .regler { grid-area: regler; }
   .geld .rest { grid-area: rest; }
@@ -519,15 +546,16 @@ th, td { padding: 0.375rem 1rem 0.375rem 0; border-bottom: 1px solid var(--linie
   .zeichnung { flex-direction: column; align-items: stretch; }
   .zeichnung svg { flex: none; width: 100%; }
   .zeichnung svg + svg { max-width: 17.5rem; margin-inline: auto; }
+  :is(.teile ol, .setupliste, .upgrade section > ol) { margin-inline: -0.5rem; padding-inline: 1rem; }
   .kandidaten li { grid-template-columns: minmax(0, 1fr) auto; }
   .kandidaten li > div, .kandidaten li > div + button { grid-column: 1 / -1; }
   .kandidaten .betrag { text-align: left; }
 }
 @media (max-width: 59.99rem) {
-  .buehne { margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); padding-inline: clamp(1rem, 4vw, 2.5rem); border-inline: 0; border-radius: 0; }
+  .buehne { margin-inline: -0.5rem; padding-inline: 1rem; }
   .regie {
     position: fixed; inset: auto 0 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-    padding: 0.625rem clamp(1rem, 4vw, 2.5rem) calc(0.625rem + env(safe-area-inset-bottom)); background: var(--flaeche); border-top: 1px solid var(--linie);
+    padding: 0.625rem clamp(1rem, 4vw, 2.5rem) calc(0.625rem + env(safe-area-inset-bottom)); background: var(--flaeche);
   }
   .regie .knoepfe { flex-wrap: nowrap; gap: 0.5rem; }
   .regie button { min-width: 5.75rem; padding-inline: 0.625rem; }
@@ -536,18 +564,28 @@ th, td { padding: 0.375rem 1rem 0.375rem 0; border-bottom: 1px solid var(--linie
   .melder { inset: auto 1rem 1rem; max-width: none; }
   body:has(.regie) .melder { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
 }
-@media (max-width: 30rem) {
+@media (max-width: 45rem) {
   header { flex-wrap: wrap; gap: 0 0.75rem; }
+  header nav { order: 1; flex: 1 0 100%; flex-wrap: wrap; }
+  .marke { margin-right: auto; }
+}
+@media (max-width: 30rem) {
   header nav { gap: 0.25rem; }
   .marke { font-size: 1.1875rem; }
   /* Hier ist kein Platz für den Text, die Auswahl liegt unsichtbar über einem halb gefüllten Kreis. */
   .thema { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: 0 -0.75rem 0 auto; }
   .thema::before { content: ''; width: 1.25rem; height: 1.25rem; border: 1.5px solid var(--tinte); border-radius: 50%; background: linear-gradient(90deg, var(--tinte) 50%, transparent 50%); }
   .thema select { position: absolute; inset: 0; min-height: 0; opacity: 0; }
-  .thema:has(:focus-visible) { outline: 3px solid var(--gold); }
-  header nav { order: 1; flex: 1 0 100%; justify-content: space-between; }
+  .thema:has(:focus-visible) { outline: 3px solid var(--akzent); }
+  header nav { justify-content: space-between; }
   .handgriffe { column-gap: 0.875rem; }
   .unten > * { flex: 1 1 auto; }
+}
+
+@media (max-width: 22rem) {
+  /* Für die gefüllte Form ist hier kein Platz. */
+  header nav a { font-size: 0.9375rem; }
+  header nav a[aria-current] { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: inset 0 -3px var(--akzent); color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {

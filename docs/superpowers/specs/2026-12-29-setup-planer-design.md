@@ -32,6 +32,8 @@ den Wert selbst ein und bekommt Suchlinks zum Nachschauen.
 **Neue Wünsche (29.12.2026):** eine weniger statische Oberfläche, das ist Phase 5. Aktuelle Preise über das
 offizielle Partnerprogramm von Geizhals (automatisches Auslesen verbieten die AGB) kommen später.
 
+**Neuer Wunsch (30.12.2026):** anderes Design, andere Farben. Steht in `2026-12-30-zimmer-am-abend-design.md`.
+
 Nach jeder Phase: Tests laufen lassen, erklären, wie man es ausprobiert, und stoppen.
 
 ## Umfang Phase 1

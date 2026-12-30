@@ -23,8 +23,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@fontsource/barlow": "^6.0.1",
-    "@fontsource/barlow-semi-condensed": "^6.0.1",
+    "@fontsource/figtree": "^6.0.0",
+    "@fontsource/gabarito": "^6.0.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
