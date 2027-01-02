@@ -12,7 +12,7 @@ concurrency:
 jobs:
   holen:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -22,23 +22,27 @@ jobs:
       - run: npm ci
       - id: preise
         run: npm run preise
+      # Neupreise für Teile, die nicht im Katalog stehen. Geht hier etwas schief, sollen die Katalogpreise trotzdem ankommen.
+      - id: markt
+        run: npm run markt && npx vitest run tests/markt.test.ts || { git checkout -- daten/markt.json; exit 1; }
+        continue-on-error: true
       - run: npx vitest run tests/preisabruf.test.ts
       - name: Speichern und veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- daten/preise.json; then echo "Nichts Neues"; exit 0; fi
+          if git diff --quiet -- daten/preise.json daten/markt.json; then echo "Nichts Neues"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Preise vom $(TZ=Europe/Vienna date +%d.%m.%Y)" -- daten/preise.json
+          git commit -m "Preise vom $(TZ=Europe/Vienna date +%d.%m.%Y)" -- daten/preise.json daten/markt.json
           git pull --rebase origin main
           git push origin HEAD:main
           # Ein Push aus einem Workflow startet keinen anderen, deshalb hier von Hand.
           gh workflow run pages.yml --ref main
       - name: Ein Shop hat nicht geantwortet
-        if: steps.preise.outputs.kaputt != ''
+        if: steps.preise.outputs.kaputt != '' || steps.markt.outputs.kaputt != '' || steps.markt.outcome == 'failure'
         env:
-          KAPUTT: ${{ steps.preise.outputs.kaputt }}
+          KAPUTT: ${{ steps.preise.outputs.kaputt }} ${{ steps.markt.outputs.kaputt }}
         run: |
-          echo "::error::Zu viele Fehler bei $KAPUTT. Dort gelten die alten Preise weiter, Einzelheiten im Schritt davor."
+          echo "::error::Zu viele Fehler beim Abruf ($KAPUTT). Dort gelten die alten Preise weiter, Einzelheiten im Schritt davor."
           exit 1

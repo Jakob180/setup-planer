@@ -123,10 +123,9 @@ describe('Jetziges Setup', () => {
     expect(bestand.positionen.every((p) => p.status === 'habe')).toBe(true)
   })
 
-  test('der Wert ist die Summe der eigenen Angaben, daneben steht der heutige Neupreis', () => {
-    const maus = alle('maus')[0]!.preis!.cent
-    expect(bestandswert(bestand, welt)).toEqual({ wertCent: 0, ohneWert: 2, neuCent: maus, neuAnzahl: 1 })
-    expect(bestandswert(setzePrivat(bestand, 'cpu', { wertCent: 3500 }), welt)).toEqual({ wertCent: 3500, ohneWert: 1, neuCent: maus, neuAnzahl: 1 })
+  test('der Wert ist die Summe der eigenen Angaben', () => {
+    expect(bestandswert(bestand)).toEqual({ wertCent: 0, ohneWert: 2 })
+    expect(bestandswert(setzePrivat(bestand, 'cpu', { wertCent: 3500 }))).toEqual({ wertCent: 3500, ohneWert: 1 })
   })
 
   test('Angaben berichtigen lässt den eingetragenen Wert stehen, ein anderes Teil löscht ihn', () => {

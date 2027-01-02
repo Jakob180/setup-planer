@@ -1,5 +1,4 @@
 import { suchname } from '../datenbank'
-import { produktVon, type Welt } from '../empfehlung'
 import type { Produkt, Setup } from '../modell'
 
 export type Bestandswert = {
@@ -7,22 +6,15 @@ export type Bestandswert = {
   wertCent: number
   /** So viele Positionen haben noch keinen Wert */
   ohneWert: number
-  /** Heutiger Neupreis aller Teile, die im Katalog stehen */
-  neuCent: number
-  neuAnzahl: number
 }
 
-/** Gebrauchtpreise kennt der Katalog nicht, deshalb wird hier nichts geschätzt, nur zusammengezählt. */
-export function bestandswert(setup: Setup, welt: Welt): Bestandswert {
-  const summe: Bestandswert = { wertCent: 0, ohneWert: 0, neuCent: 0, neuAnzahl: 0 }
+/** Gebrauchtpreise kennen wir nicht, deshalb wird hier nichts geschätzt, nur zusammengezählt. Neupreise: siehe vergleichspreis. */
+export function bestandswert(setup: Setup): Bestandswert {
+  const summe: Bestandswert = { wertCent: 0, ohneWert: 0 }
   for (const p of setup.positionen) {
     const wert = p.privat?.wertCent ?? null
     if (wert === null) summe.ohneWert++
     else summe.wertCent += wert
-    const neu = p.teil.art === 'katalog' ? produktVon(p, welt)?.preis?.cent : undefined
-    if (neu === undefined) continue
-    summe.neuCent += neu * p.menge
-    summe.neuAnzahl++
   }
   return summe
 }

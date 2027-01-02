@@ -20,6 +20,21 @@ danach neu. Sie stehen in `daten/preise.json`. Diese Datei nie von Hand ändern,
 Der Preis in `daten/produkte/` ist nur der Startwert. Ist sein `datum` jünger als das in `preise.json`, gewinnt er. Die Tests
 rechnen immer mit ihm, damit sie nicht jeden Tag anders ausgehen. Älter als 30 Tage gibt es auf der Seite einen Hinweis.
 
+## Neupreise für alle anderen Teile
+Gleich danach liest `npm run markt` die Übersichtsseiten von Alternate und schreibt `daten/markt.json`. Daraus kommen die
+Neupreise im jetzigen Setup. Auch diese Datei nie von Hand ändern.
+
+- **Wie:** 24 Angebote je Seite, drei Sekunden Pause, zusammen rund 350 Seiten. `robots.txt` wird bei jedem Lauf geprüft,
+  bei 403 oder 429 ist Schluss
+- **Was gespeichert wird:** je Merkmalsgruppe (zum Beispiel „DDR4, 16 GB, 2 Riegel“) das günstigste lieferbare Neuteil, dazu
+  die Teile aus der großen Teileliste, die es dort genau so gibt. Generalüberholtes zählt nicht
+- **Genaue Treffer** findet `werkzeuge/markt/genau.ts` nur über den Namen. Beide Namen müssen dasselbe Modell nennen,
+  Farbe und Eckdaten dürfen sich nicht widersprechen. Lieber kein Treffer als ein falscher
+- **Abteilung antwortet nicht oder liefert plötzlich weniger als halb so viel:** Dort gilt der alte Stand mit seinem Datum
+  weiter, und der Lauf wird rot
+- **Neue Art aufnehmen:** Zeile in `ABTEILUNGEN` (`werkzeuge/markt/deute.ts`), Merkmale dort und in
+  `src/logik/vergleichspreis`, Regel in `REGELN`
+
 ## Produkt hinzufügen
 1. Einen vorhandenen Eintrag derselben Kategorie kopieren und die `id` ändern
 2. Alle Werte von der Hersteller- oder Shopseite übernehmen, Unbelegtes auf `null`

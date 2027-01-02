@@ -83,7 +83,7 @@ function monitorAnschluesse(r: Rohteil): BildAnschluesse | null {
 /* ---------- Je Kategorie. `null` als Ergebnis heißt: Dieses Teil gehört nicht in unsere Suche. ---------- */
 
 /** Prozessoren und Karten mit Messwerten, siehe daten/fps. Ein Test vergleicht beide Listen. */
-const CPU_CHIPS = new Map(fps.prozessoren.map((p) => [prozessorSchluessel(p.name), p.chip]))
+export const CPU_CHIPS = new Map(fps.prozessoren.map((p) => [prozessorSchluessel(p.name), p.chip]))
 /** Diese Karten gibt es mit verschieden viel Speicher und deutlich anderem Tempo. Hier gehört die Größe zum Namen. */
 const NACH_SPEICHER = ['GeForce RTX 3080', 'GeForce RTX 4060 Ti', 'GeForce RTX 5060 Ti', 'Radeon RX 9060 XT']
 export const KARTEN_CHIPS: Record<string, string> = {
@@ -104,7 +104,7 @@ export const KARTEN_CHIPS: Record<string, string> = {
 }
 
 /** "GeForce RTX 5060 Ti" ohne Größe und ohne Speicherangabe bleibt unbekannt: Das kann die langsamere sein. */
-function kartenChip(chipsatz: string, vramGb: number | null): string | null {
+export function kartenChip(chipsatz: string, vramGb: number | null): string | null {
   return KARTEN_CHIPS[NACH_SPEICHER.includes(chipsatz) ? `${chipsatz} ${vramGb} GB` : chipsatz] ?? null
 }
 

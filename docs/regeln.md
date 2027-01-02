@@ -200,8 +200,29 @@ Die FPS werden für alle Setups mit denselben Spielen und Einstellungen geschät
 Quelle im Code: `src/logik/bauen/bestand.ts`
 
 Die Seite schätzt keine Gebrauchtpreise, dafür fehlt eine belegbare Quelle. Die Summe besteht aus den Beträgen, die du
-selbst einträgst. Zum Nachschauen führt je ein Link zur Suche bei willhaben und zu verkauften Artikeln bei eBay. Steht
-das Teil im Katalog, siehst du daneben den heutigen Neupreis.
+selbst einträgst. Zum Nachschauen führt je ein Link zur Suche bei willhaben und zu verkauften Artikeln bei eBay.
+
+### Was es heute neu kostet
+Quelle im Code: `src/logik/vergleichspreis`
+
+Hinter jedem Betrag steht ein Angebot, das man anklicken kann. Das Erste, was es gibt, zählt:
+1. Das Teil steht im Katalog: sein Preis
+2. Alternate verkauft genau dieses Teil: dessen Preis
+3. Das günstigste vergleichbare Neuteil bei Alternate
+
+| Teil | Vergleichbar heißt, von streng nach locker. Die erste Regel mit einem Treffer gilt |
+|---|---|
+| Prozessor | mindestens 95 % der Spieleleistung im selben Sockel, sonst in irgendeinem, sonst gleicher Sockel und gleich viele Kerne |
+| Grafikkarte | mindestens 95 % der Leistung in Full HD. Karten ohne Messwert bekommen keinen Vergleich |
+| Arbeitsspeicher | Art, Größe und Zahl der Riegel, sonst Art und Größe |
+| SSD | Anschluss, Größe und mindestens dieselbe PCIe-Generation, sonst Anschluss und Größe. 960 GB und 1 TB gelten als gleich |
+| Festplatte | Größe |
+| Mainboard | Chipsatz, RAM-Art und Format, sonst ohne das Format, sonst Sockel, RAM-Art und Format, sonst Sockel und RAM-Art |
+| Netzteil | mindestens so viel Watt, gleiche Bauform, mindestens dieselbe 80-PLUS-Stufe, sonst ohne die Stufe |
+| Monitor | Größe auf 1 Zoll genau, gleiche Auflösung, mindestens 95 % der Hertz |
+
+Bei allem anderen, zum Beispiel Gehäuse, Maus oder Headset, zählt nur genau dasselbe Modell. Dort hängt der Preis zu sehr
+an Dingen, die in keinem Datenblatt stehen.
 
 ## 9. Was in einem geteilten Link steht
 Quelle im Code: `src/logik/teilen`

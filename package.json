@@ -16,6 +16,7 @@
     "preview": "vite preview",
     "teile": "node --experimental-strip-types werkzeuge/opendb/hole.ts",
     "preise": "node --experimental-strip-types werkzeuge/preise/hole.ts",
+    "markt": "node --experimental-strip-types werkzeuge/markt/hole.ts",
     "pruefen": "npm run lint && npm test && npm run build"
   },
   "dependencies": {

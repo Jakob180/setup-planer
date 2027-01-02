@@ -16,7 +16,7 @@ Stand: Alle fünf geplanten Phasen sind fertig.
   Garantie und Notiz. Der Plan zeigt, was bezahlt ist und was noch kommt
 - **Setups:** beliebig viele anlegen, kopieren und umbenennen, alles als Datei sichern und wieder laden
 - **Teilen:** ein Link, in dem das ganze Setup steckt, ohne Budget, Kaufdaten und Notizen
-- **Jetziges Setup:** eintragen, was du hast, und sehen, ob es passt, was es kann und was es wert ist
+- **Jetziges Setup:** eintragen, was du hast, und sehen, ob es passt, was es kann und was es heute neu kostet
 - **Upgrade finden:** welches neue Teil dem jetzigen Setup am meisten fürs Geld bringt, samt allem, was dafür mit muss
 - **Vergleichen:** bis zu vier Setups nebeneinander, mit Preis, FPS und allen Unterschieden
 - **Teilesuche:** rund 42.000 Teile mit technischen Daten, durchsuchbar nach Name

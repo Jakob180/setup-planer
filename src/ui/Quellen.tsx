@@ -41,7 +41,10 @@ export function Quellen() {
 
       <h2>Die große Teileliste</h2>
       <p>
-        Rund {zahl(OPENDB.rundTeile)} weitere Teile in der Suche stammen aus <a href={OPENDB.url} target="_blank" rel="noreferrer">{OPENDB.name}</a>, Stand {datum(OPENDB.abgerufen)}. Diese Angaben haben wir nicht einzeln geprüft, und Preise sind keine dabei. Den Preis trägst du selbst ein.
+        Rund {zahl(OPENDB.rundTeile)} weitere Teile in der Suche stammen aus <a href={OPENDB.url} target="_blank" rel="noreferrer">{OPENDB.name}</a>, Stand {datum(OPENDB.abgerufen)}. Diese Angaben haben wir nicht einzeln geprüft, und Preise sind keine dabei. Im Plan trägst du den Preis selbst ein.
+      </p>
+      <p>
+        Bei deinem jetzigen Setup zeigen wir, was die Teile heute neu kosten. Dafür liest ein Programm einmal am Tag die Übersichtsseiten von <a href="https://www.alternate.at" target="_blank" rel="noreferrer">Alternate</a>. Gibt es dort genau dein Teil, steht sein Preis da. Sonst suchen wir das günstigste vergleichbare: bei Prozessor und Grafikkarte nach Leistung, bei Arbeitsspeicher und SSD nach Art und Größe, beim Mainboard nach Chipsatz oder Sockel, beim Netzteil nach Watt, beim Monitor nach Größe, Auflösung und Hertz. Bei Gehäuse, Kühler, Maus, Tastatur und Headset zählt nur genau dasselbe Modell.
       </p>
       <p>
         Die Daten stehen unter der Lizenz <a href={OPENDB.lizenz} target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>. Wir haben sie bearbeitet: ausgewählt, auf Deutsch umbenannt, doppelte Einträge zusammengelegt und Angaben weggelassen, die oft nicht stimmen. <a href="https://github.com/Jakob180/setup-planer/tree/main/daten/opendb" target="_blank" rel="noreferrer">Unsere Fassung</a> steht unter derselben Lizenz. {OPENDB.name} unterstützt oder prüft diese Seite nicht.
